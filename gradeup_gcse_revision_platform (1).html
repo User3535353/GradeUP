@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GradeUP — Level Up Your GCSEs</title>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS with Dark Mode class support -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 3D Flashcard Flip Mechanics */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Smooth Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+
+    /* Subtle animated gradient for hero banner */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animate-gradient {
+      background-size: 200% 200%;
+      animation: gradientShift 10s ease infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Generic Modal Backdrop -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4 transition-opacity">
+    <div id="modal-box" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden transform transition-all">
+      <!-- Dynamic Modal Content -->
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Navigation (Desktop) & Top Bar (Mobile) -->
+    <aside class="bg-white dark:bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-slate-800 lg:w-72 lg:fixed lg:inset-y-0 lg:flex lg:flex-col z-30">
+      <!-- GradeUP Brand Logo Header -->
+      <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80">
+        <button onclick="switchTab('dashboard')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-emerald-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+            <!-- Upward Rank / Arrow Icon -->
+            <i class="ph-bold ph-trend-up text-xl"></i>
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 border-2 border-white dark:border-slate-900 rounded-full"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-1">
+              <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">Grade</span><span class="font-display font-extrabold text-xl tracking-tight bg-gradient-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent">UP</span>
+            </div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">GCSE Mastery Engine</p>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-1.5 lg:hidden">
+          <button id="mobile-theme-toggle" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle Dark Mode">
+            <i class="ph-bold ph-moon text-lg dark:hidden"></i>
+            <i class="ph-bold ph-sun text-lg hidden dark:inline text-amber-400"></i>
+          </button>
+          <button id="mobile-menu-btn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle Navigation">
+            <i class="ph-bold ph-list text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Sidebar Body -->
+      <div id="sidebar-body" class="hidden lg:flex flex-col flex-1 justify-between p-4 overflow-y-auto gap-6">
+        <!-- Main Navigation Tabs -->
+        <div class="space-y-6">
+          <nav class="space-y-1" aria-label="Primary Navigation">
+            <p class="px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Revision Hub</p>
+            <button data-tab="dashboard" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i class="ph-fill ph-squares-four text-lg"></i>
+              <span>Dashboard</span>
+            </button>
+            <button data-tab="flashcards" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i class="ph-fill ph-cards text-lg"></i>
+              <span>Flashcards</span>
+              <span id="nav-badge-cards" class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0</span>
+            </button>
+            <button data-tab="quizzes" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i class="ph-fill ph-exam text-lg"></i>
+              <span>Practice Quizzes</span>
+            </button>
+            <button data-tab="notes" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i class="ph-fill ph-notebook text-lg"></i>
+              <span>Revision Notes</span>
+            </button>
+            <button data-tab="planner" class="tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all">
+              <i class="ph-fill ph-timer text-lg"></i>
+              <span>Study Planner / Pomodoro</span>
+            </button>
+          </nav>
+
+          <!-- Compact Grade Rank Card in Sidebar -->
+          <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Current Rank</span>
+              <span id="sidebar-grade-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                <i class="ph-bold ph-arrow-up-right"></i> Grade 4
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between text-xs mb-1.5">
+              <span id="sidebar-xp-text" class="font-mono font-bold text-slate-800 dark:text-slate-200">0 XP</span>
+              <span id="sidebar-next-grade" class="text-slate-500 dark:text-slate-400">Next: Grade 5 (250 XP)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="sidebar-xp-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Controls: Dark Mode & Settings -->
+        <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+          <button id="desktop-theme-toggle" class="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <i class="ph-bold ph-moon text-base dark:hidden"></i>
+            <i class="ph-bold ph-sun text-base hidden dark:inline text-amber-400"></i>
+            <span class="dark:hidden">Dark Mode</span>
+            <span class="hidden dark:inline">Light Mode</span>
+          </button>
+          <button onclick="openSettingsModal()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Settings & Data">
+            <i class="ph-bold ph-gear text-base"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 lg:pl-72 flex flex-col min-h-screen">
+      <!-- Top Status Header -->
+      <header class="sticky top-0 z-20 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 id="header-title" class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">Dashboard</h1>
+            <p id="header-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Your daily GCSE command centre</p>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Mini Active Pomodoro Pill (visible when timer is running) -->
+            <button id="mini-pomo-pill" onclick="switchTab('planner')" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-mono font-bold shadow-sm hover:bg-indigo-500 transition">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+              <span id="mini-pomo-time">25:00</span>
+            </button>
+
+            <!-- Streak Counter -->
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-bold" title="Daily Study Streak">
+              <i class="ph-fill ph-fire text-amber-500 text-base"></i>
+              <span id="header-streak">1 Day</span>
+            </div>
+
+            <!-- Grade Rank Pill -->
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+              <i class="ph-bold ph-trend-up text-indigo-500 text-base"></i>
+              <span id="header-rank">Grade 4 • 0 XP</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Tab Content Container -->
+      <div id="view-container" class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. CURRICULUM DATA & SUBJECT CONFIGURATION (UK GCSE AQA / Edexcel Aligned)
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'gradeup_gcse_state_v1';
+
+    const SUBJECTS = {
+      maths: {
+        id: 'maths',
+        name: 'Mathematics',
+        short: 'Maths',
+        board: 'AQA / Edexcel Higher',
+        icon: 'ph-function',
+        color: 'indigo',
+        badgeClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
+        borderClass: 'border-indigo-200 dark:border-indigo-500/30',
+        barClass: 'bg-indigo-500'
+      },
+      science: {
+        id: 'science',
+        name: 'Combined Science',
+        short: 'Science',
+        board: 'Bio • Chem • Phys',
+        icon: 'ph-atom',
+        color: 'emerald',
+        badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+        borderClass: 'border-emerald-200 dark:border-emerald-500/30',
+        barClass: 'bg-emerald-500'
+      },
+      english: {
+        id: 'english',
+        name: 'English Literature',
+        short: 'English Lit',
+        board: 'Macbeth • Inspector Calls',
+        icon: 'ph-book-open-text',
+        color: 'amber',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
+        borderClass: 'border-amber-200 dark:border-amber-500/30',
+        barClass: 'bg-amber-500'
+      },
+      history: {
+        id: 'history',
+        name: 'History',
+        short: 'History',
+        board: 'Weimar • Cold War • Medicine',
+        icon: 'ph-scroll',
+        color: 'rose',
+        badgeClass: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
+        borderClass: 'border-rose-200 dark:border-rose-500/30',
+        barClass: 'bg-rose-500'
+      },
+      cs: {
+        id: 'cs',
+        name: 'Computer Science',
+        short: 'Comp Sci',
+        board: 'OCR J277 / AQA 8525',
+        icon: 'ph-cpu',
+        color: 'violet',
+        badgeClass: 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
+        borderClass: 'border-violet-200 dark:border-violet-500/30',
+        barClass: 'bg-violet-500'
+      }
+    };
+
+    const INITIAL_FLASHCARDS = [
+      // Mathematics
+      { id: 'fc-m1', subject: 'maths', topic: 'Algebra', front: 'State the Quadratic Formula for solving ax² + bx + c = 0.', back: 'x = (-b ± √(b² - 4ac)) / 2a\n\nExam Tip: Always put brackets around negative values of b when substituting!' },
+      { id: 'fc-m2', subject: 'maths', topic: 'Trigonometry', front: 'What are the exact values of sin(30°), cos(60°), and tan(45°)?', back: '• sin(30°) = 1/2 (0.5)\n• cos(60°) = 1/2 (0.5)\n• tan(45°) = 1' },
+      { id: 'fc-m3', subject: 'maths', topic: 'Geometry', front: 'What is the Cosine Rule for finding an unknown side a?', back: 'a² = b² + c² - 2bc·cos(A)\n\nUse when you have two sides and the included angle (SAS).' },
+      { id: 'fc-m4', subject: 'maths', topic: 'Circle Theorems', front: 'What is the angle in a semicircle?', back: '90° (a right angle).\n\nThe angle subtended at the circumference by a diameter is always 90°.' },
+      // Combined Science
+      { id: 'fc-s1', subject: 'science', topic: 'Biology: Cell Biology', front: 'State three differences between prokaryotic and eukaryotic cells.', back: '1. Prokaryotic cells (bacteria) have no nucleus; DNA is a single circular loop.\n2. Prokaryotes may contain small rings of DNA called plasmids.\n3. Prokaryotes have no membrane-bound organelles (like mitochondria).' },
+      { id: 'fc-s2', subject: 'science', topic: 'Chemistry: Bonding', front: 'Why do ionic compounds conduct electricity only when molten or dissolved in water?', back: 'Because the ions are free to move and carry electrical charge. In a solid, ions are locked in a giant ionic lattice.' },
+      { id: 'fc-s3', subject: 'science', topic: 'Physics: Energy', front: 'State the equations for Kinetic Energy and Gravitational Potential Energy.', back: '• Kinetic Energy: Ek = ½ × m × v²\n• Gravitational Potential Energy: Ep = m × g × h\n(Units: Joules, J)' },
+      { id: 'fc-s4', subject: 'science', topic: 'Chemistry: Quantitative', front: 'What is the formula linking moles, mass, and relative formula mass (Mr)?', back: 'Moles = Mass (g) ÷ Mr' },
+      // English Literature
+      { id: 'fc-e1', subject: 'english', topic: 'Macbeth', front: 'Analyse the quote: "Will all great Neptune\'s ocean wash this blood clean from my hand?" (Act 2, Scene 2)', back: 'Hyperbole & classical allusion showing Macbeth\'s overwhelming guilt immediately after murdering Duncan. Blood symbolizes permanent moral stain.' },
+      { id: 'fc-e2', subject: 'english', topic: 'An Inspector Calls', front: 'What is the significance of Inspector Goole\'s final warning: "We are members of one body. We are responsible for each other."?', back: 'Priestley uses the Inspector as a mouthpiece for socialism, urging the 1945 post-war audience to reject capitalist selfishness and embrace collective responsibility.' },
+      { id: 'fc-e3', subject: 'english', topic: 'A Christmas Carol', front: 'How does Dickens present Scrooge at the start of Stave 1?', back: '"Solitary as an oyster" — simile suggesting Scrooge is hard, cold, and isolated, yet holds a hidden pearl of redemption inside.' },
+      // History
+      { id: 'fc-h1', subject: 'history', topic: 'Weimar & Nazi Germany', front: 'What were the three main punishments imposed on Germany by the Treaty of Versailles (1919)?', back: '1. War Guilt Clause (Article 231) & £6.6 billion reparations.\n2. Army limited to 100,000 men; no air force, tanks, or submarines.\n3. Loss of 13% of European territory (e.g., Alsace-Lorraine, Polish Corridor).' },
+      { id: 'fc-h2', subject: 'history', topic: 'Cold War', front: 'What was the Truman Doctrine (March 1947)?', back: 'US policy of containment: pledging economic and military support to free peoples resisting subjugation by armed minorities or outside pressures (communism).' },
+      // Computer Science
+      { id: 'fc-c1', subject: 'cs', topic: 'Systems Architecture', front: 'Explain the role of the MAR and MDR in the Fetch-Decode-Execute cycle.', back: '• MAR (Memory Address Register): Holds the memory address of the next instruction or data to be fetched.\n• MDR (Memory Data Register): Holds the actual data/instruction fetched from or written to RAM.' },
+      { id: 'fc-c2', subject: 'cs', topic: 'Algorithms', front: 'What is the key precondition required to perform a Binary Search?', back: 'The list or array MUST be sorted in order (ascending or descending) before searching.' }
+    ];
+
+    const INITIAL_QUIZZES = [
+      {
+        id: 'q1',
+        subject: 'maths',
+        question: 'Solve the quadratic equation: x² - 5x - 14 = 0',
+        options: ['x = 7 or x = -2', 'x = -7 or x = 2', 'x = 14 or x = -1', 'x = 5 or x = -14'],
+        answerIndex: 0,
+        explanation: 'Find two numbers that multiply to -14 and add to -5: these are -7 and +2. Factorising gives (x - 7)(x + 2) = 0, so x = 7 or x = -2.'
+      },
+      {
+        id: 'q2',
+        subject: 'maths',
+        question: 'A jacket is reduced by 20% in a sale to £64. What was its original price?',
+        options: ['£76.80', '£80.00', '£84.00', '£78.00'],
+        answerIndex: 1,
+        explanation: 'Reverse percentage: £64 represents 80% (0.8) of the original price. Divide £64 by 0.8 = £80.00. Never just add 20% of £64!'
+      },
+      {
+        id: 'q3',
+        subject: 'science',
+        question: 'Which sub-cellular structure is the site of aerobic respiration in eukaryotic cells?',
+        options: ['Ribosome', 'Chloroplast', 'Mitochondria', 'Plasmid'],
+        answerIndex: 2,
+        explanation: 'Mitochondria carry out aerobic respiration to release energy (ATP). Ribosomes synthesise proteins, and chloroplasts carry out photosynthesis.'
+      },
+      {
+        id: 'q4',
+        subject: 'science',
+        question: 'A 2.5 kg trolley accelerates at 4 m/s². Calculate the resultant force acting on it.',
+        options: ['0.625 N', '1.6 N', '6.5 N', '10 N'],
+        answerIndex: 3,
+        explanation: 'Using Newton\'s Second Law: F = m × a = 2.5 kg × 4 m/s² = 10 N.'
+      },
+      {
+        id: 'q5',
+        subject: 'science',
+        question: 'In electrolysis of molten lead(II) bromide, what is formed at the cathode (negative electrode)?',
+        options: ['Bromine gas', 'Lead metal', 'Hydrogen gas', 'Oxygen gas'],
+        answerIndex: 1,
+        explanation: 'Positive metal ions (Pb²⁺) are attracted to the negative cathode, where they gain electrons (reduction) to form molten lead metal.'
+      },
+      {
+        id: 'q6',
+        subject: 'english',
+        question: 'In "Macbeth", what dramatic device is used when Lady Macbeth says "A little water clears us of this deed"?',
+        options: ['Dramatic irony', 'Pathetic fallacy', 'Oxymoron', 'Simile'],
+        answerIndex: 0,
+        explanation: 'Dramatic irony: the audience knows the guilt will haunt her until she hallucinates blood on her hands in Act 5 ("Out, damned spot!").'
+      },
+      {
+        id: 'q7',
+        subject: 'english',
+        question: 'Which character in "An Inspector Calls" famously declares "I don\'t play golf"?',
+        options: ['Arthur Birling', 'Gerald Croft', 'Inspector Goole', 'Eric Birling'],
+        answerIndex: 2,
+        explanation: 'Inspector Goole says this to Mr Birling to show he is completely unimpressed by Birling\'s upper-class status and connections with the Chief Constable.'
+      },
+      {
+        id: 'q8',
+        subject: 'history',
+        question: 'In which year did Hitler become Chancellor of Germany?',
+        options: ['1923', '1929', '1933', '1935'],
+        answerIndex: 2,
+        explanation: 'President Hindenburg appointed Adolf Hitler as Chancellor on 30 January 1933 after backstairs political intrigue with von Papen.'
+      },
+      {
+        id: 'q9',
+        subject: 'history',
+        question: 'What was the immediate trigger for the Berlin Airlift in June 1948?',
+        options: ['The building of the Berlin Wall', 'Stalin blocking all road, rail, and canal routes into West Berlin', 'The Cuban Missile Crisis', 'The formation of the Warsaw Pact'],
+        answerIndex: 1,
+        explanation: 'In response to the introduction of the Deutschmark in West Germany, Stalin blockaded West Berlin. Western Allies flew in supplies for 11 months.'
+      },
+      {
+        id: 'q10',
+        subject: 'cs',
+        question: 'Convert the 8-bit binary number 00101101 into denary (base 10).',
+        options: ['43', '45', '53', '90'],
+        answerIndex: 1,
+        explanation: 'Place values from left to right: 128(0) + 64(0) + 32(1) + 16(0) + 8(1) + 4(1) + 2(0) + 1(1) = 32 + 8 + 4 + 1 = 45.'
+      },
+      {
+        id: 'q11',
+        subject: 'cs',
+        question: 'Which type of secondary storage has no moving parts and uses flash memory?',
+        options: ['Magnetic Hard Disk Drive (HDD)', 'Solid State Drive (SSD)', 'Optical Blu-ray Disc', 'Magnetic Tape'],
+        answerIndex: 1,
+        explanation: 'SSDs use NAND flash memory with no moving parts, making them fast, durable, quiet, and energy-efficient.'
+      }
+    ];
+
+    const INITIAL_NOTES = [
+      {
+        id: 'n1',
+        subject: 'maths',
+        title: 'Must-Know Higher Maths Formula Sheet',
+        tags: ['Algebra', 'Geometry', 'Trigonometry'],
+        content: `• Area of a Trapezium = ½(a + b)h
+• Volume of a Prism = Area of cross-section × length
+• Pythagoras' Theorem: a² + b² = c²
+• Sine Rule: a / sin(A) = b / sin(B) = c / sin(C)
+• Area of any Triangle: ½ab·sin(C)
+• Compound Interest: Total = Principal × (1 + r/100)ⁿ
+• Density = Mass ÷ Volume | Speed = Distance ÷ Time`
+      },
+      {
+        id: 'n2',
+        subject: 'science',
+        title: 'GCSE Physics Paper 1 & 2 Core Equations',
+        tags: ['Physics', 'Equations', 'Units'],
+        content: `• Work Done: W = F × s (Joules)
+• Power: P = E ÷ t  or  P = W ÷ t (Watts)
+• Efficiency = Useful Output Energy ÷ Total Input Energy
+• Charge Flow: Q = I × t (Coulombs)
+• Potential Difference: V = I × R (Volts)
+• Electrical Power: P = V × I  or  P = I² × R
+• Wave Speed: v = f × λ (m/s)
+• Momentum: p = m × v (kg m/s)`
+      },
+      {
+        id: 'n3',
+        subject: 'science',
+        title: 'Biology: Osmosis, Diffusion & Active Transport',
+        tags: ['Biology', 'Paper 1', 'Cells'],
+        content: `1. DIFFUSION: Net movement of particles from an area of high concentration to an area of low concentration (down a concentration gradient). Passive (no ATP needed).
+2. OSMOSIS: Diffusion of water molecules from a dilute solution to a concentrated solution through a partially permeable membrane.
+3. ACTIVE TRANSPORT: Movement of substances against a concentration gradient (low to high). Requires energy from aerobic respiration (mitochondria). Example: root hair cells absorbing mineral ions.`
+      },
+      {
+        id: 'n4',
+        subject: 'english',
+        title: 'Macbeth: Grade 9 Context & Key Quotes',
+        tags: ['Shakespeare', 'Context', 'Quotes'],
+        content: `• JACOBEAN CONTEXT: Written in 1606 for King James I (who wrote 'Daemonologie' and survived the Gunpowder Plot). Regicide was viewed as a sin against the Divine Right of Kings.
+• "Look like th' innocent flower, / But be the serpent under't." — Lady Macbeth uses biblical imagery (Garden of Eden) to urge deception.
+• "Unsex me here" — Rejects Jacobean patriarchal expectations of maternal femininity.
+• "Life's but a walking shadow, a poor player" — Nihilistic metaphor in Act 5 showing Macbeth's spiritual collapse.`
+      },
+      {
+        id: 'n5',
+        subject: 'history',
+        title: 'Weimar Germany Timeline (1918–1929)',
+        tags: ['Germany', 'Dates', 'Paper 3'],
+        content: `• Nov 1918: Kaiser Wilhelm II abdicates; Armistice signed ("November Criminals").
+• Jan 1919: Spartacist Uprising (Communist revolt crushed by Freikorps).
+• June 1919: Treaty of Versailles signed.
+• Mar 1920: Kapp Putsch (right-wing Freikorps rebellion defeated by Berlin workers' general strike).
+• Jan–Nov 1923: French occupation of the Ruhr & Hyperinflation crisis; Munich Putsch (Nov 1923).
+• 1924–1929: Stresemann's "Golden Years" — Rentenmark, Dawes Plan (1924), Locarno Pact (1925), League of Nations (1926), Young Plan (1929).`
+      },
+      {
+        id: 'n6',
+        subject: 'cs',
+        title: 'CPU Performance & Von Neumann Architecture',
+        tags: ['Architecture', 'Paper 1', 'Hardware'],
+        content: `• VON NEUMANN ARCHITECTURE: Both program instructions and data are stored together in the same main memory (RAM).
+• KEY REGISTERS:
+  - PC (Program Counter): Holds address of next instruction.
+  - ACC (Accumulator): Stores intermediate arithmetic/logic results from ALU.
+• THREE FACTORS AFFECTING CPU PERFORMANCE:
+  1. Clock Speed (GHz): More FDE cycles executed per second.
+  2. Cache Size: Fast memory inside CPU; stores frequently used instructions so fewer slow RAM fetches occur.
+  3. Number of Cores: Multiple independent processing units allow parallel execution.`
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. STATE MANAGEMENT & PERSISTENCE (localStorage)
+     * ============================================================================
+     */
+    const DEFAULT_STATE = {
+      activeTab: 'dashboard',
+      darkMode: false,
+      xp: 120,
+      streak: 3,
+      lastStudyDate: new Date().toDateString(),
+      examDate: '2027-05-10',
+      flashcards: INITIAL_FLASHCARDS,
+      masteredIds: ['fc-m1', 'fc-s1'],
+      notes: INITIAL_NOTES,
+      quizStats: {
+        attempted: 4,
+        correct: 3
+      },
+      tasks: [
+        { id: 't1', text: 'Review Quadratic Formula & complete 5 Maths flashcards', subject: 'maths', done: true },
+        { id: 't2', text: 'Memorise Physics Paper 1 Energy & Electricity equations', subject: 'science', done: false },
+        { id: 't3', text: 'Plan 30-mark essay paragraph on Lady Macbeth\'s ambition', subject: 'english', done: false },
+        { id: 't4', text: 'Complete a 10-question mixed GCSE Practice Quiz', subject: 'cs', done: false }
+      ],
+      pomodoro: {
+        studyMins: 25,
+        breakMins: 5,
+        sessionsCompleted: 2
+      }
+    };
+
+    let state = loadState();
+
+    // Ephemeral UI state (not saved to localStorage)
+    let ui = {
+      flashcardSubject: 'all',
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      flashcardShuffledOrder: null,
+      quizSubject: 'all',
+      quizQuestions: [],
+      quizCurrentIndex: 0,
+      quizSelectedOption: null,
+      quizScore: 0,
+      quizMissed: [],
+      quizFinished: false,
+      notesSubject: 'all',
+      notesSearch: ''
+    };
+
+    // Pomodoro Live Timer State
+    let timer = {
+      mode: 'study', // 'study' | 'break'
+      secondsLeft: state.pomodoro.studyMins * 60,
+      running: false,
+      intervalId: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          quizStats: { ...DEFAULT_STATE.quizStats, ...(parsed.quizStats || {}) },
+          pomodoro: { ...DEFAULT_STATE.pomodoro, ...(parsed.pomodoro || {}) }
+        };
+        // Update daily streak check
+        const today = new Date().toDateString();
+        if (merged.lastStudyDate !== today) {
+          const yesterday = new Date(Date.now() - 86400000).toDateString();
+          if (merged.lastStudyDate === yesterday) {
+            merged.streak += 1;
+          } else {
+            merged.streak = 1;
+          }
+          merged.lastStudyDate = today;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        }
+        return merged;
+      } catch (err) {
+        console.error('Failed to load state:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateGlobalChrome();
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. GRADE RANK & GAMIFICATION ENGINE (Grade 4 -> Grade 9)
+     * ============================================================================
+     */
+    const GRADE_THRESHOLDS = [
+      { grade: 4, minXp: 0, title: 'Pass Foundation' },
+      { grade: 5, minXp: 250, title: 'Strong Pass' },
+      { grade: 6, minXp: 600, title: 'Solid Merit' },
+      { grade: 7, minXp: 1100, title: 'Distinction Tier' },
+      { grade: 8, minXp: 1800, title: 'Elite Scholar' },
+      { grade: 9, minXp: 2800, title: 'Top 3% Mastery' }
+    ];
+
+    function getRankInfo(xp) {
+      let current = GRADE_THRESHOLDS[0];
+      let next = GRADE_THRESHOLDS[1];
+      for (let i = 0; i < GRADE_THRESHOLDS.length; i++) {
+        if (xp >= GRADE_THRESHOLDS[i].minXp) {
+          current = GRADE_THRESHOLDS[i];
+          next = GRADE_THRESHOLDS[i + 1] || null;
+        }
+      }
+      const progressPct = next
+        ? Math.min(100, Math.round(((xp - current.minXp) / (next.minXp - current.minXp)) * 100))
+        : 100;
+      return { current, next, progressPct };
+    }
+
+    function awardXP(amount, reason) {
+      const oldRank = getRankInfo(state.xp).current.grade;
+      state.xp += amount;
+      const newRank = getRankInfo(state.xp).current.grade;
+      saveState();
+
+      if (newRank > oldRank) {
+        showToast(`RANK UP! You reached Grade ${newRank}! (+${amount} XP)`, 'emerald');
+      } else if (reason) {
+        showToast(`+${amount} XP — ${reason}`, 'indigo');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 4. UI UTILITIES: TOASTS, MODALS, DARK MODE, AUDIO CHIME
+     * ============================================================================
+     */
+    function applyTheme() {
+      const root = document.documentElement;
+      if (state.darkMode) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+    }
+
+    function showToast(message, tone = 'indigo') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const tones = {
+        indigo: 'bg-slate-900 dark:bg-indigo-600 text-white border-slate-800 dark:border-indigo-500',
+        emerald: 'bg-emerald-600 text-white border-emerald-500',
+        amber: 'bg-amber-500 text-slate-950 border-amber-400'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-y-2 opacity-0 ${tones[tone] || tones.indigo}`;
+      toast.innerHTML = `<i class="ph-bold ph-sparkle text-base shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(htmlContent) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = htmlContent;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.12 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.12);
+          osc.stop(ctx.currentTime + idx * 0.12 + 0.46);
+        });
+      } catch (e) {
+        // Audio blocked or unsupported
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * ============================================================================
+     * 5. NAVIGATION & GLOBAL CHROME UPDATES
+     * ============================================================================
+     */
+    const TAB_META = {
+      dashboard: { title: 'Dashboard', subtitle: 'Your daily GCSE command centre & grade tracker' },
+      flashcards: { title: 'Interactive 3D Flashcards', subtitle: 'Active recall decks • Click card or press Spacebar to flip' },
+      quizzes: { title: 'Exam-Style Practice Quizzes', subtitle: 'Test your knowledge with instant AQA/Edexcel exam tips' },
+      notes: { title: 'Revision Notes & Cheat Sheets', subtitle: 'High-yield formulas, quotes, dates & core processes' },
+      planner: { title: 'Study Planner & Pomodoro Timer', subtitle: 'Stay locked in with timed focus sessions & task checklists' }
+    };
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      // Close mobile sidebar if open
+      const sidebarBody = document.getElementById('sidebar-body');
+      if (window.innerWidth < 1024 && !sidebarBody.classList.contains('hidden')) {
+        sidebarBody.classList.add('hidden');
+      }
+
+      if (tabId === 'quizzes' && ui.quizQuestions.length === 0) {
+        initQuiz(ui.quizSubject);
+      }
+
+      saveState();
+      renderCurrentTab();
+    }
+
+    function updateGlobalChrome() {
+      const rank = getRankInfo(state.xp);
+
+      // Update Sidebar & Header Rank/XP/Streak
+      document.getElementById('sidebar-grade-badge').innerHTML = `<i class="ph-bold ph-arrow-up-right"></i> Grade ${rank.current.grade}`;
+      document.getElementById('sidebar-xp-text').textContent = `${state.xp} XP`;
+      document.getElementById('sidebar-next-grade').textContent = rank.next
+        ? `Next: Grade ${rank.next.grade} (${rank.next.minXp} XP)`
+        : 'Max Grade 9 Reached!';
+      document.getElementById('sidebar-xp-bar').style.width = `${rank.progressPct}%`;
+
+      document.getElementById('header-streak').textContent = `${state.streak} Day${state.streak === 1 ? '' : 's'}`;
+      document.getElementById('header-rank').textContent = `Grade ${rank.current.grade} • ${state.xp} XP`;
+      document.getElementById('nav-badge-cards').textContent = state.flashcards.length;
+
+      // Active tab styling
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === state.activeTab;
+        if (isCurrent) {
+          btn.className = 'tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-500/20';
+        } else {
+          btn.className = 'tab-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-900 dark:hover:text-white';
+        }
+      });
+
+      const meta = TAB_META[state.activeTab] || TAB_META.dashboard;
+      document.getElementById('header-title').textContent = meta.title;
+      document.getElementById('header-subtitle').textContent = meta.subtitle;
+    }
+
+    function renderCurrentTab() {
+      updateGlobalChrome();
+      const container = document.getElementById('view-container');
+      switch (state.activeTab) {
+        case 'dashboard':
+          container.innerHTML = renderDashboardView();
+          break;
+        case 'flashcards':
+          container.innerHTML = renderFlashcardsView();
+          break;
+        case 'quizzes':
+          container.innerHTML = renderQuizzesView();
+          break;
+        case 'notes':
+          container.innerHTML = renderNotesView();
+          break;
+        case 'planner':
+          container.innerHTML = renderPlannerView();
+          break;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 6. VIEW 1: DASHBOARD
+     * ============================================================================
+     */
+    function getDaysUntilExam() {
+      const target = new Date(state.examDate + 'T09:00:00');
+      const now = new Date();
+      const diff = target - now;
+      return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+    }
+
+    function renderDashboardView() {
+      const rank = getRankInfo(state.xp);
+      const daysLeft = getDaysUntilExam();
+      const totalCards = state.flashcards.length;
+      const masteredCount = state.masteredIds.filter(id => state.flashcards.some(c => c.id === id)).length;
+      const overallMastery = totalCards > 0 ? Math.round((masteredCount / totalCards) * 100) : 0;
+      const quizAccuracy = state.quizStats.attempted > 0
+        ? Math.round((state.quizStats.correct / state.quizStats.attempted) * 100)
+        : 0;
+
+      // Deterministic "Topic of the Day" based on day of year
+      const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      const featuredCard = state.flashcards[dayOfYear % state.flashcards.length] || state.flashcards[0];
+      const featuredSub = SUBJECTS[featuredCard.subject] || SUBJECTS.maths;
+
+      // Subject Mastery Rows
+      const subjectRowsHtml = Object.values(SUBJECTS).map(sub => {
+        const subCards = state.flashcards.filter(c => c.subject === sub.id);
+        const subMastered = subCards.filter(c => state.masteredIds.includes(c.id)).length;
+        const pct = subCards.length > 0 ? Math.round((subMastered / subCards.length) * 100) : 0;
+
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40 transition">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg flex items-center justify-center ${sub.badgeClass}">
+                  <i class="ph-bold ${sub.icon} text-base"></i>
+                </span>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">${sub.name}</h4>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">${sub.board}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-mono font-bold text-slate-800 dark:text-slate-200">${pct}%</span>
+                <p class="text-[11px] text-slate-400">${subMastered}/${subCards.length} cards</p>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div class="h-full ${sub.barClass} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-6">
+          <!-- Hero Welcome Banner -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-600 animate-gradient p-6 sm:p-8 text-white shadow-xl shadow-indigo-500/15">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold uppercase tracking-wider mb-3">
+                  <i class="ph-bold ph-trend-up"></i>
+                  <span>GradeUP Target: Grade 9 Excellence</span>
+                </div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight leading-tight">
+                  Level up your GCSEs with GradeUP
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-indigo-100 leading-relaxed">
+                  You are currently at <strong class="text-white">Grade ${rank.current.grade} (${rank.current.title})</strong> with <strong class="text-white">${state.xp} XP</strong>. Every flashcard mastered and quiz completed pushes you closer to Grade 9.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <button onclick="switchTab('flashcards')" class="inline-flex items-center gap-2 bg-white text-indigo-700 hover:bg-indigo-50 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition">
+                    <i class="ph-bold ph-cards text-base"></i>
+                    <span>Start Flashcards</span>
+                  </button>
+                  <button onclick="switchTab('quizzes')" class="inline-flex items-center gap-2 bg-slate-950/30 hover:bg-slate-950/45 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                    <i class="ph-bold ph-exam text-base"></i>
+                    <span>Take Practice Quiz</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live GCSE Countdown Card -->
+              <div class="bg-slate-950/35 backdrop-blur-md border border-white/20 rounded-2xl p-5 min-w-[230px] text-center shrink-0">
+                <div class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-300">
+                  <i class="ph-bold ph-calendar-check"></i>
+                  <span>GCSE Exam Countdown</span>
+                </div>
+                <div class="font-mono text-4xl sm:text-5xl font-extrabold my-1.5 tracking-tight">
+                  ${daysLeft}
+                </div>
+                <p class="text-xs text-indigo-100 font-medium">Days until ${new Date(state.examDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                <button onclick="openSettingsModal()" class="mt-3 text-[11px] font-semibold underline text-white/80 hover:text-white">
+                  Change exam date
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Key Metric Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Grade Progression</span>
+                <span class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <i class="ph-bold ph-trend-up text-lg"></i>
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">Grade ${rank.current.grade}</span>
+                <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">${state.xp} XP</span>
+              </div>
+              <div class="mt-2.5 w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-600 rounded-full" style="width: ${rank.progressPct}%"></div>
+              </div>
+              <p class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                ${rank.next ? `${rank.next.minXp - state.xp} XP needed for Grade ${rank.next.grade}` : 'Top Grade 9 achieved!'}
+              </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Deck Mastery</span>
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <i class="ph-bold ph-check-circle text-lg"></i>
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">${overallMastery}%</span>
+                <span class="text-xs font-semibold text-slate-500">(${masteredCount}/${totalCards})</span>
+              </div>
+              <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Flashcards rated "Mastered" across all 5 subjects</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Quiz Accuracy</span>
+                <span class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                  <i class="ph-bold ph-target text-lg"></i>
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">${quizAccuracy}%</span>
+                <span class="text-xs font-semibold text-slate-500">(${state.quizStats.correct}/${state.quizStats.attempted} qs)</span>
+              </div>
+              <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Exam-style multiple choice accuracy score</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-2xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Focus Sessions</span>
+                <span class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                  <i class="ph-bold ph-fire text-lg"></i>
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-2">
+                <span class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">${state.pomodoro.sessionsCompleted}</span>
+                <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">${state.streak}d streak</span>
+              </div>
+              <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Completed Pomodoro deep-focus blocks</p>
+            </div>
+          </div>
+
+          <!-- Middle Section: Subject Mastery & Topic of the Day -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Subject Breakdown -->
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-2xs">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">Subject Mastery Overview</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Progress across your core UK GCSE subjects</p>
+                </div>
+                <button onclick="switchTab('flashcards')" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                  Practice Decks →
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${subjectRowsHtml}
+              </div>
+            </div>
+
+            <!-- Topic of the Day Highlight + Quick Tasks -->
+            <div class="flex flex-col gap-6">
+              <!-- Topic of the Day -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-2xs flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                      <i class="ph-fill ph-star"></i> Topic of the Day
+                    </span>
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg ${featuredSub.badgeClass}">${featuredSub.short}</span>
+                  </div>
+                  <p class="text-xs font-semibold text-slate-400 mb-1">${escapeHtml(featuredCard.topic)}</p>
+                  <h4 class="font-bold text-base text-slate-900 dark:text-white leading-snug">
+                    ${escapeHtml(featuredCard.front)}
+                  </h4>
+                  <div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-600 dark:text-slate-300 whitespace-pre-line">
+                    ${escapeHtml(featuredCard.back)}
+                  </div>
+                </div>
+                <button onclick="jumpToSubjectFlashcards('${featuredCard.subject}')" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-500 text-white text-xs font-bold transition">
+                  Revise More ${featuredSub.short} Cards
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function jumpToSubjectFlashcards(subjectId) {
+      ui.flashcardSubject = subjectId;
+      ui.flashcardIndex = 0;
+      ui.flashcardFlipped = false;
+      ui.flashcardShuffledOrder = null;
+      switchTab('flashcards');
+    }
+
+    /**
+     * ============================================================================
+     * 7. VIEW 2: INTERACTIVE 3D FLASHCARDS
+     * ============================================================================
+     */
+    function getFilteredFlashcards() {
+      let cards = ui.flashcardSubject === 'all'
+        ? [...state.flashcards]
+        : state.flashcards.filter(c => c.subject === ui.flashcardSubject);
+
+      if (ui.flashcardShuffledOrder) {
+        const orderMap = new Map(ui.flashcardShuffledOrder.map((id, i) => [id, i]));
+        cards.sort((a, b) => (orderMap.get(a.id) ?? 999) - (orderMap.get(b.id) ?? 999));
+      }
+      return cards;
+    }
+
+    function renderFlashcardsView() {
+      const cards = getFilteredFlashcards();
+      if (ui.flashcardIndex >= cards.length) ui.flashcardIndex = Math.max(0, cards.length - 1);
+      const currentCard = cards[ui.flashcardIndex];
+
+      // Subject Filter Pills
+      const filterPills = [
+        { id: 'all', label: `All Subjects (${state.flashcards.length})` },
+        ...Object.values(SUBJECTS).map(s => ({
+          id: s.id,
+          label: `${s.short} (${state.flashcards.filter(c => c.subject === s.id).length})`
+        }))
+      ].map(f => {
+        const active = ui.flashcardSubject === f.id;
+        return `
+          <button onclick="setFlashcardSubject('${f.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300'
+          }">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+
+      if (!currentCard) {
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 overflow-x-auto pb-1">${filterPills}</div>
+              <button onclick="openAddFlashcardModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm transition">
+                <i class="ph-bold ph-plus"></i> Add Custom Flashcard
+              </button>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center">
+              <p class="text-slate-500 dark:text-slate-400 font-medium">No flashcards in this subject yet. Add your first custom card!</p>
+            </div>
+          </div>
+        `;
+      }
+
+      const sub = SUBJECTS[currentCard.subject] || SUBJECTS.maths;
+      const isMastered = state.masteredIds.includes(currentCard.id);
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <!-- Filter & Action Toolbar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              ${filterPills}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="toggleShuffleFlashcards()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+                ui.flashcardShuffledOrder
+                  ? 'bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+              }">
+                <i class="ph-bold ph-shuffle"></i>
+                <span>${ui.flashcardShuffledOrder ? 'Shuffled' : 'Shuffle'}</span>
+              </button>
+              <button onclick="openAddFlashcardModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition">
+                <i class="ph-bold ph-plus"></i>
+                <span>Add Flashcard</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Deck Progress Header -->
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
+            <span>Card <strong class="text-slate-900 dark:text-white">${ui.flashcardIndex + 1}</strong> of ${cards.length}</span>
+            <span class="inline-flex items-center gap-1.5">
+              Status:
+              ${isMastered
+                ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">● Mastered</span>'
+                : '<span class="text-amber-600 dark:text-amber-400 font-bold">● Needs Practice</span>'}
+            </span>
+          </div>
+
+          <!-- 3D Flip Card Stage -->
+          <div class="perspective-1000 w-full h-[330px] sm:h-[370px] cursor-pointer select-none" onclick="flipFlashcard()">
+            <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d ${ui.flashcardFlipped ? 'rotate-y-180' : ''}">
+              
+              <!-- FRONT FACE (Question / Prompt) -->
+              <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 border-2 border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-lg flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold ${sub.badgeClass}">
+                    <i class="ph-bold ${sub.icon}"></i> ${sub.name}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-400">${escapeHtml(currentCard.topic)}</span>
+                </div>
+
+                <div class="my-auto text-center px-2 sm:px-6">
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-indigo-500 mb-2 block">Question / Prompt</span>
+                  <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white leading-snug">
+                    ${escapeHtml(currentCard.front)}
+                  </h3>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-400">
+                  <i class="ph-bold ph-arrows-clockwise"></i>
+                  <span>Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-[11px]">Space</kbd> to reveal answer</span>
+                </div>
+              </div>
+
+              <!-- BACK FACE (Answer & Exam Tip) -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-slate-900 to-indigo-950 text-white border-2 border-indigo-500/40 rounded-3xl p-6 sm:p-10 shadow-xl flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300">
+                    <i class="ph-bold ph-check-circle"></i> Model Answer
+                  </span>
+                  <span class="text-xs font-semibold text-indigo-300">${escapeHtml(currentCard.topic)}</span>
+                </div>
+
+                <div class="my-auto text-center px-2 sm:px-6 overflow-y-auto max-h-52">
+                  <p class="text-base sm:text-xl font-semibold text-white leading-relaxed whitespace-pre-line">
+                    ${escapeHtml(currentCard.back)}
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 text-xs text-indigo-300">
+                  <span>Rate your confidence below to update GradeUP mastery</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Confidence & Navigation Controls -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <button onclick="prevFlashcard()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition">
+                <i class="ph-bold ph-arrow-left"></i> Previous
+              </button>
+              <button onclick="nextFlashcard()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold transition">
+                Next <i class="ph-bold ph-arrow-right"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+              <button onclick="rateFlashcard('${currentCard.id}', false)" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-bold transition">
+                <i class="ph-bold ph-arrows-clockwise"></i> Needs Practice
+              </button>
+              <button onclick="rateFlashcard('${currentCard.id}', true)" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition">
+                <i class="ph-bold ph-check-circle"></i> Mastered (+15 XP)
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setFlashcardSubject(subId) {
+      ui.flashcardSubject = subId;
+      ui.flashcardIndex = 0;
+      ui.flashcardFlipped = false;
+      renderCurrentTab();
+    }
+
+    function toggleShuffleFlashcards() {
+      if (ui.flashcardShuffledOrder) {
+        ui.flashcardShuffledOrder = null;
+      } else {
+        const ids = state.flashcards.map(c => c.id);
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+        ui.flashcardShuffledOrder = ids;
+      }
+      ui.flashcardIndex = 0;
+      ui.flashcardFlipped = false;
+      renderCurrentTab();
+    }
+
+    function flipFlashcard() {
+      ui.flashcardFlipped = !ui.flashcardFlipped;
+      const inner = document.getElementById('flashcard-inner');
+      if (inner) {
+        inner.classList.toggle('rotate-y-180', ui.flashcardFlipped);
+      }
+    }
+
+    function prevFlashcard() {
+      const cards = getFilteredFlashcards();
+      if (!cards.length) return;
+      ui.flashcardIndex = (ui.flashcardIndex - 1 + cards.length) % cards.length;
+      ui.flashcardFlipped = false;
+      renderCurrentTab();
+    }
+
+    function nextFlashcard() {
+      const cards = getFilteredFlashcards();
+      if (!cards.length) return;
+      ui.flashcardIndex = (ui.flashcardIndex + 1) % cards.length;
+      ui.flashcardFlipped = false;
+      renderCurrentTab();
+    }
+
+    function rateFlashcard(cardId, mastered) {
+      const alreadyMastered = state.masteredIds.includes(cardId);
+      if (mastered) {
+        if (!alreadyMastered) {
+          state.masteredIds.push(cardId);
+          awardXP(15, 'Card Mastered!');
+        } else {
+          showToast('Card already mastered — moving to next!', 'emerald');
+        }
+      } else {
+        state.masteredIds = state.masteredIds.filter(id => id !== cardId);
+        saveState();
+        showToast('Marked for extra practice', 'amber');
+      }
+      nextFlashcard();
+    }
+
+    function openAddFlashcardModal() {
+      const subjectOptions = Object.values(SUBJECTS)
+        .map(s => `<option value="${s.id}">${s.name}</option>`)
+        .join('');
+
+      openModal(`
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Create Custom Flashcard</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i class="ph-bold ph-x text-lg"></i>
+            </button>
+          </div>
+          <form onsubmit="handleCreateFlashcard(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">GCSE Subject</label>
+                <select id="fc-new-subject" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">
+                  ${subjectOptions}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Topic Name</label>
+                <input id="fc-new-topic" type="text" required placeholder="e.g. Organic Chemistry" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Front (Question / Prompt)</label>
+              <textarea id="fc-new-front" rows="2" required placeholder="Enter exam question or key term..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Back (Answer & Mark Scheme Tip)</label>
+              <textarea id="fc-new-back" rows="3" required placeholder="Enter concise Grade 9 answer..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm">Save Flashcard (+10 XP)</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function handleCreateFlashcard(e) {
+      e.preventDefault();
+      const subject = document.getElementById('fc-new-subject').value;
+      const topic = document.getElementById('fc-new-topic').value.trim();
+      const front = document.getElementById('fc-new-front').value.trim();
+      const back = document.getElementById('fc-new-back').value.trim();
+
+      state.flashcards.unshift({
+        id: 'fc-custom-' + Date.now(),
+        subject,
+        topic,
+        front,
+        back
+      });
+      ui.flashcardSubject = subject;
+      ui.flashcardIndex = 0;
+      ui.flashcardFlipped = false;
+      closeModal();
+      awardXP(10, 'Custom Flashcard Added');
+      renderCurrentTab();
+    }
+
+    /**
+     * ============================================================================
+     * 8. VIEW 3: EXAM-STYLE PRACTICE QUIZZES
+     * ============================================================================
+     */
+    function initQuiz(subjectId = 'all', customList = null) {
+      ui.quizSubject = subjectId;
+      const pool = customList || (subjectId === 'all'
+        ? [...INITIAL_QUIZZES]
+        : INITIAL_QUIZZES.filter(q => q.subject === subjectId));
+
+      // Shuffle questions
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      ui.quizQuestions = pool;
+      ui.quizCurrentIndex = 0;
+      ui.quizSelectedOption = null;
+      ui.quizScore = 0;
+      ui.quizMissed = [];
+      ui.quizFinished = false;
+    }
+
+    function renderQuizzesView() {
+      const subjectPills = [
+        { id: 'all', label: 'Mixed GCSE Paper' },
+        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: s.short }))
+      ].map(s => {
+        const active = ui.quizSubject === s.id;
+        return `
+          <button onclick="startSubjectQuiz('${s.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300'
+          }">
+            ${s.label}
+          </button>
+        `;
+      }).join('');
+
+      if (ui.quizFinished) {
+        const total = ui.quizQuestions.length;
+        const pct = total > 0 ? Math.round((ui.quizScore / total) * 100) : 0;
+        return `
+          <div class="max-w-2xl mx-auto space-y-6">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">${subjectPills}</div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center shadow-lg">
+              <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                <i class="ph-fill ph-trophy text-3xl"></i>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-slate-900 dark:text-white">Quiz Complete!</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">You scored <strong class="text-slate-900 dark:text-white">${ui.quizScore} out of ${total} (${pct}%)</strong></p>
+
+              <div class="my-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-sm font-bold">
+                <i class="ph-bold ph-sparkle"></i>
+                <span>+${ui.quizScore * 20} XP Earned</span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+                <button onclick="startSubjectQuiz('${ui.quizSubject}')" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition">
+                  Restart Full Quiz
+                </button>
+                ${ui.quizMissed.length > 0 ? `
+                  <button onclick="retryMissedQuestions()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-sm transition">
+                    Retry ${ui.quizMissed.length} Missed Question${ui.quizMissed.length === 1 ? '' : 's'}
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const q = ui.quizQuestions[ui.quizCurrentIndex];
+      if (!q) return '';
+      const sub = SUBJECTS[q.subject] || SUBJECTS.maths;
+      const answered = ui.quizSelectedOption !== null;
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let btnClass = 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-800 dark:text-slate-200';
+        let iconHtml = `<span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-mono font-bold shrink-0">${String.fromCharCode(65 + idx)}</span>`;
+
+        if (answered) {
+          if (idx === q.answerIndex) {
+            btnClass = 'bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+            iconHtml = `<span class="w-7 h-7 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0"><i class="ph-bold ph-check"></i></span>`;
+          } else if (idx === ui.quizSelectedOption) {
+            btnClass = 'bg-rose-500/15 border-rose-500 text-rose-900 dark:text-rose-200';
+            iconHtml = `<span class="w-7 h-7 rounded-lg bg-rose-500 text-white flex items-center justify-center shrink-0"><i class="ph-bold ph-x"></i></span>`;
+          } else {
+            btnClass = 'opacity-55 bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800';
+          }
+        }
+
+        return `
+          <button ${answered ? 'disabled' : `onclick="selectQuizOption(${idx})"`} class="w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 font-semibold text-sm ${btnClass}">
+            ${iconHtml}
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6">
+          <!-- Subject Filter -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">${subjectPills}</div>
+
+          <!-- Question Card -->
+          <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold ${sub.badgeClass}">
+                <i class="ph-bold ${sub.icon}"></i> ${sub.name}
+              </span>
+              <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
+                Question ${ui.quizCurrentIndex + 1} / ${ui.quizQuestions.length} • Score: ${ui.quizScore}
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-snug mb-6">
+              ${escapeHtml(q.question)}
+            </h3>
+
+            <div class="space-y-3">
+              ${optionsHtml}
+            </div>
+
+            ${answered ? `
+              <div class="mt-6 p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-1">
+                  <i class="ph-fill ph-lightbulb"></i>
+                  <span>Examiner Mark-Scheme Tip</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  ${escapeHtml(q.explanation)}
+                </p>
+              </div>
+
+              <div class="mt-6 flex justify-end">
+                <button onclick="nextQuizQuestion()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md transition">
+                  <span>${ui.quizCurrentIndex + 1 >= ui.quizQuestions.length ? 'Finish & Claim XP' : 'Next Question'}</span>
+                  <i class="ph-bold ph-arrow-right"></i>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function startSubjectQuiz(subId) {
+      initQuiz(subId);
+      renderCurrentTab();
+    }
+
+    function retryMissedQuestions() {
+      initQuiz(ui.quizSubject, [...ui.quizMissed]);
+      renderCurrentTab();
+    }
+
+    function selectQuizOption(idx) {
+      if (ui.quizSelectedOption !== null) return;
+      ui.quizSelectedOption = idx;
+      const q = ui.quizQuestions[ui.quizCurrentIndex];
+      state.quizStats.attempted += 1;
+
+      if (idx === q.answerIndex) {
+        ui.quizScore += 1;
+        state.quizStats.correct += 1;
+      } else {
+        ui.quizMissed.push(q);
+      }
+      saveState();
+      renderCurrentTab();
+    }
+
+    function nextQuizQuestion() {
+      if (ui.quizCurrentIndex + 1 >= ui.quizQuestions.length) {
+        ui.quizFinished = true;
+        if (ui.quizScore > 0) {
+          awardXP(ui.quizScore * 20, `Quiz Completed (${ui.quizScore}/${ui.quizQuestions.length})`);
+        }
+      } else {
+        ui.quizCurrentIndex += 1;
+        ui.quizSelectedOption = null;
+      }
+      renderCurrentTab();
+    }
+
+    /**
+     * ============================================================================
+     * 9. VIEW 4: REVISION NOTES & CHEAT SHEETS
+     * ============================================================================
+     */
+    function renderNotesView() {
+      const query = ui.notesSearch.toLowerCase().trim();
+      const filteredNotes = state.notes.filter(n => {
+        const matchesSub = ui.notesSubject === 'all' || n.subject === ui.notesSubject;
+        const matchesSearch = !query ||
+          n.title.toLowerCase().includes(query) ||
+          n.content.toLowerCase().includes(query) ||
+          (n.tags && n.tags.some(t => t.toLowerCase().includes(query)));
+        return matchesSub && matchesSearch;
+      });
+
+      const filterPills = [
+        { id: 'all', label: 'All Cheat Sheets' },
+        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: s.short }))
+      ].map(f => {
+        const active = ui.notesSubject === f.id;
+        return `
+          <button onclick="setNotesSubject('${f.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap ${
+            active
+              ? 'bg-indigo-600 text-white shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-300'
+          }">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+
+      const cardsHtml = filteredNotes.length
+        ? filteredNotes.map(note => {
+            const sub = SUBJECTS[note.subject] || SUBJECTS.maths;
+            const tagsHtml = (note.tags || [])
+              .map(t => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[11px] font-semibold">#${escapeHtml(t)}</span>`)
+              .join('');
+
+            return `
+              <article class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-2xs flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-500/40 transition">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold ${sub.badgeClass}">
+                      <i class="ph-bold ${sub.icon}"></i> ${sub.short}
+                    </span>
+                    <div class="flex items-center gap-1.5">${tagsHtml}</div>
+                  </div>
+                  <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-3">
+                    ${escapeHtml(note.title)}
+                  </h3>
+                  <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line font-medium">
+                    ${escapeHtml(note.content)}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')
+        : `<div class="col-span-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center text-slate-500">No revision notes matched your search filter.</div>`;
+
+      return `
+        <div class="space-y-6">
+          <!-- Search & Filter Bar -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              ${filterPills}
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div class="relative">
+                <i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input
+                  type="text"
+                  value="${escapeHtml(ui.notesSearch)}"
+                  oninput="setNotesSearch(this.value)"
+                  placeholder="Search formulas, quotes, dates..."
+                  class="w-full sm:w-64 pl-9 pr-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium focus:outline-none focus:border-indigo-500"
+                />
+              </div>
+              <button onclick="openAddNoteModal()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition shrink-0">
+                <i class="ph-bold ph-plus"></i>
+                <span>Add Note</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Notes Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function setNotesSubject(subId) {
+      ui.notesSubject = subId;
+      renderCurrentTab();
+    }
+
+    function setNotesSearch(val) {
+      ui.notesSearch = val;
+      renderCurrentTab();
+    }
+
+    function openAddNoteModal() {
+      const subjectOptions = Object.values(SUBJECTS)
+        .map(s => `<option value="${s.id}">${s.name}</option>`)
+        .join('');
+
+      openModal(`
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Add Revision Cheat Sheet</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i class="ph-bold ph-x text-lg"></i>
+            </button>
+          </div>
+          <form onsubmit="handleCreateNote(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Subject</label>
+                <select id="note-new-subject" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                  ${subjectOptions}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Tags (comma separated)</label>
+                <input id="note-new-tags" type="text" placeholder="e.g. Paper 2, Quotes" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Cheat Sheet Title</label>
+              <input id="note-new-title" type="text" required placeholder="e.g. Macbeth Key Quotations & Themes" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Summary / Bullet Points</label>
+              <textarea id="note-new-content" rows="5" required placeholder="Write concise formulas, bullet points, or key definitions..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></textarea>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm">Save Note (+15 XP)</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function handleCreateNote(e) {
+      e.preventDefault();
+      const subject = document.getElementById('note-new-subject').value;
+      const title = document.getElementById('note-new-title').value.trim();
+      const content = document.getElementById('note-new-content').value.trim();
+      const tagsRaw = document.getElementById('note-new-tags').value;
+      const tags = tagsRaw.split(',').map(t => t.trim()).filter(Boolean);
+
+      state.notes.unshift({
+        id: 'note-custom-' + Date.now(),
+        subject,
+        title,
+        tags: tags.length ? tags : ['Custom'],
+        content
+      });
+      closeModal();
+      awardXP(15, 'Revision Note Saved');
+      renderCurrentTab();
+    }
+
+    /**
+     * ============================================================================
+     * 10. VIEW 5: POMODORO FOCUS TIMER & STUDY PLANNER CHECKLIST
+     * ============================================================================
+     */
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderPlannerView() {
+      const subjectOptions = Object.values(SUBJECTS)
+        .map(s => `<option value="${s.id}">${s.short}</option>`)
+        .join('');
+
+      const tasksHtml = state.tasks.length
+        ? state.tasks.map(t => {
+            const sub = SUBJECTS[t.subject] || SUBJECTS.maths;
+            return `
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border transition ${
+                t.done
+                  ? 'bg-slate-50/70 dark:bg-slate-800/30 border-slate-200/60 dark:border-slate-800/60 opacity-70'
+                  : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+              }">
+                <button onclick="toggleTask('${t.id}')" class="flex items-center gap-3 text-left flex-1">
+                  <span class="w-5 h-5 rounded-md flex items-center justify-center border transition shrink-0 ${
+                    t.done
+                      ? 'bg-emerald-500 border-emerald-500 text-white'
+                      : 'border-slate-300 dark:border-slate-600'
+                  }">
+                    ${t.done ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                  </span>
+                  <span class="text-xs sm:text-sm font-medium ${t.done ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-200'}">
+                    ${escapeHtml(t.text)}
+                  </span>
+                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${sub.badgeClass}">${sub.short}</span>
+                  <button onclick="deleteTask('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition" title="Delete Task">
+                    <i class="ph-bold ph-trash"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p class="text-xs text-slate-500 text-center py-8">No revision tasks yet. Add your first study target above!</p>`;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Pomodoro Timer Column -->
+          <div class="lg:col-span-5 bg-slate-900 text-white border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 ${timer.running ? 'animate-ping' : ''}"></span>
+                  Focus Engine
+                </span>
+                <div class="flex bg-slate-800 p-1 rounded-xl text-xs font-bold">
+                  <button onclick="switchTimerMode('study')" class="px-3 py-1 rounded-lg transition ${timer.mode === 'study' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}">
+                    Study (${state.pomodoro.studyMins}m)
+                  </button>
+                  <button onclick="switchTimerMode('break')" class="px-3 py-1 rounded-lg transition ${timer.mode === 'break' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}">
+                    Break (${state.pomodoro.breakMins}m)
+                  </button>
+                </div>
+              </div>
+
+              <div class="my-10 text-center">
+                <div id="pomo-main-display" class="font-mono text-6xl sm:text-7xl font-extrabold tracking-tight text-white">
+                  ${formatSeconds(timer.secondsLeft)}
+                </div>
+                <p class="mt-2 text-xs text-slate-400 font-medium">
+                  ${timer.mode === 'study' ? 'Deep Revision Block • Earn +50 XP on completion' : 'Brain Recharge Break • Step away from your desk'}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-center gap-3">
+                <button onclick="togglePomodoro()" class="flex-1 max-w-[200px] inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl font-bold text-sm transition shadow-lg ${
+                  timer.running
+                    ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                    : 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                }">
+                  <i class="ph-fill ${timer.running ? 'ph-pause' : 'ph-play'} text-lg"></i>
+                  <span>${timer.running ? 'Pause' : 'Start Focus'}</span>
+                </button>
+                <button onclick="resetPomodoro()" class="p-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Reset Timer">
+                  <i class="ph-bold ph-arrow-counter-clockwise text-lg"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Durations & Session Counter -->
+            <div class="mt-8 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs">
+              <div>
+                <span class="text-slate-400">Sessions Completed:</span>
+                <strong class="text-white font-mono ml-1">${state.pomodoro.sessionsCompleted}</strong>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-slate-400">Study/Break:</label>
+                <select onchange="updatePomodoroDurations(this.value)" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-white font-semibold">
+                  <option value="25-5" ${state.pomodoro.studyMins === 25 ? 'selected' : ''}>25m / 5m</option>
+                  <option value="45-10" ${state.pomodoro.studyMins === 45 ? 'selected' : ''}>45m / 10m</option>
+                  <option value="50-10" ${state.pomodoro.studyMins === 50 ? 'selected' : ''}>50m / 10m</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- GCSE Revision Checklist Column -->
+          <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xs flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Daily GCSE Revision Checklist</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tick off study goals to earn +10 XP per task</p>
+              </div>
+              <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                ${state.tasks.filter(t => t.done).length}/${state.tasks.length} Done
+              </span>
+            </div>
+
+            <!-- Add New Task Form -->
+            <form onsubmit="handleAddTask(event)" class="flex flex-col sm:flex-row gap-2 mb-5">
+              <select id="task-new-subject" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                ${subjectOptions}
+              </select>
+              <input id="task-new-text" type="text" required placeholder="e.g. Complete 2019 AQA Maths Paper 1 past questions..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shrink-0 transition">
+                + Add Task
+              </button>
+            </form>
+
+            <!-- Tasks List -->
+            <div class="space-y-2.5 overflow-y-auto max-h-[380px] pr-1">
+              ${tasksHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function togglePomodoro() {
+      if (timer.running) {
+        clearInterval(timer.intervalId);
+        timer.running = false;
+        updateMiniPomoPill();
+        if (state.activeTab === 'planner') renderCurrentTab();
+        return;
+      }
+
+      timer.running = true;
+      updateMiniPomoPill();
+      timer.intervalId = setInterval(() => {
+        timer.secondsLeft -= 1;
+        updateTimerDisplays();
+
+        if (timer.secondsLeft <= 0) {
+          clearInterval(timer.intervalId);
+          timer.running = false;
+          playChime();
+
+          if (timer.mode === 'study') {
+            state.pomodoro.sessionsCompleted += 1;
+            awardXP(50, 'Pomodoro Study Block Complete!');
+            switchTimerMode('break');
+          } else {
+            showToast('Break finished! Ready for your next study session.', 'indigo');
+            switchTimerMode('study');
+          }
+          updateMiniPomoPill();
+        }
+      }, 1000);
+
+      if (state.activeTab === 'planner') renderCurrentTab();
+    }
+
+    function resetPomodoro() {
+      clearInterval(timer.intervalId);
+      timer.running = false;
+      timer.secondsLeft = (timer.mode === 'study' ? state.pomodoro.studyMins : state.pomodoro.breakMins) * 60;
+      updateMiniPomoPill();
+      if (state.activeTab === 'planner') renderCurrentTab();
+    }
+
+    function switchTimerMode(mode) {
+      clearInterval(timer.intervalId);
+      timer.running = false;
+      timer.mode = mode;
+      timer.secondsLeft = (mode === 'study' ? state.pomodoro.studyMins : state.pomodoro.breakMins) * 60;
+      updateMiniPomoPill();
+      if (state.activeTab === 'planner') renderCurrentTab();
+    }
+
+    function updatePomodoroDurations(val) {
+      const [s, b] = val.split('-').map(Number);
+      state.pomodoro.studyMins = s;
+      state.pomodoro.breakMins = b;
+      saveState();
+      resetPomodoro();
+    }
+
+    function updateTimerDisplays() {
+      const formatted = formatSeconds(timer.secondsLeft);
+      const mainEl = document.getElementById('pomo-main-display');
+      if (mainEl) mainEl.textContent = formatted;
+      const miniTime = document.getElementById('mini-pomo-time');
+      if (miniTime) miniTime.textContent = formatted;
+    }
+
+    function updateMiniPomoPill() {
+      const pill = document.getElementById('mini-pomo-pill');
+      if (!pill) return;
+      if (timer.running) {
+        pill.classList.remove('hidden');
+        pill.classList.add('flex');
+        document.getElementById('mini-pomo-time').textContent = formatSeconds(timer.secondsLeft);
+      } else {
+        pill.classList.add('hidden');
+        pill.classList.remove('flex');
+      }
+    }
+
+    function handleAddTask(e) {
+      e.preventDefault();
+      const subject = document.getElementById('task-new-subject').value;
+      const text = document.getElementById('task-new-text').value.trim();
+      if (!text) return;
+      state.tasks.unshift({
+        id: 'task-' + Date.now(),
+        text,
+        subject,
+        done: false
+      });
+      saveState();
+      renderCurrentTab();
+    }
+
+    function toggleTask(taskId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.done = !task.done;
+      if (task.done) {
+        awardXP(10, 'Revision Task Completed');
+      } else {
+        saveState();
+      }
+      renderCurrentTab();
+    }
+
+    function deleteTask(taskId) {
+      state.tasks = state.tasks.filter(t => t.id !== taskId);
+      saveState();
+      renderCurrentTab();
+    }
+
+    /**
+     * ============================================================================
+     * 11. SETTINGS & DATA MANAGEMENT MODAL
+     * ============================================================================
+     */
+    function openSettingsModal() {
+      openModal(`
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">GradeUP Settings</h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i class="ph-bold ph-x text-lg"></i>
+            </button>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">First GCSE Exam Date (Countdown Target)</label>
+              <input id="settings-exam-date" type="date" value="${state.examDate}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium" />
+            </div>
+
+            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400 mb-1">Reset Progress</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mb-3">Clear all XP, streak, custom cards, and notes back to GradeUP defaults.</p>
+              <button type="button" onclick="confirmResetProgress()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+                Reset All Data
+              </button>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Close</button>
+              <button type="button" onclick="saveSettingsModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm">Save Changes</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveSettingsModal() {
+      const dateInput = document.getElementById('settings-exam-date').value;
+      if (dateInput) {
+        state.examDate = dateInput;
+      }
+      saveState();
+      closeModal();
+      showToast('Exam countdown updated!', 'emerald');
+      renderCurrentTab();
+    }
+
+    function confirmResetProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      applyTheme();
+      closeModal();
+      showToast('GradeUP progress reset to defaults', 'amber');
+      renderCurrentTab();
+    }
+
+    /**
+     * ============================================================================
+     * 12. EVENT LISTENERS & BOOTSTRAP
+     * ============================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+
+      // Sidebar Navigation Clicks
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Theme Toggles
+      document.getElementById('desktop-theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('mobile-theme-toggle').addEventListener('click', toggleTheme);
+
+      // Mobile Drawer Toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        document.getElementById('sidebar-body').classList.toggle('hidden');
+      });
+
+      // Modal Backdrop Click to Close
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+
+      // Keyboard Shortcuts (Spacebar to flip card, Left/Right arrows to navigate flashcards)
+      document.addEventListener('keydown', (e) => {
+        if (state.activeTab !== 'flashcards') return;
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.code === 'ArrowRight') {
+          nextFlashcard();
+        } else if (e.code === 'ArrowLeft') {
+          prevFlashcard();
+        }
+      });
+
+      // Initialize default quiz pool and render initial view
+      initQuiz('all');
+      renderCurrentTab();
+    });
+  </script>
+</body>
+</html>
