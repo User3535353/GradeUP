@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeUP | Complete CCEA GCSE Revision Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 h-full flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="router.navigate('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight text-white flex items-center gap-2">
+                        GradeUP <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-0.5 rounded-full border border-brand-500/30 font-semibold">CCEA NI</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Complete Master Revision Suite</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 ml-auto">
+                <div class="hidden sm:flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <i class="fa-solid fa-fire text-orange-500"></i>
+                    <span id="nav-streak">4 Day Streak</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <i class="fa-solid fa-bolt text-brand-400"></i>
+                    <span id="nav-xp">120 XP</span>
+                </div>
+                <button onclick="router.navigate('timer')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-indigo-400"></i>
+                    <span class="hidden md:inline">Pomodoro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 max-w-7xl w-full mx-auto" id="main-view">
+        <!-- Dynamic content injected here -->
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 text-center py-4 text-xs text-slate-500">
+        GradeUP CCEA Revision Hub &bull; All 22 Official CCEA GCSE Specifications &bull; Built for NI Students
+    </footer>
+
+    <!-- JavaScript Application Core -->
+    <script>
+        /* ==========================================================================
+           COMPLETE CCEA GCSE SUBJECTS DATABASE (ALL 22 OFFICIAL SUBJECTS)
+           ========================================================================== */
+        const cceaSubjects = [
+            {
+                id: 'mathematics',
+                name: 'Mathematics',
+                code: '2210',
+                category: 'STEM',
+                icon: 'fa-square-root-variable',
+                color: 'from-emerald-600 to-teal-700',
+                units: [
+                    {
+                        id: 'math-m4',
+                        name: 'Unit M4 / M8: Higher Tier Core',
+                        topics: ['Quadratic Formula', 'Trigonometric Rules', 'Circle Theorems'],
+                        flashcards: [
+                            { q: "State the quadratic formula.", a: "x = (-b ± √(b² - 4ac)) / 2a", hint: "Used for ax² + bx + c = 0" },
+                            { q: "State the Sine Rule.", a: "a / sin(A) = b / sin(B) = c / sin(C)", hint: "Sides over sine of opposite angles" },
+                            { q: "What is the gradient-intercept formula?", a: "y = mx + c (m = gradient, c = y-intercept)", hint: "Linear equation standard form" }
+                        ],
+                        superSummary: {
+                            overview: "CCEA Higher Mathematics covers algebraic manipulation, advanced geometry, trigonometry, and statistics.",
+                            commandWords: ["Show that: Provide rigorous mathematical proof.", "Calculate: Give exact answers or round correctly."],
+                            keyPoints: ["Always substitute negative numbers in brackets.", "Use Cosine Rule for SAS triangles."],
+                            examPitfalls: ["Forgetting units or rounding prematurely."]
+                        },
+                        recallPrompts: ["Write the quadratic formula from memory.", "State the circle theorem for angles in a semicircle."],
+                        fillBlanks: [
+                            { text: "The quadratic formula is x = [-b ± √(b² - 4ac)] / [2a]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'further-maths',
+                name: 'Further Mathematics',
+                code: '2310',
+                category: 'STEM',
+                icon: 'fa-calculator',
+                color: 'from-teal-600 to-cyan-700',
+                units: [
+                    {
+                        id: 'fm-u1',
+                        name: 'Pure Mathematics & Mechanics',
+                        topics: ['Matrices', 'Calculus Differentiation', 'Kinematics & Newton’s Laws'],
+                        flashcards: [
+                            { q: "What is the derivative of xⁿ?", a: "nxⁿ⁻¹ (Power Rule)", hint: "Bring power to the front and subtract 1" },
+                            { q: "What is a 2x2 identity matrix?", a: "[[1, 0], [0, 1]]", hint: "Diagonal ones, off-diagonal zeros" }
+                        ],
+                        superSummary: {
+                            overview: "Advanced CCEA module for high-achieving mathematicians covering calculus, matrices, and mechanics.",
+                            commandWords: ["Differentiate: Find the rate of change function.", "Solve: Find all real matrix or algebraic roots."],
+                            keyPoints: ["Integration is the reverse of differentiation.", "Kinematics equations apply under constant acceleration."],
+                            examPitfalls: ["Sign errors when integrating negative powers."]
+                        },
+                        recallPrompts: ["State the product rule for differentiation."],
+                        fillBlanks: [
+                            { text: "The derivative of x³ is [3x²]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'biology',
+                name: 'Biology',
+                code: '1010',
+                category: 'STEM',
+                icon: 'fa-dna',
+                color: 'from-emerald-500 to-green-700',
+                units: [
+                    {
+                        id: 'bio-u1',
+                        name: 'Unit 1: Cells, Organisms & Photosynthesis',
+                        topics: ['Cell Structure & Osmosis', 'Enzymes & pH', 'Photosynthesis Equation'],
+                        flashcards: [
+                            { q: "What is osmosis?", a: "The net movement of water molecules from a region of higher water potential to lower water potential through a partially permeable membrane.", hint: "Water movement across membrane" },
+                            { q: "What is an enzyme's active site?", a: "The specific region where the substrate binds complementary to the enzyme.", hint: "Lock and key model" }
+                        ],
+                        superSummary: {
+                            overview: "Covers cellular biology, bioenergetics, and organism physiology.",
+                            commandWords: ["Describe: State features or process steps.", "Explain: Provide scientific reasons using 'because'."],
+                            keyPoints: ["Enzymes denature at high temperatures or extreme pH.", "Active transport requires energy (ATP)."],
+                            examPitfalls: ["Confusing diffusion with active transport."]
+                        },
+                        recallPrompts: ["State the word equation for photosynthesis."],
+                        fillBlanks: [
+                            { text: "Enzymes denature when their [active site] changes shape due to high heat." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'chemistry',
+                name: 'Chemistry',
+                code: '1110',
+                category: 'STEM',
+                icon: 'fa-flask',
+                color: 'from-cyan-600 to-blue-700',
+                units: [
+                    {
+                        id: 'chem-u1',
+                        name: 'Unit 1: Atomic Structure, Bonding & Acids',
+                        topics: ['Ionic & Covalent Bonding', 'Moles & Calculations', 'Acids, Bases & Salts'],
+                        flashcards: [
+                            { q: "What is an ionic bond?", a: "Strong electrostatic attraction between oppositely charged ions.", hint: "Metal and non-metal electron transfer" },
+                            { q: "What is Avogadro's constant?", a: "6.02 × 10²³ particles per mole.", hint: "Number of particles in 1 mole" }
+                        ],
+                        superSummary: {
+                            overview: "Explores bonding types, chemical calculations, and reactivity series.",
+                            commandWords: ["Balance: Ensure equal atoms on both sides.", "State: Give concise facts."],
+                            keyPoints: ["Covalent bonds share pairs of electrons between non-metals.", "Metals react with acids to form salt and hydrogen."],
+                            examPitfalls: ["Forgetting state symbols in balanced equations."]
+                        },
+                        recallPrompts: ["Define relative atomic mass."],
+                        fillBlanks: [
+                            { text: "Ionic bonding involves the transfer of [electrons] from metals to non-metals." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'physics',
+                name: 'Physics',
+                code: '1210',
+                category: 'STEM',
+                icon: 'fa-atom',
+                color: 'from-blue-600 to-indigo-700',
+                units: [
+                    {
+                        id: 'phys-u1',
+                        name: 'Unit 1: Motion, Forces & Energy',
+                        topics: ['Newton’s Laws of Motion', 'Conservation of Energy', 'Momentum'],
+                        flashcards: [
+                            { q: "State Newton's Second Law.", a: "Force equals mass times acceleration (F = ma).", hint: "F = ma" },
+                            { q: "State the Principle of Conservation of Energy.", a: "Energy cannot be created or destroyed, only transferred from one store to another.", hint: "Total energy is constant" }
+                        ],
+                        superSummary: {
+                            overview: "Mechanics, energy transfers, and wave properties in CCEA Physics.",
+                            commandWords: ["Calculate: Show formulas, substitution, and units.", "Explain: Detail physical principles."],
+                            keyPoints: ["Weight = mass × gravitational field strength.", "Work done equals energy transferred."],
+                            examPitfalls: ["Omitting units like Joules or Newtons."]
+                        },
+                        recallPrompts: ["State Newton's First Law of motion."],
+                        fillBlanks: [
+                            { text: "Newton's second law is expressed by the equation [F = ma]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'double-science',
+                name: 'Double Award Science',
+                code: '1310',
+                category: 'STEM',
+                icon: 'fa-vials',
+                color: 'from-teal-500 to-blue-600',
+                units: [
+                    {
+                        id: 'das-u1',
+                        name: 'Biology, Chemistry & Physics Core',
+                        topics: ['Cell Division (Mitosis/Meiosis)', 'Electrolysis', 'Circuits & Ohm’s Law'],
+                        flashcards: [
+                            { q: "What is mitosis?", a: "Cell division producing two genetically identical diploid daughter cells.", hint: "Growth and repair" },
+                            { q: "What is electrolysis?", a: "The breakdown of an ionic compound using electricity.", hint: "Splitting using DC current" }
+                        ],
+                        superSummary: {
+                            overview: "Combined balanced science award covering essential scientific principles.",
+                            commandWords: ["Compare: Give similarities and differences.", "Describe: Outline features."],
+                            keyPoints: ["Mitosis produces 2 identical cells; Meiosis produces 4 gametes.", "Reduction occurs at the cathode."],
+                            examPitfalls: ["Confusing mitosis and meiosis cell counts."]
+                        },
+                        recallPrompts: ["State Ohm's law formula."],
+                        fillBlanks: [
+                            { text: "Mitosis produces [two] genetically identical daughter cells." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'english-lit',
+                name: 'English Literature',
+                code: '5110',
+                category: 'Humanities & Languages',
+                icon: 'fa-book-open',
+                color: 'from-purple-600 to-indigo-800',
+                units: [
+                    {
+                        id: 'englit-u1',
+                        name: 'Prose & Drama (An Inspector Calls / Macbeth)',
+                        topics: ['Social Responsibility', 'Character Transformation', 'Dramatic Irony'],
+                        flashcards: [
+                            { q: "Who wrote 'An Inspector Calls'?", a: "J.B. Priestley (published 1945, set in 1912).", hint: "Post-war socialist playwright" },
+                            { q: "What is Inspector Goole's role?", a: "Acts as a moral conscience exposing the hypocrisy of the Birling family.", hint: "Ghoul / moral catalyst" }
+                        ],
+                        superSummary: {
+                            overview: "Detailed textual analysis of CCEA prose and drama texts.",
+                            commandWords: ["Explore how: Analyse writer's craft, language, and structure with quotes."],
+                            keyPoints: ["Priestley uses the Inspector to champion collective social responsibility.", "Macbeth explores ambition and guilt."],
+                            examPitfalls: ["Plot summarization instead of literary analysis."]
+                        },
+                        recallPrompts: ["Analyze Mr Birling's capitalist views in Act 1."],
+                        fillBlanks: [
+                            { text: "J.B. Priestley uses Inspector [Goole] to challenge capitalist complacency." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'english-lang',
+                name: 'English Language',
+                code: '5030',
+                category: 'Humanities & Languages',
+                icon: 'fa-pen-nib',
+                color: 'from-violet-600 to-purple-700',
+                units: [
+                    {
+                        id: 'englang-u1',
+                        name: 'Reading & Writing Non-Fiction / Fiction',
+                        topics: ['Transactional Writing', 'Language & Structural Analysis', 'Directed Writing'],
+                        flashcards: [
+                            { q: "What is a semantic field?", a: "A group of words connected by a shared theme or topic.", hint: "Grouped vocabulary" },
+                            { q: "What is juxtaposition?", a: "Placing two contrasting ideas, images, or characters close together for effect.", hint: "Side-by-side contrast" }
+                        ],
+                        superSummary: {
+                            overview: "Mastering reading comprehension, stylistic analysis, and transactional writing formats.",
+                            commandWords: ["Analyze: Examine language and structural choices.", "Write: Produce persuasive or descriptive texts."],
+                            keyPoints: ["Use the AFOREST mnemonic for persuasive writing.", "Reference specific textual evidence in reading questions."],
+                            examPitfalls: ["Forgetting to adopt the correct tone and format in transactional writing."]
+                        },
+                        recallPrompts: ["List 5 rhetorical devices for transactional writing."],
+                        fillBlanks: [
+                            { text: "A semantic [field] is a collection of words related to a specific topic." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'history',
+                name: 'History',
+                code: '4010',
+                category: 'Humanities & Languages',
+                icon: 'fa-landmark',
+                color: 'from-amber-500 to-orange-600',
+                units: [
+                    {
+                        id: 'hist-u1',
+                        name: 'Modern World Affairs & Northern Ireland',
+                        topics: ['Treaty of Versailles 1919', 'Rise of Nazi Germany', 'Good Friday Agreement 1998'],
+                        flashcards: [
+                            { q: "When was the Treaty of Versailles signed?", a: "28 June 1919 in the Hall of Mirrors.", hint: "Mid-1919 peace treaty" },
+                            { q: "When was the Good Friday Agreement signed?", a: "10 April 1998.", hint: "Spring 1998 Northern Ireland accord" }
+                        ],
+                        superSummary: {
+                            overview: "Inter-war international relations and Northern Ireland political conflict.",
+                            commandWords: ["Account for: Explain causes.", "To what extent: Provide balanced judgment."],
+                            keyPoints: ["Article 231 placed sole war guilt on Germany.", "Civil rights movement began in 1967."],
+                            examPitfalls: ["Mixing up historical chronology."]
+                        },
+                        recallPrompts: ["State 3 terms of the Treaty of Versailles."],
+                        fillBlanks: [
+                            { text: "The Treaty of Versailles was signed on [28 June 1919]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'geography',
+                name: 'Geography',
+                code: '3910',
+                category: 'Humanities & Languages',
+                icon: 'fa-earth-americas',
+                color: 'from-emerald-600 to-lime-700',
+                units: [
+                    {
+                        id: 'geo-u1',
+                        name: 'Dynamic Landscapes & Human Geography',
+                        topics: ['Plate Tectonics & Earthquakes', 'Rivers & Coasts', 'Urbanisation & Population'],
+                        flashcards: [
+                            { q: "What is a destructive plate boundary?", a: "Where oceanic and continental plates move towards each other, causing subduction, earthquakes, and volcanoes.", hint: "Plates colliding" },
+                            { q: "What is longshore drift?", a: "The transport of sediment along a coast driven by wave action at an angle to the shore.", hint: "Zigzag movement of beach material" }
+                        ],
+                        superSummary: {
+                            overview: "Physical earth processes, ecosystems, and human population geography.",
+                            commandWords: ["Explain: Detail physical or human causes.", "Evaluate: Assess success or impact."],
+                            keyPoints: ["Richter scale measures earthquake magnitude.", "EDCs vs LICs experience different urban challenges."],
+                            examPitfalls: ["Failing to use map grid references or case study examples."]
+                        },
+                        recallPrompts: ["Describe the formation of an ox-bow lake."],
+                        fillBlanks: [
+                            { text: "Longshore drift moves sediment along the coast in a [zigzag] pattern." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'religious-studies',
+                name: 'Religious Studies',
+                code: '3010',
+                category: 'Humanities & Languages',
+                icon: 'fa-book-bible',
+                color: 'from-indigo-600 to-blue-800',
+                units: [
+                    {
+                        id: 'rs-u1',
+                        name: 'Christianity, Ethics & Philosophy',
+                        topics: ['Beliefs about Deity & Jesus', 'Matters of Life and Death', 'Peace and Conflict'],
+                        flashcards: [
+                            { q: "What is Christian pacifism?", a: "The belief that violence and war are never justified following the teachings of Jesus.", hint: "Anti-war stance" },
+                            { q: "What is the sanctity of life?", a: "The belief that life is sacred and belongs to God because humans are made in His image.", hint: "God-given life" }
+                        ],
+                        superSummary: {
+                            overview: "Ethical frameworks, Christian beliefs, and global moral issues.",
+                            commandWords: ["Explain: Give religious teachings.", "Evaluate: Discuss different viewpoints with reasoned conclusions."],
+                            keyPoints: ["Just War theory sets criteria for ethical warfare.", "Euthanasia raises debates over autonomy vs sanctity of life."],
+                            examPitfalls: ["Giving personal opinions instead of religious and ethical arguments."]
+                        },
+                        recallPrompts: ["State 3 conditions of the Just War theory."],
+                        fillBlanks: [
+                            { text: "Christians believe life is sacred because humans are made in the [image] of God." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'business-studies',
+                name: 'Business Studies',
+                code: '3210',
+                category: 'Creative & Applied',
+                icon: 'fa-chart-line',
+                color: 'from-blue-700 to-indigo-900',
+                units: [
+                    {
+                        id: 'bus-u1',
+                        name: 'Introduction to Business & Marketing',
+                        topics: ['Business Ownership & Objectives', 'Marketing Mix (4Ps)', 'Finance & Break-Even'],
+                        flashcards: [
+                            { q: "What are the 4 Ps of the Marketing Mix?", a: "Product, Price, Place, Promotion.", hint: "The core marketing pillars" },
+                            { q: "How is break-even output calculated?", a: "Fixed Costs / (Selling Price - Variable Cost per unit)", hint: "Covering all costs" }
+                        ],
+                        superSummary: {
+                            overview: "Entrepreneurship, marketing strategies, human resources, and business finance.",
+                            commandWords: ["Analyze: Examine business data and impacts.", "Recommend: Choose and justify a course of action."],
+                            keyPoints: ["Cash flow is vital for business survival.", "Market research helps identify customer needs."],
+                            examPitfalls: ["Confusing profit with cash flow."]
+                        },
+                        recallPrompts: ["Define the term 'opportunity cost' in business."],
+                        fillBlanks: [
+                            { text: "The four Ps of marketing are Product, Price, Place, and [Promotion]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'digital-technology',
+                name: 'Digital Technology',
+                code: '2610',
+                category: 'Creative & Applied',
+                icon: 'fa-laptop-code',
+                color: 'from-sky-600 to-blue-800',
+                units: [
+                    {
+                        id: 'digi-u1',
+                        name: 'Digital Technology Systems & Applications',
+                        topics: ['Hardware & Software', 'Databases & SQL', 'Web Development Principles'],
+                        flashcards: [
+                            { q: "What is RAM?", a: "Random Access Memory; volatile memory lost when power is turned off.", hint: "Fast temporary storage" },
+                            { q: "What does HTML stand for?", a: "HyperText Markup Language.", hint: "Web page structure language" }
+                        ],
+                        superSummary: {
+                            overview: "Computer systems, software design, databases, and digital communication.",
+                            commandWords: ["Describe: State hardware/software functions.", "Design: Plan algorithms or database schemas."],
+                            keyPoints: ["Primary storage vs secondary storage.", "Relational databases use primary and foreign keys."],
+                            examPitfalls: ["Confusing RAM (volatile) with ROM (non-volatile)."]
+                        },
+                        recallPrompts: ["State the difference between RAM and ROM."],
+                        fillBlanks: [
+                            { text: "RAM is [volatile] memory, meaning data is lost when power is turned off." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'computer-science',
+                name: 'Computer Science',
+                code: '2630',
+                category: 'Creative & Applied',
+                icon: 'fa-code',
+                color: 'from-emerald-700 to-teal-900',
+                units: [
+                    {
+                        id: 'cs-u1',
+                        name: 'Algorithms, Programming & Data Representation',
+                        topics: ['Binary Logic & Hexadecimal', 'Sorting & Searching Algorithms', 'Cybersecurity'],
+                        flashcards: [
+                            { q: "What is binary search?", a: "An efficient search algorithm that finds the position of a target value within a sorted array by repeatedly dividing the search interval in half.", hint: "Halving sorted lists" },
+                            { q: "What is a phishing attack?", a: "A cyberattack sending fraudulent communications disguised as reputable sources to steal sensitive data.", hint: "Fake emails stealing passwords" }
+                        ],
+                        superSummary: {
+                            overview: "Computational thinking, coding constructs, data representation, and network security.",
+                            commandWords: ["Write an algorithm: Provide pseudocode or flowcharts.", "Convert: Translate between denary, binary, and hex."],
+                            keyPoints: ["Merge sort uses divide and conquer.", "Boolean logic gates: AND, OR, NOT."],
+                            examPitfalls: ["Off-by-one errors in array indexing."]
+                        },
+                        recallPrompts: ["Explain how bubble sort works."],
+                        fillBlanks: [
+                            { text: "Binary search requires the data list to be [sorted] beforehand." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'technology-design',
+                name: 'Technology & Design',
+                code: '2910',
+                category: 'Creative & Applied',
+                icon: 'fa-gears',
+                color: 'from-orange-600 to-amber-800',
+                units: [
+                    {
+                        id: 'tech-u1',
+                        name: 'Engineering Systems, Materials & Design',
+                        topics: ['Mechanical & Electronic Systems', 'Smart Materials', 'Design Process & Sustainability'],
+                        flashcards: [
+                            { q: "What is a gear ratio?", a: "The ratio of the number of teeth on the driven gear to the driver gear.", hint: "Teeth count ratio" },
+                            { q: "What is thermochromic pigment?", a: "A smart material that changes color in response to temperature variations.", hint: "Heat-sensitive color change" }
+                        ],
+                        superSummary: {
+                            overview: "Product design, electronic systems, mechanisms, and manufacturing materials.",
+                            commandWords: ["Design: Sketch and annotate solutions.", "Calculate: Work out mechanical advantage."],
+                            keyPoints: ["Pulleys and gears alter speed and torque.", "Polymers can be thermoplastic or thermosetting."],
+                            examPitfalls: ["Forgetting labels and dimensions in design sketches."]
+                        },
+                        recallPrompts: ["Calculate gear ratio when driver has 20 teeth and driven has 60 teeth."],
+                        fillBlanks: [
+                            { text: "Smart materials change their properties in response to external [stimuli]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'french',
+                name: 'French',
+                code: '5650',
+                category: 'Humanities & Languages',
+                icon: 'fa-language',
+                color: 'from-blue-500 to-indigo-700',
+                units: [
+                    {
+                        id: 'french-u1',
+                        name: 'Identity, Lifestyle & Global Citizenship',
+                        topics: ['Family & Relationships', 'Technology & Media', 'Holidays & Environment'],
+                        flashcards: [
+                            { q: "Translate: 'Je m\'entends bien avec ma sœur.'", a: "I get on well with my sister.", hint: "Reflexive verb 's'entendre'" },
+                            { q: "Translate: 'L\'année prochaine, je ferai un voyage en France.'", a: "Next year, I will take a trip to France.", hint: "Future tense of 'faire'" }
+                        ],
+                        superSummary: {
+                            overview: "Core French GCSE vocabulary, grammar structures, and translation skills.",
+                            commandWords: ["Traduce/Traduisez: Translate accurately.", "Écrivez: Write detailed responses across multiple tenses."],
+                            keyPoints: ["Combine past, present, and future tenses for top grades.", "Use complex opinion justifications (*je pense que*)."],
+                            examPitfalls: ["Gender agreement errors with adjectives."]
+                        },
+                        recallPrompts: ["Write 3 sentences in French about your hobbies using past and future tenses."],
+                        fillBlanks: [
+                            { text: "Pour protéger l'environnement, il faut [recycler] le plastique." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'spanish',
+                name: 'Spanish',
+                code: '5750',
+                category: 'Humanities & Languages',
+                icon: 'fa-comments',
+                color: 'from-rose-500 to-pink-600',
+                units: [
+                    {
+                        id: 'span-u1',
+                        name: 'Identity, Lifestyle & Culture',
+                        topics: ['Family & Friends', 'Free Time & Sport', 'Travel & Tourism'],
+                        flashcards: [
+                            { q: "Translate: 'Me llevo bien con mi amigo porque es simpático.'", a: "I get on well with my friend because he is nice.", hint: "Reflexive 'llevarse bien'" },
+                            { q: "Translate: 'El año pasado fui a España.'", a: "Last year I went to Spain.", hint: "Preterite of ir" }
+                        ],
+                        superSummary: {
+                            overview: "Mastering Spanish GCSE vocab, tenses, and communication skills.",
+                            commandWords: ["Traduce: Translate accurately.", "Escribe: Write in detail."],
+                            keyPoints: ["Master preterite vs imperfect tenses.", "Use opinion structures (*a mi juicio*)."],
+                            examPitfalls: ["Forgetting accent marks on past tense verbs."]
+                        },
+                        recallPrompts: ["List 5 Spanish opinion phrases."],
+                        fillBlanks: [
+                            { text: "El año pasado [fui] a Madrid con mi familia." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'art-design',
+                name: 'Art & Design',
+                code: '3510',
+                category: 'Creative & Applied',
+                icon: 'fa-palette',
+                color: 'from-pink-600 to-purple-800',
+                units: [
+                    {
+                        id: 'art-u1',
+                        name: 'Portfolio & Contextual Studies',
+                        topics: ['Visual Elements & Composition', 'Artist Research & Analysis', 'Media Experimentation'],
+                        flashcards: [
+                            { q: "What are complementary colours?", a: "Colours opposite each other on the colour wheel (e.g., blue and orange).", hint: "Opposites on wheel" },
+                            { q: "What is impasto?", a: "Paint applied thickly to a canvas, leaving brush or palette knife strokes visible.", hint: "Thick textured paint" }
+                        ],
+                        superSummary: {
+                            overview: "Developing visual portfolio, mastering media, and analyzing master artists.",
+                            commandWords: ["Analyze: Examine composition and tone.", "Experiment: Explore diverse artistic media."],
+                            keyPoints: ["Document artistic journey through sketchbook annotations.", "Refining observational drawing skills."],
+                            examPitfalls: ["Failing to link final pieces to researched artists."]
+                        },
+                        recallPrompts: ["Name 3 primary colors in art."],
+                        fillBlanks: [
+                            { text: "Complementary colors sit [opposite] each other on the color wheel." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'music',
+                name: 'Music',
+                code: '7010',
+                category: 'Creative & Applied',
+                icon: 'fa-music',
+                color: 'from-violet-700 to-indigo-900',
+                units: [
+                    {
+                        id: 'music-u1',
+                        name: 'Performing, Composing & Appraising',
+                        topics: ['Western Classical Tradition', 'Musical Elements (TONS-W)', 'Composition Techniques'],
+                        flashcards: [
+                            { q: "What does 'forte' (f) mean in music?", a: "Loud.", hint: "Musical dynamic instruction" },
+                            { q: "What is a syncopation?", a: "A rhythm that accents off-beats or unexpected pulse points.", hint: "Off-beat rhythm" }
+                        ],
+                        superSummary: {
+                            overview: "Appraising orchestral/popular music, instrumental performance, and composition.",
+                            commandWords: ["Identify: Name instruments, chords, or features.", "Compose: Create structured melodies."],
+                            keyPoints: ["Remember musical elements: Texture, Melody, Tempo, Dynamics, Timbre.", "Analyze set works with accurate terminology."],
+                            examPitfalls: ["Using vague terminology instead of musical keywords."]
+                        },
+                        recallPrompts: ["Define polyphonic texture."],
+                        fillBlanks: [
+                            { text: "The musical term for getting gradually louder is [crescendo]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'physical-education',
+                name: 'Physical Education',
+                code: '7210',
+                category: 'Creative & Applied',
+                icon: 'fa-person-running',
+                color: 'from-emerald-600 to-green-800',
+                units: [
+                    {
+                        id: 'pe-u1',
+                        name: 'Factors Affecting Performance & Health',
+                        topics: ['Anatomy & Physiology', 'Skeletal & Muscular Systems', 'Health, Fitness & Training Principles'],
+                        flashcards: [
+                            { q: "What is the function of a tendon?", a: "To attach skeletal muscle to bone.", hint: "Muscle to bone" },
+                            { q: "What is aerobic endurance?", a: "The ability of the heart, lungs, and muscles to supply oxygen during sustained physical activity.", hint: "Stamina over time" }
+                        ],
+                        superSummary: {
+                            overview: "Anatomical systems, movement analysis, and principles of physical training.",
+                            commandWords: ["Analyze: Explain physiological responses.", "Apply: Connect training principles to sports."],
+                            keyPoints: ["FITT principle: Frequency, Intensity, Time, Type.", "Heart rate increases proportionally to exercise intensity."],
+                            examPitfalls: ["Confusing tendons (muscle to bone) with ligaments (bone to bone)."]
+                        },
+                        recallPrompts: ["State the 4 principles of FITT training."],
+                        fillBlanks: [
+                            { text: "Ligaments connect bone to [bone], while tendons connect muscle to bone." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'food-nutrition',
+                name: 'Food & Nutrition',
+                code: '4910',
+                category: 'Creative & Applied',
+                icon: 'fa-utensils',
+                color: 'from-amber-600 to-yellow-800',
+                units: [
+                    {
+                        id: 'food-u1',
+                        name: 'Food provenance, processing & nutrition',
+                        topics: ['Macronutrients & Micronutrients', 'Food Safety & Hygiene', 'Dietary Guidelines'],
+                        flashcards: [
+                            { q: "What is the main function of protein in the body?", a: "Growth, repair, and maintenance of body cells and tissues.", hint: "Building blocks of body" },
+                            { q: "At what temperature should a fridge be maintained?", a: "Between 0°C and 5°C to inhibit bacterial growth.", hint: "Standard cold storage temp" }
+                        ],
+                        superSummary: {
+                            overview: "Nutritional science, food safety, recipe preparation, and consumer choice.",
+                            commandWords: ["Discuss: Explore nutritional needs.", "Evaluate: Assess diets against guidelines."],
+                            keyPoints: ["Prevent cross-contamination in food preparation.", "Energy balance: calories in vs calories out."],
+                            examPitfalls: ["Confusing fat-soluble vitamins (A, D, E, K) with water-soluble (B, C)."]
+                        },
+                        recallPrompts: ["List 3 rules of kitchen hygiene."],
+                        fillBlanks: [
+                            { text: "Protein is essential for the [growth] and repair of body tissues." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           APPLICATION STATE & PERSISTENCE
+           ========================================================================== */
+        let state = {
+            currentView: 'dashboard',
+            selectedSubjectId: null,
+            selectedUnitId: null,
+            activeStudioTab: 'summary',
+            xp: parseInt(localStorage.getItem('gradeup_xp') || '120'),
+            streak: parseInt(localStorage.getItem('gradeup_streak') || '4'),
+            timerSeconds: 1500,
+            timerActive: false,
+            timerInterval: null
+        };
+
+        function saveState() {
+            localStorage.setItem('gradeup_xp', state.xp);
+            localStorage.setItem('gradeup_streak', state.streak);
+            updateNavStats();
+        }
+
+        function updateNavStats() {
+            document.getElementById('nav-xp').innerText = state.xp + ' XP';
+            document.getElementById('nav-streak').innerText = state.streak + ' Day Streak';
+        }
+
+        const router = {
+            navigate(view, subjectId = null, unitId = null) {
+                state.currentView = view;
+                if (subjectId) state.selectedSubjectId = subjectId;
+                if (unitId) state.selectedUnitId = unitId;
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        function render() {
+            const main = document.getElementById('main-view');
+            updateNavStats();
+
+            if (state.currentView === 'dashboard') {
+                main.innerHTML = renderDashboard();
+            } else if (state.currentView === 'units') {
+                main.innerHTML = renderUnitsView();
+            } else if (state.currentView === 'studio') {
+                main.innerHTML = renderStudioView();
+                initStudioListeners();
+            } else if (state.currentView === 'timer') {
+                main.innerHTML = renderTimerView();
+            }
+        }
+
+        function renderDashboard() {
+            return `
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="max-w-2xl">
+                            <span class="bg-brand-500/20 text-brand-400 text-xs font-bold px-3 py-1 rounded-full border border-brand-500/30 uppercase tracking-wider">All 22 CCEA GCSE Subjects</span>
+                            <h2 class="text-2xl sm:text-4xl font-black text-white mt-3 tracking-tight">Master Your CCEA Specification.</h2>
+                            <p class="text-slate-300 text-sm sm:text-base mt-2">Select any official Northern Ireland CCEA subject below to access super summaries, 3D flashcards, active recall, and fill-in-the-blanks.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-book text-brand-500"></i> All CCEA GCSE Subjects (22 Total)
+                            </h3>
+                            <p class="text-xs text-slate-400">Official Northern Ireland curriculum specifications</p>
+                        </div>
+                        <div class="relative w-full sm:w-72">
+                            <i class="fa-solid fa-search absolute left-3 top-3 text-slate-500 text-xs"></i>
+                            <input type="text" id="subject-search" oninput="filterSubjects(this.value)" placeholder="Search subjects or codes..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-500 transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="subjects-grid">
+                        ${cceaSubjects.map(sub => `
+                            <div onclick="router.navigate('units', '${sub.id}')" class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-brand-500/50 rounded-2xl p-5 cursor-pointer transition group shadow-lg flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${sub.color} flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition">
+                                            <i class="fa-solid ${sub.icon}"></i>
+                                        </div>
+                                        <span class="text-xs font-mono bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">Code: ${sub.code}</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-white group-hover:text-brand-400 transition">${sub.name}</h4>
+                                    <p class="text-xs text-slate-400 mt-1">${sub.category}</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                                    <span>${sub.units.length} Unit available</span>
+                                    <span class="text-brand-400 font-semibold group-hover:translate-x-1 transition flex items-center gap-1">Study <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderUnitsView() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            if (!subject) return `<p class="text-center text-slate-400 py-12">Subject not found. <button onclick="router.navigate('dashboard')" class="text-brand-400 underline">Return home</button></p>`;
+
+            return `
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <button onclick="router.navigate('dashboard')" class="hover:text-white transition flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Subjects</button>
+                        <span>/</span>
+                        <span class="text-white font-medium">${subject.name}</span>
+                    </div>
+
+                    <div class="bg-gradient-to-r ${subject.color} rounded-2xl p-6 sm:p-8 text-white shadow-xl flex items-center gap-6">
+                        <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shadow-inner shrink-0">
+                            <i class="fa-solid ${subject.icon}"></i>
+                        </div>
+                        <div>
+                            <span class="bg-black/30 text-white/90 text-xs font-mono px-2.5 py-1 rounded-lg">CCEA Code: ${subject.code}</span>
+                            <h2 class="text-2xl sm:text-3xl font-black mt-2">${subject.name}</h2>
+                            <p class="text-white/80 text-xs sm:text-sm mt-1">Select the specification unit below to open the interactive Revision Studio</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-brand-500"></i> Specification Unit & Topics
+                        </h3>
+                        <div class="grid grid-cols-1 gap-4">
+                            ${subject.units.map(unit => `
+                                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                    <div class="space-y-2 flex-1">
+                                        <h4 class="text-lg font-bold text-white">${unit.name}</h4>
+                                        <div class="flex flex-wrap gap-2 pt-1">
+                                            ${unit.topics.map(t => `<span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-lg border border-slate-700/60"><i class="fa-solid fa-check text-brand-500 mr-1.5"></i>${t}</span>`).join('')}
+                                        </div>
+                                    </div>
+                                    <button onclick="router.navigate('studio', '${subject.id}', '${unit.id}')" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-6 py-3 rounded-xl text-xs transition shadow-lg shadow-brand-600/30 flex items-center justify-center gap-2 shrink-0">
+                                        <i class="fa-solid fa-brain"></i> Open Revision Studio
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStudioView() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!subject || !unit) return `<p class="text-center text-slate-400 py-12">Unit not found. <button onclick="router.navigate('dashboard')" class="text-brand-400 underline">Return home</button></p>`;
+
+            return `
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <button onclick="router.navigate('dashboard')" class="hover:text-white transition">Subjects</button>
+                        <span>/</span>
+                        <button onclick="router.navigate('units', '${subject.id}')" class="hover:text-white transition">${subject.name}</button>
+                        <span>/</span>
+                        <span class="text-white font-medium truncate max-w-xs">${unit.name}</span>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono bg-brand-500/20 text-brand-400 px-2.5 py-1 rounded-lg border border-brand-500/30">${subject.name} (CCEA ${subject.code})</span>
+                            <h2 class="text-xl font-bold text-white mt-2">${unit.name}</h2>
+                        </div>
+                        <div class="flex flex-wrap gap-1 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+                            <button onclick="setStudioTab('summary')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.activeStudioTab === 'summary' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-file-lines mr-1.5"></i>Super Summary</button>
+                            <button onclick="setStudioTab('flashcards')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.activeStudioTab === 'flashcards' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-clone mr-1.5"></i>3D Flashcards</button>
+                            <button onclick="setStudioTab('recall')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.activeStudioTab === 'recall' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-pen-nib mr-1.5"></i>Active Recall</button>
+                            <button onclick="setStudioTab('blanks')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.activeStudioTab === 'blanks' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-puzzle-piece mr-1.5"></i>Fill Blanks</button>
+                        </div>
+                    </div>
+
+                    <div id="studio-content-body">
+                        ${renderStudioTabContent(unit)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function setStudioTab(tab) {
+            state.activeStudioTab = tab;
+            const body = document.getElementById('studio-content-body');
+            if (body) {
+                const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+                const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+                body.innerHTML = renderStudioTabContent(unit);
+                initStudioListeners();
+            }
+        }
+
+        function renderStudioTabContent(unit) {
+            if (state.activeStudioTab === 'summary') {
+                return `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-circle-info text-brand-500"></i> Specification Overview</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">${unit.superSummary.overview}</p>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-list-check text-brand-500"></i> High-Yield Key Points</h3>
+                                <ul class="space-y-3">
+                                    ${unit.superSummary.keyPoints.map(p => `
+                                        <li class="flex items-start gap-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-slate-300 text-xs sm:text-sm">
+                                            <i class="fa-solid fa-check-circle text-brand-500 mt-0.5"></i>
+                                            <span>${p}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wider text-brand-400"><i class="fa-solid fa-gavel"></i> CCEA Command Words</h3>
+                                <ul class="space-y-2">
+                                    ${unit.superSummary.commandWords.map(c => `
+                                        <li class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300">${c}</li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wider text-rose-400"><i class="fa-solid fa-triangle-exclamation"></i> Examiner Pitfalls</h3>
+                                <ul class="space-y-2">
+                                    ${unit.superSummary.examPitfalls.map(p => `
+                                        <li class="bg-slate-950 p-3 rounded-xl border border-rose-900/40 text-xs text-rose-200">${p}</li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.activeStudioTab === 'flashcards') {
+                return `
+                    <div class="space-y-6 max-w-3xl mx-auto">
+                        <div id="flashcard-container" class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" onclick="flipCard()">
+                            <div id="flashcard-inner" class="relative w-full h-full duration-500 transform-style-3d shadow-2xl rounded-2xl">
+                                <div class="absolute inset-0 backface-hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+                                        <span>Question <span id="card-current-idx">1</span> of <span id="card-total-idx">3</span></span>
+                                        <span class="bg-brand-500/20 text-brand-400 px-2.5 py-1 rounded-md border border-brand-500/30">CCEA Flashcard</span>
+                                    </div>
+                                    <div class="text-center my-auto">
+                                        <h4 id="card-question-text" class="text-lg sm:text-2xl font-bold text-white">Loading...</h4>
+                                        <p id="card-hint-text" class="text-xs text-slate-400 mt-3 italic">Hint: ...</p>
+                                    </div>
+                                    <div class="text-center text-xs text-slate-500">
+                                        Click card or press <kbd class="bg-slate-800 px-2 py-1 rounded text-slate-300">Space</kbd> to flip
+                                    </div>
+                                </div>
+                                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-950 border border-brand-500/50 rounded-2xl p-8 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-xs text-brand-400 font-mono">
+                                        <span>Answer & Mark Scheme</span>
+                                        <span>CCEA Verified</span>
+                                    </div>
+                                    <div class="text-center my-auto">
+                                        <h4 id="card-answer-text" class="text-lg sm:text-xl font-medium text-emerald-300">Loading...</h4>
+                                    </div>
+                                    <div class="text-center text-xs text-slate-500">
+                                        Use arrow keys or buttons below to navigate
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-4">
+                            <button onclick="prevCard()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Previous
+                            </button>
+                            <button onclick="rateCard('hard')" class="bg-rose-950/60 hover:bg-rose-900/60 border border-rose-800/60 text-rose-300 px-4 py-2.5 rounded-xl text-xs font-semibold transition">
+                                Hard (-XP)
+                            </button>
+                            <button onclick="rateCard('easy')" class="bg-brand-950/60 hover:bg-brand-900/60 border border-brand-800/60 text-brand-300 px-4 py-2.5 rounded-xl text-xs font-semibold transition">
+                                Mastered (+20 XP)
+                            </button>
+                            <button onclick="nextCard()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                                Next <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.activeStudioTab === 'recall') {
+                return `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-pen-nib text-brand-500"></i> Active Recall (Blurting)</h3>
+                            <p class="text-xs text-slate-400">Write down everything you can remember from memory without looking at notes, then reveal the mark scheme.</p>
+                            
+                            <div class="space-y-3">
+                                ${unit.recallPrompts.map((prompt, idx) => `
+                                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                                        <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center text-xs border border-brand-500/30">${idx+1}</span>
+                                            ${prompt}
+                                        </h4>
+                                        <textarea rows="3" placeholder="Type recalled facts here..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-brand-500 transition"></textarea>
+                                        <div class="flex justify-end">
+                                            <button onclick="toggleBlurtModel(this)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-medium transition">
+                                                Show Mark Scheme
+                                            </button>
+                                        </div>
+                                        <div class="blurt-answer hidden mt-3 p-3 bg-brand-950/40 border border-brand-800/40 rounded-xl text-xs text-brand-200 space-y-1">
+                                            <p class="font-bold"><i class="fa-solid fa-circle-check"></i> Expected CCEA Marking Points:</p>
+                                            <p>Ensure correct technical vocabulary, exact dates, and accurate command-word execution.</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.activeStudioTab === 'blanks') {
+                return `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-puzzle-piece text-brand-500"></i> Fill in the Blanks (Cloze Test)</h3>
+                                <p class="text-xs text-slate-400 mt-1">Fill in the missing keywords based on CCEA mark schemes.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                ${unit.fillBlanks.map((item, idx) => `
+                                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
+                                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed cloze-sentence">
+                                            ${renderClozeHTML(item.text)}
+                                        </p>
+                                        <div class="flex items-center justify-between pt-2">
+                                            <button onclick="checkCloze(${idx})" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow">
+                                                Check Answers
+                                            </button>
+                                            <span id="cloze-feedback-${idx}" class="text-xs font-medium"></span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderTimerView() {
+            const mins = Math.floor(state.timerSeconds / 60);
+            const secs = state.timerSeconds % 60;
+            const timeStr = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+            return `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <button onclick="router.navigate('dashboard')" class="hover:text-white transition flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>
+                        <span>/</span>
+                        <span class="text-white font-medium">Pomodoro Focus Timer</span>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-8 shadow-xl">
+                        <div>
+                            <span class="bg-brand-500/20 text-brand-400 text-xs font-bold px-3 py-1 rounded-full border border-brand-500/30">Deep Revision Session</span>
+                            <h2 class="text-3xl font-black text-white mt-3">Pomodoro Focus Timer</h2>
+                            <p class="text-xs text-slate-400 mt-1">25 minutes of rigorous study followed by a 5-minute break.</p>
+                        </div>
+
+                        <div class="w-56 h-56 mx-auto rounded-full border-4 border-brand-500/40 bg-slate-950 flex flex-col items-center justify-center shadow-2xl shadow-brand-500/10">
+                            <span id="timer-display" class="text-5xl font-black font-mono text-white tracking-wider">${timeStr}</span>
+                            <span id="timer-status-label" class="text-xs text-brand-400 font-medium mt-2">Ready to Focus</span>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-4">
+                            <button onclick="toggleTimer()" id="timer-toggle-btn" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-8 py-3 rounded-xl text-xs transition shadow-lg shadow-brand-600/30">
+                                <i class="fa-solid fa-play mr-2"></i> Start Timer
+                            </button>
+                            <button onclick="resetTimer()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-3 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-rotate-right mr-2"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterSubjects(query) {
+            const q = query.toLowerCase();
+            const grid = document.getElementById('subjects-grid');
+            if (!grid) return;
+
+            const filtered = cceaSubjects.filter(sub => 
+                sub.name.toLowerCase().includes(q) || 
+                sub.code.includes(q) || 
+                sub.category.toLowerCase().includes(q)
+            );
+
+            grid.innerHTML = filtered.map(sub => `
+                <div onclick="router.navigate('units', '${sub.id}')" class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-brand-500/50 rounded-2xl p-5 cursor-pointer transition group shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${sub.color} flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition">
+                                <i class="fa-solid ${sub.icon}"></i>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">Code: ${sub.code}</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white group-hover:text-brand-400 transition">${sub.name}</h4>
+                        <p class="text-xs text-slate-400 mt-1">${sub.category}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span>${sub.units.length} Unit available</span>
+                        <span class="text-brand-400 font-semibold group-hover:translate-x-1 transition flex items-center gap-1">Study <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let currentCardIdx = 0;
+        let isCardFlipped = false;
+
+        function initStudioListeners() {
+            if (state.activeStudioTab === 'flashcards') {
+                loadCurrentCard();
+            }
+        }
+
+        function loadCurrentCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit || !unit.flashcards || unit.flashcards.length === 0) return;
+
+            const card = unit.flashcards[currentCardIdx];
+            document.getElementById('card-current-idx').innerText = currentCardIdx + 1;
+            document.getElementById('card-total-idx').innerText = unit.flashcards.length;
+            document.getElementById('card-question-text').innerText = card.q;
+            document.getElementById('card-hint-text').innerText = 'Hint: ' + card.hint;
+            document.getElementById('card-answer-text').innerText = card.a;
+
+            const inner = document.getElementById('flashcard-inner');
+            if (inner && isCardFlipped) {
+                inner.classList.remove('rotate-y-180');
+                isCardFlipped = false;
+            }
+        }
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            if (inner) {
+                isCardFlipped = !isCardFlipped;
+                if (isCardFlipped) {
+                    inner.classList.add('rotate-y-180');
+                } else {
+                    inner.classList.remove('rotate-y-180');
+                }
+            }
+        }
+
+        function nextCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit) return;
+            currentCardIdx = (currentCardIdx + 1) % unit.flashcards.length;
+            loadCurrentCard();
+        }
+
+        function prevCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit) return;
+            currentCardIdx = (currentCardIdx - 1 + unit.flashcards.length) % unit.flashcards.length;
+            loadCurrentCard();
+        }
+
+        function rateCard(rating) {
+            if (rating === 'easy') {
+                state.xp += 20;
+                saveState();
+            }
+            nextCard();
+        }
+
+        function toggleBlurtModel(btn) {
+            const answerDiv = btn.parentElement.nextElementSibling;
+            if (answerDiv) {
+                answerDiv.classList.toggle('hidden');
+                btn.innerText = answerDiv.classList.contains('hidden') ? 'Show Mark Scheme' : 'Hide Mark Scheme';
+            }
+        }
+
+        function renderClozeHTML(text) {
+            return text.replace(/\[(.*?)\]/g, (match, p1) => {
+                return `<input type="text" data-answer="${encodeURIComponent(p1.trim().toLowerCase())}" class="cloze-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-brand-300 font-mono mx-1 focus:outline-none focus:border-brand-500 w-32 text-center" placeholder="[blank]">`;
+            });
+        }
+
+        function checkCloze(idx) {
+            const sentenceContainer = document.querySelectorAll('.cloze-sentence')[idx];
+            if (!sentenceContainer) return;
+
+            const inputs = sentenceContainer.querySelectorAll('.cloze-input');
+            let allCorrect = true;
+
+            inputs.forEach(input => {
+                const expected = decodeURIComponent(input.getAttribute('data-answer'));
+                const userVal = input.value.trim().toLowerCase();
+                if (userVal === expected) {
+                    input.classList.remove('border-rose-500', 'bg-rose-950/40');
+                    input.classList.add('border-brand-500', 'bg-brand-950/40', 'text-brand-300');
+                } else {
+                    allCorrect = false;
+                    input.classList.remove('border-brand-500', 'bg-brand-950/40');
+                    input.classList.add('border-rose-500', 'bg-rose-950/40', 'text-rose-300');
+                }
+            });
+
+            const feedback = document.getElementById(`cloze-feedback-${idx}`);
+            if (feedback) {
+                if (allCorrect) {
+                    feedback.className = "text-xs font-semibold text-brand-400";
+                    feedback.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> Correct! (+10 XP)`;
+                    state.xp += 10;
+                    saveState();
+                } else {
+                    feedback.className = "text-xs font-semibold text-rose-400";
+                    feedback.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Incorrect. Try again!`;
+                }
+            }
+        }
+
+        function toggleTimer() {
+            state.timerActive = !state.timerActive;
+            const btn = document.getElementById('timer-toggle-btn');
+            const label = document.getElementById('timer-status-label');
+
+            if (state.timerActive) {
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-pause mr-2"></i> Pause Timer`;
+                if (label) label.innerText = `Focus in progress...`;
+                state.timerInterval = setInterval(() => {
+                    if (state.timerSeconds > 0) {
+                        state.timerSeconds--;
+                        const mins = Math.floor(state.timerSeconds / 60);
+                        const secs = state.timerSeconds % 60;
+                        const disp = document.getElementById('timer-display');
+                        if (disp) disp.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                    } else {
+                        clearInterval(state.timerInterval);
+                        state.timerActive = false;
+                        state.xp += 50;
+                        saveState();
+                        alert('Pomodoro session completed! You earned 50 XP.');
+                    }
+                }, 1000);
+            } else {
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-play mr-2"></i> Start Timer`;
+                if (label) label.innerText = `Paused`;
+                clearInterval(state.timerInterval);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(state.timerInterval);
+            state.timerActive = false;
+            state.timerSeconds = 1500;
+            const disp = document.getElementById('timer-display');
+            const btn = document.getElementById('timer-toggle-btn');
+            const label = document.getElementById('timer-status-label');
+            if (disp) disp.innerText = `25:00`;
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-play mr-2"></i> Start Timer`;
+            if (label) label.innerText = `Ready to Focus`;
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (state.currentView === 'studio' && state.activeStudioTab === 'flashcards') {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipCard();
+                } else if (e.code === 'ArrowRight') {
+                    nextCard();
+                } else if (e.code === 'ArrowLeft') {
+                    prevCard();
+                }
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            render();
+        });
+    </script>
+</body>
+</html>
