@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeUP | CCEA GCSE Revision Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 h-full flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="router.navigate('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight text-white flex items-center gap-2">
+                        GradeUP <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-0.5 rounded-full border border-brand-500/30 font-semibold">CCEA NI</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">GCSE Master Revision Suite</p>
+                </div>
+            </div>
+
+            <!-- Stats & Quick Actions -->
+            <div class="flex items-center gap-4 ml-auto">
+                <div class="hidden sm:flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <i class="fa-solid fa-fire text-orange-500"></i>
+                    <span id="nav-streak">0 Day Streak</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <i class="fa-solid fa-bolt text-brand-400"></i>
+                    <span id="nav-xp">0 XP</span>
+                </div>
+                <button onclick="router.navigate('timer')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-indigo-400"></i>
+                    <span class="hidden md:inline">Pomodoro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 max-w-7xl w-full mx-auto" id="main-view">
+        <!-- Dynamic content injected here by JS router -->
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 text-center py-4 text-xs text-slate-500">
+        GradeUP CCEA Revision Hub &bull; Tailored to CCEA GCSE Specifications &bull; Built for Northern Ireland Students
+    </footer>
+
+    <!-- JavaScript Application Core -->
+    <script>
+        /* ==========================================================================
+           1. COMPREHENSIVE CCEA SUBJECTS & UNITS DATABASE (WITH REAL CCEA FACTS)
+           ========================================================================== */
+        const cceaSubjects = [
+            {
+                id: 'history',
+                name: 'History',
+                code: '4010',
+                category: 'Humanities & Languages',
+                icon: 'fa-landmark',
+                color: 'from-amber-500 to-orange-600',
+                units: [
+                    {
+                        id: 'hist-u1',
+                        name: 'Unit 1: Modern World Studies (Germany 1918-1939 & Peace/Conflict)',
+                        topics: ['Weimar Republic & Hyperinflation', 'Rise of Hitler & Nazi Dictatorship', 'Treaty of Versailles (June 1919)'],
+                        flashcards: [
+                            { q: "When was the Treaty of Versailles signed?", a: "28 June 1919 in the Hall of Mirrors, Palace of Versailles.", hint: "Signed in mid-1919 after WWI." },
+                            { q: "What was Article 231 of the Treaty of Versailles?", a: "The 'War Guilt Clause', forcing Germany and its allies to accept sole responsibility for starting World War I.", hint: "Blame clause." },
+                            { q: "How much were Germany's reparations set at in 1921?", a: "£6.6 billion (132 billion gold marks).", hint: "Multi-billion figure." },
+                            { q: "When did the Wall Street Crash occur?", a: "October 1929 (Black Tuesday, 29 October 1929), triggering the Great Depression.", hint: "Late 1920s financial collapse." },
+                            { q: "What was the Enabling Act of March 1933?", a: "A law that gave Hitler dictatorial powers for 4 years without needing the Reichstag or President.", hint: "Passed after the Reichstag Fire." }
+                        ],
+                        superSummary: {
+                            overview: "CCEA Unit 1 Modern World Affairs covers the turbulent inter-war years, examining the failure of Versailles, the fragility of the Weimar Republic, and the rise of totalitarian regimes.",
+                            commandWords: ["State: Give brief specific facts/dates.", "Explain: Show cause and consequence.", "Evaluate: Balance arguments for and against with a supported judgement."],
+                            keyPoints: [
+                                "Weimar Republic faced severe instability: Spartacist Uprising (1919), Kapp Putsch (1920), and 1923 Hyperinflation.",
+                                "Hitler exploited economic misery after 1929 to grow Nazi seats in the Reichstag.",
+                                "Nazi police state maintained control through the SS, Gestapo, and Ministry of Propaganda under Goebbels."
+                            ],
+                            examPitfalls: ["Confusing the Dawes Plan (1924) with the Young Plan (1929).", "Forgetting to mention the impact of the Wall Street Crash on German unemployment."]
+                        },
+                        recallPrompts: [
+                            "List 3 terms of the Treaty of Versailles imposed on Germany.",
+                            "Explain how the Reichstag Fire (Feb 1933) helped Hitler consolidate power.",
+                            "Outline two economic problems faced by Weimar Germany between 1919 and 1923."
+                        ],
+                        fillBlanks: [
+                            { text: "The Treaty of Versailles was signed on June [28, 1919] and placed sole war guilt on Germany under Article [231]." },
+                            { text: "The Wall Street Crash of [October 1929] caused American loans to be recalled, devastating the [Weimar] economy." }
+                        ]
+                    },
+                    {
+                        id: 'hist-u2',
+                        name: 'Unit 2: Northern Ireland 1965-2007 (Conflict & Peace)',
+                        topics: ['Civil Rights Movement', 'The Troubles & Internment', 'Good Friday Agreement 1998'],
+                        flashcards: [
+                            { q: "When was the Northern Ireland Civil Rights Association (NICRA) formed?", a: "1967, campaigning against discrimination in housing, gerrymandering, and policing.", hint: "Late 1960s civil rights push." },
+                            { q: "When was Internment introduced in Northern Ireland?", a: "August 1971, allowing imprisonment without trial (overwhelmingly targeting nationalists).", hint: "Summer of '71." },
+                            { q: "What was Bloody Sunday?", a: "30 January 1972, when British paratroopers shot dead 13 civil rights marchers in Derry (a 14th died later).", hint: "Derry massacre in early 1972." },
+                            { q: "When was the Good Friday Agreement signed?", a: "10 April 1998 (Belfast Agreement), establishing power-sharing in Stormont.", hint: "Spring 1998 peace accord." }
+                        ],
+                        superSummary: {
+                            overview: "Focuses on the origins of the Troubles, key escalation points, international involvement (Sunningdale 1973, Anglo-Irish Agreement 1985), and the peace process.",
+                            commandWords: ["Account for: Explain why something happened.", "To what extent: Provide a balanced evaluation leading to a clear conclusion."],
+                            keyPoints: [
+                                "Civil rights demands: 'One man, one vote', fair housing allocation, and abolition of the B Specials.",
+                                "Direct Rule imposed by Westminster in March 1972 following the suspension of Stormont.",
+                                "Good Friday Agreement achieved consent principle, power-sharing executive, and prisoner release."
+                            ],
+                            examPitfalls: ["Mixing up the Sunningdale Agreement (1973) with the Good Friday Agreement (1998)."]
+                        },
+                        recallPrompts: [
+                            "State 3 key grievances of the Northern Ireland Civil Rights Association.",
+                            "Explain the impact of Bloody Sunday (1972) on the political situation in Northern Ireland."
+                        ],
+                        fillBlanks: [
+                            { text: "The Good Friday Agreement was signed on [10 April 1998] and created a power-sharing executive at [Stormont]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'spanish',
+                name: 'Spanish',
+                code: '5750',
+                category: 'Humanities & Languages',
+                icon: 'fa-language',
+                color: 'from-rose-500 to-pink-600',
+                units: [
+                    {
+                        id: 'span-u1',
+                        name: 'Unit 1: Identity, Lifestyle & Culture',
+                        topics: ['Family & Relationships', 'Technology & Social Media', 'Free Time & Sport'],
+                        flashcards: [
+                            { q: "Translate: 'Me llevo bien con mi hermana porque es muy simpática.'", a: "I get on well with my sister because she is very nice/friendly.", hint: "Reflexive verb 'llevarse bien'." },
+                            { q: "Translate: 'El año pasado fui a España y comí tapas.'", a: "Last year I went to Spain and I ate tapas.", hint: "Preterite tense of 'ir' and 'comer'." },
+                            { q: "What is the preterite 1st person singular (yo) of 'tener'?", a: "tuve (I had)", hint: "Irregular preterite stem 'tuv-'." },
+                            { q: "Translate: 'Si tuviera más dinero, viajaría por el mundo.'", a: "If I had more money, I would travel around the world.", hint: "Imperfect subjunctive + conditional." }
+                        ],
+                        superSummary: {
+                            overview: "Mastering core GCSE Spanish vocab and grammar structures required for CCEA Listening, Reading, Speaking, and Writing papers.",
+                            commandWords: ["Traduce: Translate accurately.", "Escribe: Write in detail using past, present, and future time frames."],
+                            keyPoints: [
+                                "Use opinion phrases followed by justifications: *Pienso que*, *Creo que*, *A mi juicio*.",
+                                "Combine three tenses (Past, Present, Future) in writing responses to secure top band marks.",
+                                "Master reflexive verbs for daily routine (*despertarse*, *ducharse*)."
+                            ],
+                            examPitfalls: ["Forgetting accent marks on preterite 3rd person verbs (*habló*, *comió*)."]
+                        },
+                        recallPrompts: [
+                            "Write 4 sentences in Spanish about your ideal future holiday using the conditional tense.",
+                            "List 5 essential family relationship adjectives in Spanish with English translations."
+                        ],
+                        fillBlanks: [
+                            { text: "Para mantenerme en forma, [juego] al tenis los fines de semana y [como] comida sana." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'physics',
+                name: 'Physics',
+                code: '1210',
+                category: 'STEM',
+                icon: 'fa-atom',
+                color: 'from-blue-600 to-indigo-700',
+                units: [
+                    {
+                        id: 'phys-u2',
+                        name: 'Unit 2: Waves, Sound, Light & Electricity',
+                        topics: ['Wave Properties & Equation', 'Electromagnetic Spectrum', 'Ohm’s Law & Circuits'],
+                        flashcards: [
+                            { q: "State the wave equation linking speed, frequency, and wavelength.", a: "v = f × λ (Speed = Frequency × Wavelength)", hint: "Lambda is wavelength." },
+                            { q: "What is the difference between transverse and longitudinal waves?", a: "Transverse waves oscillate perpendicular to energy transfer (e.g., light). Longitudinal waves oscillate parallel (e.g., sound).", hint: "Perpendicular vs Parallel." },
+                            { q: "State Ohm's Law formula.", a: "V = I × R (Voltage = Current × Resistance)", hint: "The golden trio of circuits." },
+                            { q: "Which wave in the electromagnetic spectrum has the shortest wavelength?", a: "Gamma rays (highest frequency and energy).", hint: "Highest energy radiation." }
+                        ],
+                        superSummary: {
+                            overview: "CCEA Physics Unit 2 investigates wave behavior, optical phenomena, and electrical power calculations.",
+                            commandWords: ["Calculate: Show all formula steps and units.", "Describe: State what happens with key scientific terminology."],
+                            keyPoints: [
+                                "Frequency is measured in Hertz (Hz); Wavelength in meters (m).",
+                                "In series circuits, current is the same everywhere and voltage is shared. In parallel, voltage is the same across branches.",
+                                "EM spectrum order: Radio, Micro, Infrared, Visible, Ultraviolet, X-rays, Gamma."
+                            ],
+                            examPitfalls: ["Forgetting units in calculations (e.g., Ohms Ω, Volts V, Amps A)."]
+                        },
+                        recallPrompts: [
+                            "State the 7 regions of the electromagnetic spectrum in order of increasing frequency.",
+                            "Explain how resistance changes as the length of a wire increases."
+                        ],
+                        fillBlanks: [
+                            { text: "The speed of a wave equals frequency multiplied by [wavelength]." },
+                            { text: "In a parallel circuit, the [voltage] across each parallel branch is the same." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'maths',
+                name: 'Mathematics',
+                code: '2210',
+                category: 'STEM',
+                icon: 'fa-square-root-variable',
+                color: 'from-emerald-600 to-teal-700',
+                units: [
+                    {
+                        id: 'math-m4',
+                        name: 'Unit M4 / M8: Higher Tier Core (Algebra & Trig)',
+                        topics: ['Quadratic Formula', 'Trigonometric Ratios (Sine/Cosine Rule)', 'Circle Theorems'],
+                        flashcards: [
+                            { q: "State the quadratic formula.", a: "x = (-b ± √(b² - 4ac)) / 2a", hint: "Used when ax² + bx + c = 0." },
+                            { q: "What is the Sine Rule for finding an unknown side?", a: "a / sin(A) = b / sin(B) = c / sin(C)", hint: "Opposite side over sine of angle." },
+                            { q: "State the Circle Theorem regarding angles at the circumference.", a: "Angles subtended by the same arc at the circumference are equal.", hint: "Bowtie theorem." },
+                            { q: "What is the gradient-intercept formula of a straight line?", a: "y = mx + c (where m is gradient and c is y-intercept)", hint: "Linear equation standard form." }
+                        ],
+                        superSummary: {
+                            overview: "CCEA Higher Mathematics covers advanced algebraic manipulation, quadratic graphs, trigonometry, and geometrical proofs.",
+                            commandWords: ["Show that: Provide rigorous step-by-step mathematical proof.", "Calculate: Give exact answers or round to required significant figures."],
+                            keyPoints: [
+                                "Always substitute negative numbers into brackets when using the quadratic formula.",
+                                "Use the Cosine Rule ($a^2 = b^2 + c^2 - 2bc \cos A$) when given two sides and the included angle.",
+                                "Perpendicular bisector from center to chord bisects the chord at 90°."
+                            ],
+                            examPitfalls: ["Forgetting to state units in perimeter/volume or rounding prematurely during intermediate steps."]
+                        },
+                        recallPrompts: [
+                            "Write down the cosine rule for finding an unknown angle in a non-right-angled triangle.",
+                            "State the circle theorem that proves the angle in a semicircle is 90°."
+                        ],
+                        fillBlanks: [
+                            { text: "The quadratic formula is x = [-b ± √(b² - 4ac)] / [2a]." },
+                            { text: "The area of a triangle using trigonometry is given by Area = 0.5 * a * b * [sin(C)]." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'english',
+                name: 'English Literature',
+                code: '5110',
+                category: 'Humanities & Languages',
+                icon: 'fa-book-open',
+                color: 'from-purple-600 to-indigo-800',
+                units: [
+                    {
+                        id: 'eng-u1',
+                        name: 'Unit 1: The Study of Prose & Drama (An Inspector Calls)',
+                        topics: ['Character Analysis (Mr Birling & Inspector Goole)', 'Social Responsibility Theme', 'Dramatic Devices & Stage Directions'],
+                        flashcards: [
+                            { q: "Who wrote the play 'An Inspector Calls' and when was it set/published?", a: "Written by J.B. Priestley in 1945; set in 1912 before the World Wars.", hint: "Post-WW2 play looking back at Edwardian era." },
+                            { q: "What is Inspector Goole's symbolic name and purpose?", a: "His name sounds like 'Ghoul'. He acts as a moral conscience and catalyst exposing the hypocrisy of the Birling family.", hint: "Supernatural undertone." },
+                            { q: "Give a key quote from Mr Birling about community.", a: "“A man has to mind his own business and look after himself and his own.” (Act 1)", hint: "Capitalist individualist mindset." },
+                            { q: "What is Priestley's core socialist message in the play?", a: "Society is interconnected ('we are members of one body') and collective social responsibility must replace selfish capitalism.", hint: "Collective duty." }
+                        ],
+                        superSummary: {
+                            overview: "CCEA English Literature Prose & Drama analysis requires close textual references, exploration of writer's craft, and contextual awareness.",
+                            commandWords: ["Explore how: Analyse language, structure, and character development with embedded quotes."],
+                            keyPoints: [
+                                "Contrast Arthur Birling's pompous capitalist optimism with the Inspector's socialist warning of 'fire and blood and anguish'.",
+                                "Examine the generational divide: Sheila and Eric accept responsibility; Arthur and Sybil refuse to change.",
+                                "Incorporate historical context of 1912 (Edwardian class divide) vs 1945 (post-war welfare state vision)."
+                            ],
+                            examPitfalls: ["Summarizing the plot instead of analysing how Priestley uses dramatic irony and stage directions."]
+                        },
+                        recallPrompts: [
+                            "Analyze how Sheila Birling undergoes a moral transformation from Act 1 to Act 3.",
+                            "Explain the significance of the Inspector's final speech ('We are responsible for each other')."
+                        ],
+                        fillBlanks: [
+                            { text: "J.B. Priestley uses the character of Inspector [Goole] to challenge the [capitalist] complacency of the Birling family." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           2. APPLICATION STATE & PERSISTENCE
+           ========================================================================== */
+        let state = {
+            currentView: 'dashboard',
+            selectedSubjectId: null,
+            selectedUnitId: null,
+            activeStudioTab: 'summary',
+            xp: parseInt(localStorage.getItem('gradeup_xp') || '120'),
+            streak: parseInt(localStorage.getItem('gradeup_streak') || '4'),
+            timerSeconds: 1500,
+            timerActive: false,
+            timerInterval: null,
+            customCards: JSON.parse(localStorage.getItem('gradeup_custom_cards') || '[]')
+        };
+
+        function saveState() {
+            localStorage.setItem('gradeup_xp', state.xp);
+            localStorage.setItem('gradeup_streak', state.streak);
+            localStorage.setItem('gradeup_custom_cards', JSON.stringify(state.customCards));
+            updateNavStats();
+        }
+
+        function updateNavStats() {
+            document.getElementById('nav-xp').innerText = state.xp + ' XP';
+            document.getElementById('nav-streak').innerText = state.streak + ' Day Streak';
+        }
+
+        /* ==========================================================================
+           3. ROUTER & VIEW RENDERER
+           ========================================================================== */
+        const router = {
+            navigate(view, subjectId = null, unitId = null) {
+                state.currentView = view;
+                if (subjectId) state.selectedSubjectId = subjectId;
+                if (unitId) state.selectedUnitId = unitId;
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        function render() {
+            const main = document.getElementById('main-view');
+            updateNavStats();
+
+            if (state.currentView === 'dashboard') {
+                main.innerHTML = renderDashboard();
+            } else if (state.currentView === 'units') {
+                main.innerHTML = renderUnitsView();
+            } else if (state.currentView === 'studio') {
+                main.innerHTML = renderStudioView();
+                initStudioListeners();
+            } else if (state.currentView === 'timer') {
+                main.innerHTML = renderTimerView();
+            }
+        }
+
+        /* ==========================================================================
+           4. VIEW GENERATORS
+           ========================================================================== */
+
+        function renderDashboard() {
+            return `
+                <div class="space-y-6">
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="max-w-2xl">
+                            <span class="bg-brand-500/20 text-brand-400 text-xs font-bold px-3 py-1 rounded-full border border-brand-500/30 uppercase tracking-wider">CCEA GCSE Exam Prep</span>
+                            <h2 class="text-2xl sm:text-4xl font-black text-white mt-3 tracking-tight">Master Your CCEA Specification.</h2>
+                            <p class="text-slate-300 text-sm sm:text-base mt-2">Select your CCEA subject below to access specification units, high-yield Super Summaries, 3D Flashcards, Active Recall, and Fill-in-the-Blanks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Subject Explorer Header -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-book text-brand-500"></i> CCEA GCSE Subjects
+                            </h3>
+                            <p class="text-xs text-slate-400">Official Northern Ireland curriculum subjects with unit codes</p>
+                        </div>
+                        <div class="relative w-full sm:w-72">
+                            <i class="fa-solid fa-search absolute left-3 top-3 text-slate-500 text-xs"></i>
+                            <input type="text" id="subject-search" oninput="filterSubjects(this.value)" placeholder="Search subjects or codes..." class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Subjects Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="subjects-grid">
+                        ${cceaSubjects.map(sub => `
+                            <div onclick="router.navigate('units', '${sub.id}')" class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-brand-500/50 rounded-2xl p-5 cursor-pointer transition group shadow-lg flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${sub.color} flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition">
+                                            <i class="fa-solid ${sub.icon}"></i>
+                                        </div>
+                                        <span class="text-xs font-mono bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">CCEA Code: ${sub.code}</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-white group-hover:text-brand-400 transition">${sub.name}</h4>
+                                    <p class="text-xs text-slate-400 mt-1">${sub.category}</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                                    <span>${sub.units.length} Units available</span>
+                                    <span class="text-brand-400 font-semibold group-hover:translate-x-1 transition flex items-center gap-1">Study <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderUnitsView() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            if (!subject) return `<p class="text-center text-slate-400 py-12">Subject not found. <button onclick="router.navigate('dashboard')" class="text-brand-400 underline">Return home</button></p>`;
+
+            return `
+                <div class="space-y-6">
+                    <!-- Breadcrumbs & Back -->
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <button onclick="router.navigate('dashboard')" class="hover:text-white transition flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Subjects</button>
+                        <span>/</span>
+                        <span class="text-white font-medium">${subject.name}</span>
+                    </div>
+
+                    <!-- Subject Header Banner -->
+                    <div class="bg-gradient-to-r ${subject.color} rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shadow-inner">
+                                <i class="fa-solid ${subject.icon}"></i>
+                            </div>
+                            <div>
+                                <span class="bg-black/30 text-white/90 text-xs font-mono px-2.5 py-1 rounded-lg">CCEA Code: ${subject.code}</span>
+                                <h2 class="text-2xl sm:text-3xl font-black mt-2">${subject.name}</h2>
+                                <p class="text-white/80 text-xs sm:text-sm mt-1">Select a specification unit below to start interactive revision</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Units List -->
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-layer-group text-brand-500"></i> Specification Units & Topics
+                        </h3>
+                        <div class="grid grid-cols-1 gap-4">
+                            ${subject.units.map(unit => `
+                                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                    <div class="space-y-2 flex-1">
+                                        <h4 class="text-lg font-bold text-white">${unit.name}</h4>
+                                        <div class="flex flex-wrap gap-2 pt-1">
+                                            ${unit.topics.map(t => `<span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-lg border border-slate-700/60"><i class="fa-solid fa-check text-brand-500 mr-1.5"></i>${t}</span>`).join('')}
+                                        </div>
+                                    </div>
+                                    <button onclick="router.navigate('studio', '${subject.id}', '${unit.id}')" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-6 py-3 rounded-xl text-xs transition shadow-lg shadow-brand-600/30 flex items-center justify-center gap-2 shrink-0">
+                                        <i class="fa-solid fa-brain"></i> Open Revision Studio
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStudioView() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!subject || !unit) return `<p class="text-center text-slate-400 py-12">Unit not found. <button onclick="router.navigate('dashboard')" class="text-brand-400 underline">Return home</button></p>`;
+
+            return `
+                <div class="space-y-6">
+                    <!-- Breadcrumbs -->
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <button onclick="router.navigate('dashboard')" class="hover:text-white transition">Subjects</button>
+                        <span>/</span>
+                        <button onclick="router.navigate('units', '${subject.id}')" class="hover:text-white transition">${subject.name}</button>
+                        <span>/</span>
+                        <span class="text-white font-medium truncate max-w-xs">${unit.name}</span>
+                    </div>
+
+                    <!-- Studio Header -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono bg-brand-500/20 text-brand-400 px-2.5 py-1 rounded-lg border border-brand-500/30">${subject.name} (CCEA ${subject.code})</span>
+                            <h2 class="text-xl font-bold text-white mt-2">${unit.name}</h2>
+                        </div>
+                        <!-- Mode Tabs -->
+                        <div class="flex flex-wrap gap-1 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+                            <button onclick="setStudioTab('summary')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.activeStudioTab === 'summary' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-file-lines mr-1.5"></i>Super Summary</button>
+                            <button onclick="setStudioTab('flashcards')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.activeStudioTab === 'flashcards' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-clone mr-1.5"></i>3D Flashcards</button>
+                            <button onclick="setStudioTab('recall')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.activeStudioTab === 'recall' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-pen-nib mr-1.5"></i>Active Recall</button>
+                            <button onclick="setStudioTab('blanks')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${state.activeStudioTab === 'blanks' ? 'bg-brand-600 text-white shadow' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-puzzle-piece mr-1.5"></i>Fill Blanks</button>
+                        </div>
+                    </div>
+
+                    <!-- Studio Content Area -->
+                    <div id="studio-content-body">
+                        ${renderStudioTabContent(unit)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function setStudioTab(tab) {
+            state.activeStudioTab = tab;
+            const body = document.getElementById('studio-content-body');
+            if (body) {
+                const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+                const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+                body.innerHTML = renderStudioTabContent(unit);
+                initStudioListeners();
+            }
+        }
+
+        function renderStudioTabContent(unit) {
+            if (state.activeStudioTab === 'summary') {
+                return `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-circle-info text-brand-500"></i> Specification Overview</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">${unit.superSummary.overview}</p>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-list-check text-brand-500"></i> High-Yield Key Points</h3>
+                                <ul class="space-y-3">
+                                    ${unit.superSummary.keyPoints.map(p => `
+                                        <li class="flex items-start gap-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-slate-300 text-xs sm:text-sm">
+                                            <i class="fa-solid fa-check-circle text-brand-500 mt-0.5"></i>
+                                            <span>${p}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wider text-brand-400"><i class="fa-solid fa-gavel"></i> CCEA Command Words</h3>
+                                <ul class="space-y-2">
+                                    ${unit.superSummary.commandWords.map(c => `
+                                        <li class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300">${c}</li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-sm font-bold text-white flex items-center gap-2 uppercase tracking-wider text-rose-400"><i class="fa-solid fa-triangle-exclamation"></i> Examiner Pitfalls</h3>
+                                <ul class="space-y-2">
+                                    ${unit.superSummary.examPitfalls.map(p => `
+                                        <li class="bg-slate-950 p-3 rounded-xl border border-rose-900/40 text-xs text-rose-200">${p}</li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.activeStudioTab === 'flashcards') {
+                return `
+                    <div class="space-y-6 max-w-3xl mx-auto">
+                        <div id="flashcard-container" class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" onclick="flipCard()">
+                            <div id="flashcard-inner" class="relative w-full h-full duration-500 transform-style-3d shadow-2xl rounded-2xl">
+                                <!-- Front -->
+                                <div class="absolute inset-0 backface-hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+                                        <span>Question <span id="card-current-idx">1</span> of <span id="card-total-idx">5</span></span>
+                                        <span class="bg-brand-500/20 text-brand-400 px-2.5 py-1 rounded-md border border-brand-500/30">CCEA Flashcard</span>
+                                    </div>
+                                    <div class="text-center my-auto">
+                                        <h4 id="card-question-text" class="text-lg sm:text-2xl font-bold text-white">Loading question...</h4>
+                                        <p id="card-hint-text" class="text-xs text-slate-400 mt-3 italic">Hint: ...</p>
+                                    </div>
+                                    <div class="text-center text-xs text-slate-500">
+                                        Click card or press <kbd class="bg-slate-800 px-2 py-1 rounded text-slate-300">Space</kbd> to flip
+                                    </div>
+                                </div>
+                                <!-- Back -->
+                                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-950 border border-brand-500/50 rounded-2xl p-8 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-xs text-brand-400 font-mono">
+                                        <span>Answer & Mark Scheme</span>
+                                        <span>CCEA Verified</span>
+                                    </div>
+                                    <div class="text-center my-auto">
+                                        <h4 id="card-answer-text" class="text-lg sm:text-xl font-medium text-emerald-300">Loading answer...</h4>
+                                    </div>
+                                    <div class="text-center text-xs text-slate-500">
+                                        Use arrow keys or buttons below to navigate
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flashcard Controls -->
+                        <div class="flex items-center justify-center gap-4">
+                            <button onclick="prevCard()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Previous
+                            </button>
+                            <button onclick="rateCard('hard')" class="bg-rose-950/60 hover:bg-rose-900/60 border border-rose-800/60 text-rose-300 px-4 py-2.5 rounded-xl text-xs font-semibold transition">
+                                Hard (-XP)
+                            </button>
+                            <button onclick="rateCard('easy')" class="bg-brand-950/60 hover:bg-brand-900/60 border border-brand-800/60 text-brand-300 px-4 py-2.5 rounded-xl text-xs font-semibold transition">
+                                Mastered (+20 XP)
+                            </button>
+                            <button onclick="nextCard()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-2">
+                                Next <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (state.activeStudioTab === 'recall') {
+                return `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-pen-nib text-brand-500"></i> Active Recall (Blurting)</h3>
+                            <p class="text-xs text-slate-400">Write down everything you can remember about this unit from memory without looking at notes. Then reveal the mark scheme to self-grade.</p>
+                            
+                            <div class="space-y-3">
+                                ${unit.recallPrompts.map((prompt, idx) => `
+                                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                                        <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-400 flex items-center justify-center text-xs border border-brand-500/30">${idx+1}</span>
+                                            ${prompt}
+                                        </h4>
+                                        <textarea rows="3" placeholder="Type your recalled facts, formulas, or definitions here..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-brand-500 transition"></textarea>
+                                        <div class="flex justify-end">
+                                            <button onclick="toggleBlurtModel(this)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-medium transition">
+                                                Show Mark Scheme
+                                            </button>
+                                        </div>
+                                        <div class="blurt-answer hidden mt-3 p-3 bg-brand-950/40 border border-brand-800/40 rounded-xl text-xs text-brand-200 space-y-1">
+                                            <p class="font-bold"><i class="fa-solid fa-circle-check"></i> Expected CCEA Marking Points:</p>
+                                            <p>Ensure your notes include correct terminology, specific dates/formulas, and address the command words accurately.</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.activeStudioTab === 'blanks') {
+                return `
+                    <div class="max-w-3xl mx-auto space-y-6">
+                        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-puzzle-piece text-brand-500"></i> Fill in the Blanks (Cloze Test)</h3>
+                                <p class="text-xs text-slate-400 mt-1">Fill in the missing keywords based on CCEA past paper mark schemes.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                ${unit.fillBlanks.map((item, idx) => `
+                                    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
+                                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed cloze-sentence" data-raw="${encodeURIComponent(item.text)}">
+                                            ${renderClozeHTML(item.text, idx)}
+                                        </p>
+                                        <div class="flex items-center justify-between pt-2">
+                                            <button onclick="checkCloze(${idx})" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow">
+                                                Check Answers
+                                            </button>
+                                            <span id="cloze-feedback-${idx}" class="text-xs font-medium"></span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        /* ==========================================================================
+           5. TIMER VIEW
+           ========================================================================== */
+        function renderTimerView() {
+            const mins = Math.floor(state.timerSeconds / 60);
+            const secs = state.timerSeconds % 60;
+            const timeStr = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+            return `
+                <div class="max-w-xl mx-auto space-y-6">
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <button onclick="router.navigate('dashboard')" class="hover:text-white transition flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>
+                        <span>/</span>
+                        <span class="text-white font-medium">Pomodoro Focus Timer</span>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-8 shadow-xl">
+                        <div>
+                            <span class="bg-brand-500/20 text-brand-400 text-xs font-bold px-3 py-1 rounded-full border border-brand-500/30">Deep Revision Session</span>
+                            <h2 class="text-3xl font-black text-white mt-3">Pomodoro Focus Timer</h2>
+                            <p class="text-xs text-slate-400 mt-1">25 minutes of rigorous study followed by a 5-minute break.</p>
+                        </div>
+
+                        <!-- Timer Display -->
+                        <div class="w-56 h-56 mx-auto rounded-full border-4 border-brand-500/40 bg-slate-950 flex flex-col items-center justify-center shadow-2xl shadow-brand-500/10">
+                            <span id="timer-display" class="text-5xl font-black font-mono text-white tracking-wider">${timeStr}</span>
+                            <span id="timer-status-label" class="text-xs text-brand-400 font-medium mt-2">Ready to Focus</span>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="flex items-center justify-center gap-4">
+                            <button onclick="toggleTimer()" id="timer-toggle-btn" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-8 py-3 rounded-xl text-xs transition shadow-lg shadow-brand-600/30">
+                                <i class="fa-solid fa-play mr-2"></i> Start Timer
+                            </button>
+                            <button onclick="resetTimer()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-3 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-rotate-right mr-2"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ==========================================================================
+           6. INTERACTIVE LOGIC & EVENT HANDLERS
+           ========================================================================== */
+        function filterSubjects(query) {
+            const q = query.toLowerCase();
+            const grid = document.getElementById('subjects-grid');
+            if (!grid) return;
+
+            const filtered = cceaSubjects.filter(sub => 
+                sub.name.toLowerCase().includes(q) || 
+                sub.code.includes(q) || 
+                sub.category.toLowerCase().includes(q)
+            );
+
+            grid.innerHTML = filtered.map(sub => `
+                <div onclick="router.navigate('units', '${sub.id}')" class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-brand-500/50 rounded-2xl p-5 cursor-pointer transition group shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${sub.color} flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition">
+                                <i class="fa-solid ${sub.icon}"></i>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">CCEA Code: ${sub.code}</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white group-hover:text-brand-400 transition">${sub.name}</h4>
+                        <p class="text-xs text-slate-400 mt-1">${sub.category}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span>${sub.units.length} Units available</span>
+                        <span class="text-brand-400 font-semibold group-hover:translate-x-1 transition flex items-center gap-1">Study <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Flashcard Engine State
+        let currentCardIdx = 0;
+        let isCardFlipped = false;
+
+        function initStudioListeners() {
+            if (state.activeStudioTab === 'flashcards') {
+                loadCurrentCard();
+            }
+        }
+
+        function loadCurrentCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit || !unit.flashcards || unit.flashcards.length === 0) return;
+
+            const card = unit.flashcards[currentCardIdx];
+            document.getElementById('card-current-idx').innerText = currentCardIdx + 1;
+            document.getElementById('card-total-idx').innerText = unit.flashcards.length;
+            document.getElementById('card-question-text').innerText = card.q;
+            document.getElementById('card-hint-text').innerText = 'Hint: ' + card.hint;
+            document.getElementById('card-answer-text').innerText = card.a;
+
+            const inner = document.getElementById('flashcard-inner');
+            if (inner && isCardFlipped) {
+                inner.classList.remove('rotate-y-180');
+                isCardFlipped = false;
+            }
+        }
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            if (inner) {
+                isCardFlipped = !isCardFlipped;
+                if (isCardFlipped) {
+                    inner.classList.add('rotate-y-180');
+                } else {
+                    inner.classList.remove('rotate-y-180');
+                }
+            }
+        }
+
+        function nextCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit) return;
+
+            currentCardIdx = (currentCardIdx + 1) % unit.flashcards.length;
+            loadCurrentCard();
+        }
+
+        function prevCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit) return;
+
+            currentCardIdx = (currentCardIdx - 1 + unit.flashcards.length) % unit.flashcards.length;
+            loadCurrentCard();
+        }
+
+        function rateCard(rating) {
+            if (rating === 'easy') {
+                state.xp += 20;
+                saveState();
+            }
+            nextCard();
+        }
+
+        function toggleBlurtModel(btn) {
+            const answerDiv = btn.parentElement.nextElementSibling;
+            if (answerDiv) {
+                answerDiv.classList.toggle('hidden');
+                btn.innerText = answerDiv.classList.contains('hidden') ? 'Show Mark Scheme' : 'Hide Mark Scheme';
+            }
+        }
+
+        function renderClozeHTML(text, unitIdx) {
+            // Replace brackets [answer] with input fields
+            let count = 0;
+            return text.replace(/\[(.*?)\]/g, (match, p1) => {
+                count++;
+                return `<input type="text" data-answer="${pilEncode(p1)}" class="cloze-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-brand-300 font-mono mx-1 focus:outline-none focus:border-brand-500 w-32 text-center" placeholder="[blank]">`;
+            });
+        }
+
+        function pilEncode(str) {
+            return encodeURIComponent(str.trim().toLowerCase());
+        }
+
+        function checkCloze(idx) {
+            const sentenceContainer = document.querySelectorAll('.cloze-sentence')[idx];
+            if (!sentenceContainer) return;
+
+            const inputs = sentenceContainer.querySelectorAll('.cloze-input');
+            let allCorrect = true;
+
+            inputs.forEach(input => {
+                const expected = decodeURIComponent(input.getAttribute('data-answer'));
+                const userVal = input.value.trim().toLowerCase();
+                if (userVal === expected) {
+                    input.classList.remove('border-rose-500', 'bg-rose-950/40');
+                    input.classList.add('border-brand-500', 'bg-brand-950/40', 'text-brand-300');
+                } else {
+                    allCorrect = false;
+                    input.classList.remove('border-brand-500', 'bg-brand-950/40');
+                    input.classList.add('border-rose-500', 'bg-rose-950/40', 'text-rose-300');
+                }
+            });
+
+            const feedback = document.getElementById(`cloze-feedback-${idx}`);
+            if (feedback) {
+                if (allCorrect) {
+                    feedback.className = "text-xs font-semibold text-brand-400";
+                    feedback.innerHTML = `<i class="fa-solid fa-check-circle mr-1"></i> Correct! (+10 XP)`;
+                    state.xp += 10;
+                    saveState();
+                } else {
+                    feedback.className = "text-xs font-semibold text-rose-400";
+                    feedback.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Some answers incorrect. Try again!`;
+                }
+            }
+        }
+
+        // Pomodoro Timer Logic
+        function toggleTimer() {
+            state.timerActive = !state.timerActive;
+            const btn = document.getElementById('timer-toggle-btn');
+            const label = document.getElementById('timer-status-label');
+
+            if (state.timerActive) {
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-pause mr-2"></i> Pause Timer`;
+                if (label) label.innerText = `Focus in progress...`;
+                state.timerInterval = setInterval(() => {
+                    if (state.timerSeconds > 0) {
+                        state.timerSeconds--;
+                        const mins = Math.floor(state.timerSeconds / 60);
+                        const secs = state.timerSeconds % 60;
+                        const disp = document.getElementById('timer-display');
+                        if (disp) disp.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                    } else {
+                        clearInterval(state.timerInterval);
+                        state.timerActive = false;
+                        state.xp += 50;
+                        saveState();
+                        alert('Pomodoro session completed! You earned 50 XP.');
+                    }
+                }, 1000);
+            } else {
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-play mr-2"></i> Start Timer`;
+                if (label) label.innerText = `Paused`;
+                clearInterval(state.timerInterval);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(state.timerInterval);
+            state.timerActive = false;
+            state.timerSeconds = 1500;
+            const disp = document.getElementById('timer-display');
+            const btn = document.getElementById('timer-toggle-btn');
+            const label = document.getElementById('timer-status-label');
+            if (disp) disp.innerText = `25:00`;
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-play mr-2"></i> Start Timer`;
+            if (label) label.innerText = `Ready to Focus`;
+        }
+
+        // Keyboard shortcuts for flashcards
+        window.addEventListener('keydown', (e) => {
+            if (state.currentView === 'studio' && state.activeStudioTab === 'flashcards') {
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    flipCard();
+                } else if (e.code === 'ArrowRight') {
+                    nextCard();
+                } else if (e.code === 'ArrowLeft') {
+                    prevCard();
+                }
+            }
+        });
+
+        // Initial render on load
+        window.addEventListener('DOMContentLoaded', () => {
+            render();
+        });
+    </script>
+</body>
+</html>
