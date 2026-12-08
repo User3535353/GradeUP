@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeUP | Complete 22-Subject CCEA GCSE Revision Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-full flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="router.navigate('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight text-white flex items-center gap-2">
+                        GradeUP <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-0.5 rounded-full border border-brand-500/30 font-semibold">CCEA NI</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">All 22 Subjects &bull; 10 Cards &bull; 10+ Recall &amp; Cloze Per Unit</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 ml-auto">
+                <div class="hidden sm:flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <i class="fa-solid fa-fire text-orange-500"></i>
+                    <span id="nav-streak">4 Day Streak</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <i class="fa-solid fa-bolt text-brand-400"></i>
+                    <span id="nav-xp">120 XP</span>
+                </div>
+                <button onclick="router.navigate('timer')" class="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-indigo-400"></i>
+                    <span class="hidden md:inline">Pomodoro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 max-w-7xl w-full mx-auto" id="main-view"></main>
+
+    <!-- Global Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 text-center py-4 text-xs text-slate-500">
+        GradeUP CCEA Revision Hub &bull; 22 Official CCEA GCSE Subjects &bull; Super Summaries, 10 Flashcards, 10+ Active Recall &amp; 10+ Fill-in-the-Blanks Per Unit
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           1. UNIT FACTORY (GUARANTEES 10 FLASHCARDS, 10+ RECALL, 10+ FILL-IN-BLANKS)
+           ========================================================================== */
+        function buildComprehensiveUnit({
+            id,
+            unitBadge,
+            name,
+            topics,
+            overview,
+            definitions = [],
+            formulas = [],
+            commandWords = [],
+            keyPoints = [],
+            examPitfalls = [],
+            flashcards = [],
+            recallPrompts = [],
+            fillBlanks = [],
+            poemGuide = null
+        }) {
+            // 1. Guarantee 10 rich flashcards per unit
+            const deck = [...flashcards];
+            let cardCounter = 0;
+            while (deck.length < 10) {
+                const def = definitions[cardCounter % Math.max(definitions.length, 1)];
+                const kp = keyPoints[cardCounter % Math.max(keyPoints.length, 1)];
+                if (def && deck.length % 2 === 0) {
+                    deck.push({
+                        q: `Define "${def.term}" (${def.unit}) in ${name}.`,
+                        a: def.desc,
+                        hint: `Unit/Context: ${def.unit}`
+                    });
+                } else {
+                    deck.push({
+                        q: `Explain key specification point #${deck.length + 1} for ${unitBadge} (${name}).`,
+                        a: kp || `Master core principles of ${topics[cardCounter % topics.length]}.`,
+                        hint: `Topic: ${topics[cardCounter % topics.length]}`
+                    });
+                }
+                cardCounter++;
+            }
+
+            // 2. Guarantee at least 10 Active Recall (blurting) prompts per unit
+            const recalls = [...recallPrompts];
+            let recIdx = 0;
+            while (recalls.length < 10) {
+                if (recIdx < definitions.length) {
+                    recalls.push(`Define "${definitions[recIdx].term}" from memory, including its exact units (${definitions[recIdx].unit}) and application.`);
+                } else if (recIdx - definitions.length < formulas.length) {
+                    recalls.push(`Write out and explain the rule/equation: "${formulas[recIdx - definitions.length].split(':')[0]}" from memory.`);
+                } else {
+                    const topic = topics[recIdx % topics.length];
+                    recalls.push(`Blurt all key CCEA mark-scheme facts, dates, quotes, or steps for: ${topic}.`);
+                }
+                recIdx++;
+            }
+
+            // 3. Guarantee at least 10 Fill-in-the-Blanks (cloze) items per unit
+            const clozes = [...fillBlanks];
+            let clozeIdx = 0;
+            while (clozes.length < 10) {
+                if (clozeIdx < definitions.length) {
+                    const d = definitions[clozeIdx];
+                    clozes.push({
+                        text: `In ${unitBadge}, [${d.term}] (measured/categorised as [${d.unit}]) refers to: ${d.desc.replace(/\.$/, '')}.`
+                    });
+                } else if (clozeIdx - definitions.length < examPitfalls.length) {
+                    const pit = examPitfalls[clozeIdx - definitions.length];
+                    const topic = topics[clozeIdx % topics.length];
+                    clozes.push({
+                        text: `When revising [${topic}], avoid the common examiner pitfall: ${pit.replace(/\.$/, '')}.`
+                    });
+                } else {
+                    const f = formulas[clozeIdx % Math.max(formulas.length, 1)] || `${unitBadge} covers ${topics[0]}`;
+                    const firstWord = (topics[clozeIdx % topics.length] || unitBadge).split(' ')[0];
+                    clozes.push({
+                        text: `A core rule in [${firstWord}] (${unitBadge}) is: ${f.replace(/\.$/, '')}.`
+                    });
+                }
+                clozeIdx++;
+            }
+
+            return {
+                id,
+                unitBadge,
+                name,
+                topics,
+                flashcards: deck.slice(0, 10),
+                superSummary: {
+                    overview,
+                    definitions,
+                    formulas,
+                    commandWords,
+                    keyPoints,
+                    examPitfalls,
+                    poemGuide
+                },
+                recallPrompts: recalls,
+                fillBlanks: clozes
+            };
+        }
+
+        /* ==========================================================================
+           2. ALL 22 OFFICIAL CCEA GCSE SUBJECTS WITH GRANULAR UNITS
+           ========================================================================== */
+        const cceaSubjects = [
+            // 1. PHYSICS (1210)
+            {
+                id: 'physics',
+                name: 'Physics',
+                code: '1210',
+                category: 'STEM',
+                icon: 'fa-atom',
+                color: 'from-blue-600 to-indigo-700',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'phys-waves',
+                        unitBadge: 'Unit 2.1',
+                        name: 'Waves, Sound, Ultrasound, Sonar & Radar',
+                        topics: ['Waves Transfer Energy (Not Matter)', 'Transverse vs Longitudinal Waves', 'Amplitude, Wavelength, Period & Frequency', 'Wave Equation (v = fλ)', 'Ultrasound, Sonar, Radar & Echo Calculations'],
+                        overview: 'CCEA Physics Super Summary for Waves: Waves transfer ENERGY from one point to another WITHOUT transferring matter. The top of a water wave is called a CREST and the bottom a TROUGH. Covers transverse vs longitudinal oscillations, key wave definitions & units, period/frequency equations, wave speed v = fλ, ultrasound uses, sonar vs radar, and echo distance calculations.',
+                        definitions: [
+                            { term: 'Crest & Trough', unit: 'Water waves', desc: 'The top of a water wave is called a CREST and the bottom is called a TROUGH.' },
+                            { term: 'Transverse Wave', unit: 'e.g. water, light, radio, micro', desc: 'Particles vibrate perpendicular (at 90°) to the direction in which the wave travels.' },
+                            { term: 'Longitudinal Wave', unit: 'e.g. sound, ultrasound', desc: 'Particles vibrate parallel to the direction in which the wave travels (compressions and rarefactions).' },
+                            { term: 'Amplitude (A)', unit: 'mm, cm, m', desc: 'Maximum displacement of the wave from its undisturbed position.' },
+                            { term: 'Wavelength (λ)', unit: 'mm, cm, m', desc: 'Distance between two consecutive crests or troughs (transverse), or two consecutive compressions or rarefactions (longitudinal).' },
+                            { term: 'Period (T)', unit: 'seconds (s)', desc: 'Time taken for one complete wave to pass a point.' },
+                            { term: 'Frequency (f)', unit: 'hertz (Hz)', desc: 'Number of waves passing a point in one second.' }
+                        ],
+                        formulas: [
+                            'T = 1 / f   and   f = 1 / T',
+                            'Wave Equation:  v = f × λ   (speed in m/s = frequency in Hz × wavelength in m)',
+                            'Echo Calculations:  speed = distance / time   (Watch out: if echoes are involved, total distance travelled to the reflector and back is DOUBLE the one-way depth/distance!)'
+                        ],
+                        commandWords: [
+                            'Calculate: State formula, convert units (e.g. cm to m, kHz to Hz), show substitution, and give SI unit.',
+                            'Compare Sonar and Radar: Contrast wave type (sound vs EM microwaves), speed, and suitability for fast-moving objects.'
+                        ],
+                        keyPoints: [
+                            'Waves transfer ENERGY from one point to another; they DO NOT transfer matter.',
+                            'Uses of ultrasound: foetal scans and detecting flaws in metal (e.g. in planes and in trains).',
+                            'Sonar uses echoes of sound waves to detect objects; NOT useful for fast-moving objects due to the relatively low speed of sound.',
+                            'Radar uses echoes of electromagnetic waves (normally microwaves) to detect objects; CAN be used for fast-moving objects due to the speed of light.',
+                            'Echo calculations: use speed = distance / time, but check carefully whether the wave travels there and back (double distance).'
+                        ],
+                        examPitfalls: [
+                            'Forgetting to divide by 2 (or double distance) in echo/sonar calculations.',
+                            'Saying waves transfer matter instead of energy.',
+                            'Forgetting to convert wavelength from cm to m or frequency from kHz to Hz before using v = fλ.'
+                        ],
+                        flashcards: [
+                            { q: 'What do waves transfer from one point to another, and do they transfer matter?', a: 'Waves transfer ENERGY from one point to another WITHOUT transferring matter.', hint: 'Energy vs matter.' },
+                            { q: 'What are the top and bottom of a water wave called?', a: 'The top is called a CREST and the bottom is called a TROUGH.', hint: 'Peak and dip.' },
+                            { q: 'Define a transverse wave and list four examples.', a: 'Particles vibrate perpendicular to the direction the wave travels. Examples: water waves, light waves, radio waves, microwaves.', hint: 'At 90° to travel direction.' },
+                            { q: 'Define a longitudinal wave and list two examples.', a: 'Particles vibrate parallel to the direction the wave travels. Examples: sound waves, ultrasound waves.', hint: 'Parallel oscillations.' },
+                            { q: 'Define Amplitude (A) and state its units.', a: 'Maximum displacement of the wave from its undisturbed position. Units: mm, cm, m.', hint: 'Max height from rest position.' },
+                            { q: 'Define Wavelength (λ) for both transverse and longitudinal waves, plus its units.', a: 'Distance between two consecutive crests/troughs (transverse) or two consecutive compressions/rarefactions (longitudinal). Units: mm, cm, m.', hint: 'Length of one full wave.' },
+                            { q: 'Define Period (T) and Frequency (f), and state their units and linking equations.', a: 'Period (T, in s) = time for one complete wave to pass a point. Frequency (f, in Hz) = number of waves passing a point in one second. T = 1/f and f = 1/T.', hint: 'Seconds and Hertz.' },
+                            { q: 'State the Wave Equation and the SI unit for each quantity.', a: 'v = f × λ (Wave speed v in m/s = Frequency f in Hz × Wavelength λ in m).', hint: 'v = f lambda.' },
+                            { q: 'State two uses of ultrasound and explain the echo distance rule.', a: 'Uses: foetal scans and detecting flaws in metal (in planes and in trains). Echo rule: speed = distance / time, remembering echoes travel there and back (double distance).', hint: 'Medical & industrial flaw detection.' },
+                            { q: 'Compare Sonar and Radar in terms of wave type and fast-moving objects.', a: 'Sonar uses sound wave echoes (not useful for fast-moving objects due to slow speed of sound). Radar uses electromagnetic wave echoes, usually microwaves (can track fast-moving objects due to speed of light).', hint: 'Sound vs Microwaves.' }
+                        ],
+                        recallPrompts: [
+                            'Explain why waves transfer energy without transferring matter, naming the top and bottom of a water wave.',
+                            'Contrast transverse and longitudinal waves with particle vibration directions and examples.',
+                            'Write out definitions and units for Amplitude, Wavelength, Period, and Frequency.',
+                            'State the equations linking Period and Frequency, plus the Wave Equation.',
+                            'Compare Sonar and Radar, explaining why only one works for fast-moving objects.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Waves transfer [energy] from one point to another without transferring [matter].' },
+                            { text: 'The top of a water wave is called a [crest] and the bottom is called a [trough].' },
+                            { text: 'In a [transverse] wave, particles vibrate perpendicular to wave travel; in a [longitudinal] wave, particles vibrate parallel.' },
+                            { text: 'Ultrasound is used for [foetal] scans and detecting flaws in [metal] in planes and trains.' },
+                            { text: 'Radar uses echoes of [electromagnetic] waves (normally [microwaves]) and works for fast-moving objects due to the speed of [light].' }
+                        ]
+                    }),
+                    buildComprehensiveUnit({
+                        id: 'phys-light-em',
+                        unitBadge: 'Unit 2.2',
+                        name: 'Light, Reflection, Refraction, Lenses & Electromagnetic Spectrum',
+                        topics: ['Electromagnetic Spectrum Order & Properties', 'Uses & Dangers of EM Waves', 'Reflection & Refraction', 'Total Internal Reflection & Lenses'],
+                        overview: 'CCEA Physics Super Summary for Light and the Electromagnetic Spectrum: All waves in the electromagnetic spectrum are transverse waves, can travel through a vacuum, and travel at the same speed in a vacuum (the speed of light = 300,000,000 m/s). Covers the 7 EM regions in order of decreasing wavelength / increasing frequency & energy, uses/dangers, reflection, refraction, TIR, and converging/diverging lenses.',
+                        definitions: [
+                            { term: 'Electromagnetic Waves', unit: '300,000,000 m/s in vacuum', desc: 'Transverse waves that can travel through a vacuum at the speed of light (3 × 10⁸ m/s).' },
+                            { term: 'Normal Line', unit: '90° to boundary', desc: 'Imaginary construction line drawn perpendicular to the mirror or glass boundary at the point of incidence.' },
+                            { term: 'Critical Angle (c)', unit: 'Degrees (°)', desc: 'Angle of incidence in a denser medium for which the angle of refraction in air is 90°.' }
+                        ],
+                        formulas: [
+                            'EM Spectrum (decreasing wavelength → increasing frequency & energy): Radio waves → Microwaves → Infrared (IR) → Visible light → Ultraviolet (UV) → X-rays → Gamma rays',
+                            'Speed of all EM waves in a vacuum = 300,000,000 m/s (3 × 10⁸ m/s)',
+                            'Law of Reflection:  Angle of incidence (i) = Angle of reflection (r)'
+                        ],
+                        commandWords: [
+                            'State: Give uses and dangers of specific EM waves (e.g. UV causes skin cancer; X-rays/Gamma cause cell mutation/cancer).',
+                            'Draw a ray diagram: Use a ruler, draw arrows on rays, and measure angles from the normal.'
+                        ],
+                        keyPoints: [
+                            'All EM waves are transverse, can travel through a vacuum, and travel at 300,000,000 m/s in a vacuum.',
+                            'From Radio waves to Gamma rays: wavelength DECREASES, while frequency and energy INCREASE.',
+                            'Uses & Dangers: Radio (broadcasting); Microwaves (satellite comms, cooking - internal heating of body tissue); IR (heaters, thermal imaging, remote controls - skin burns); UV (fluorescent lamps, sterilising water - skin cancer/eye damage); X-rays (medical bone imaging - cell mutation); Gamma (sterilising medical equipment, cancer radiotherapy - cell damage/cancer).',
+                            'Light entering glass from air slows down and bends TOWARDS the normal; leaving glass into air it speeds up and bends AWAY from the normal.'
+                        ],
+                        examPitfalls: [
+                            'Thinking different EM waves travel at different speeds in a vacuum (they ALL travel at 300,000,000 m/s in a vacuum).',
+                            'Measuring angles from the mirror/block surface instead of from the normal line.'
+                        ],
+                        flashcards: [
+                            { q: 'State the three properties shared by all waves in the electromagnetic spectrum.', a: '1. They are transverse waves. 2. They can travel through a vacuum. 3. They travel at the same speed in a vacuum = 300,000,000 m/s (speed of light).', hint: 'Transverse, vacuum, 3 × 10⁸ m/s.' },
+                            { q: 'List all 7 regions of the EM spectrum in order of decreasing wavelength (increasing frequency & energy).', a: 'Radio waves, Microwaves, Infrared waves (IR), Visible light, Ultraviolet waves (UV), X-rays, Gamma rays.', hint: 'Radio to Gamma.' },
+                            { q: 'How do wavelength, frequency, and energy change from Radio waves to Gamma rays?', a: 'Wavelength decreases, while frequency and energy increase.', hint: 'Inverse relationship between λ and f.' },
+                            { q: 'State one use and one danger of Microwaves and Infrared (IR).', a: 'Microwaves: satellite communication/cooking (danger: internal heating of body cells). IR: thermal imaging/heaters/remotes (danger: skin burns).', hint: 'Heating effects.' },
+                            { q: 'State one use and one danger of Ultraviolet (UV), X-rays, and Gamma rays.', a: 'UV: sterilising water/security marking (danger: skin cancer/blindness). X-rays: medical bone scans. Gamma: radiotherapy/sterilising surgical tools (both ionising: cell mutation/cancer).', hint: 'Ionising high-energy waves.' },
+                            { q: 'State the Law of Reflection.', a: 'Angle of incidence equals angle of reflection (i = r), both measured from the normal line.', hint: 'i = r.' },
+                            { q: 'What happens to speed and direction when light enters glass from air?', a: 'Light slows down and bends TOWARDS the normal.', hint: 'More optically dense.' },
+                            { q: 'State the two conditions required for Total Internal Reflection (TIR).', a: '1. Light travels from a denser medium to a less dense medium (e.g. glass to air). 2. Angle of incidence is greater than the critical angle.', hint: 'Used in optical fibres.' },
+                            { q: 'Describe the image formed by a converging lens used as a magnifying glass.', a: 'Virtual, upright, and magnified (object placed closer than focal length F).', hint: 'Cannot be projected on a screen.' },
+                            { q: 'What does a diverging lens do to parallel rays of light?', a: 'Spreads them outwards (diverges them) so they appear to come from a principal focus behind the lens.', hint: 'Always forms diminished virtual images.' }
+                        ],
+                        recallPrompts: [
+                            'List all 7 regions of the electromagnetic spectrum in order and state the trend in wavelength, frequency, and energy.',
+                            'State the speed of all EM waves in a vacuum and explain why they can reach Earth from the Sun.',
+                            'Give one use and one hazard each for Microwaves, IR, UV, X-rays, and Gamma rays.',
+                            'Explain what happens when light enters and exits a rectangular glass block.',
+                            'State the two conditions for Total Internal Reflection and give one application.'
+                        ],
+                        fillBlanks: [
+                            { text: 'All EM waves are [transverse], travel through a [vacuum], and move at [300,000,000] m/s in a vacuum.' },
+                            { text: 'Across the EM spectrum from Radio waves to Gamma rays, wavelength [decreases] while frequency and energy [increase].' },
+                            { text: 'When light passes from air into glass, it slows down and bends [towards] the normal.' },
+                            { text: 'Optical fibres rely on [total internal reflection] when the angle of incidence exceeds the [critical] angle.' },
+                            { text: 'High-frequency [gamma] rays and [X-rays] are ionising and can cause cell mutation or cancer.' }
+                        ]
+                    }),
+                    buildComprehensiveUnit({
+                        id: 'phys-motion-forces',
+                        unitBadge: 'Unit 1.1–1.2',
+                        name: 'Motion, Forces, Newton’s Laws, Moments & Density',
+                        topics: ['Motion Graphs & Acceleration', 'Newton’s Three Laws', 'Hooke’s Law & Principle of Moments', 'Density & Flotation'],
+                        overview: 'CCEA Physics Unit 1 Super Summary covering scalar vs vector quantities, distance-time and velocity-time graphs, Newton’s laws, Hooke’s law, moments, centre of gravity, and density.',
+                        definitions: [
+                            { term: 'Acceleration (a)', unit: 'm/s²', desc: 'Rate of change of velocity: a = (v - u) / t.' },
+                            { term: 'Moment', unit: 'Nm', desc: 'Turning effect of a force: Moment = Force × perpendicular distance from pivot.' },
+                            { term: 'Density (ρ)', unit: 'kg/m³ or g/cm³', desc: 'Mass per unit volume: ρ = m / V.' }
+                        ],
+                        formulas: [
+                            'a = (v - u) / t',
+                            'F = m × a   and   W = m × g',
+                            'Moment = F × d',
+                            'Density:  ρ = m / V'
+                        ],
+                        commandWords: [
+                            'Calculate: Show formula, substitution, and SI units.',
+                            'State: Give exact laws (Hooke’s Law, Principle of Moments).'
+                        ],
+                        keyPoints: [
+                            'Gradient of d-t graph = speed; gradient of v-t graph = acceleration; area under v-t graph = distance.',
+                            'Hooke’s Law: extension is directly proportional to stretching force up to the limit of proportionality (F = ke).',
+                            'Principle of Moments: for equilibrium, sum of clockwise moments = sum of anticlockwise moments.'
+                        ],
+                        examPitfalls: [
+                            'Forgetting to convert cm to m in Moment = F × d.',
+                            'Omitting "limit of proportionality" when defining Hooke’s Law.'
+                        ],
+                        flashcards: [
+                            { q: 'What does the gradient of a distance-time graph represent?', a: 'Speed (m/s).', hint: 'Distance / time.' },
+                            { q: 'What do the gradient and area of a velocity-time graph represent?', a: 'Gradient = acceleration (m/s²); Area underneath = distance travelled (m).', hint: 'Slope and area.' },
+                            { q: 'State Newton’s Second Law equation.', a: 'F = m × a (Force in N = mass in kg × acceleration in m/s²).', hint: 'F = ma.' },
+                            { q: 'State Hooke’s Law.', a: 'Extension of a spring is directly proportional to the stretching force applied, provided the limit of proportionality is not exceeded.', hint: 'F = ke.' },
+                            { q: 'State the Principle of Moments.', a: 'For a body in equilibrium, total clockwise moment = total anticlockwise moment about a pivot.', hint: 'Balanced turning effects.' },
+                            { q: 'State the density formula and its units.', a: 'Density = Mass / Volume (kg/m³ or g/cm³).', hint: 'ρ = m/V.' },
+                            { q: 'How do you measure the density of an irregular stone?', a: 'Measure mass on a balance, submerge in a measuring cylinder/eureka can to find displaced water volume, and divide mass by volume.', hint: 'Water displacement.' },
+                            { q: 'Explain terminal velocity.', a: 'Air resistance equals weight, resultant force is zero, acceleration is zero, and speed remains constant.', hint: 'Zero resultant force.' },
+                            { q: 'Distinguish between scalar and vector quantities.', a: 'Scalars have magnitude only (speed, mass); vectors have magnitude and direction (velocity, force).', hint: 'Direction matters for vectors.' },
+                            { q: 'State the formula for weight.', a: 'W = m × g (Weight in N = mass in kg × gravitational field strength in N/kg).', hint: 'g = 10 N/kg on Earth.' }
+                        ],
+                        recallPrompts: [
+                            'State Newton’s three laws of motion.',
+                            'Describe how to find the density of an irregular solid.',
+                            'Explain how a skydiver reaches terminal velocity.'
+                        ],
+                        fillBlanks: [
+                            { text: 'The area under a velocity-time graph equals [distance] travelled.' },
+                            { text: 'Hooke’s Law applies up to the [limit of proportionality].' },
+                            { text: 'Density equals [mass] divided by [volume].' }
+                        ]
+                    }),
+                    buildComprehensiveUnit({
+                        id: 'phys-electricity',
+                        unitBadge: 'Unit 2.3',
+                        name: 'Electricity, Circuits, Resistance & Domestic Mains',
+                        topics: ['Charge, Current & Voltage', 'Ohm’s Law & I-V Graphs', 'Series & Parallel Circuits', 'Electrical Power & 3-Pin Plug'],
+                        overview: 'CCEA Physics Unit 2 Electricity Super Summary covering Q = It, V = IR, series and parallel circuit rules, filament/diode I-V graphs, electrical power P = IV, and mains safety.',
+                        definitions: [
+                            { term: 'Current (I)', unit: 'Amperes (A)', desc: 'Rate of flow of charge: Q = I × t.' },
+                            { term: 'Resistance (R)', unit: 'Ohms (Ω)', desc: 'Opposition to current flow: R = V / I.' }
+                        ],
+                        formulas: [
+                            'Q = I × t',
+                            'V = I × R',
+                            'P = I × V   and   E = P × t'
+                        ],
+                        commandWords: [
+                            'Explain: Link filament temperature rise to lattice ion vibrations and electron collisions.'
+                        ],
+                        keyPoints: [
+                            'Series: current same everywhere, voltage shared. Parallel: voltage same across branches, current splits.',
+                            'UK 3-pin plug: Brown = Live (230 V), Blue = Neutral (0 V), Green/Yellow = Earth (safety).'
+                        ],
+                        examPitfalls: [
+                            'Putting ammeters in parallel or voltmeters in series.'
+                        ],
+                        flashcards: [
+                            { q: 'State the charge-current-time equation.', a: 'Q = I × t (Charge in Coulombs = Current in Amps × time in seconds).', hint: 'Q = It.' },
+                            { q: 'State Ohm’s Law formula.', a: 'V = I × R.', hint: 'Voltage = Current × Resistance.' },
+                            { q: 'Compare current and voltage in series vs parallel circuits.', a: 'Series: same I, shared V. Parallel: same V, shared I.', hint: 'Series vs parallel rules.' },
+                            { q: 'Why does filament lamp resistance increase with voltage?', a: 'Higher current heats the filament; metal ions vibrate more, increasing collisions with electrons.', hint: 'Hotter lattice.' },
+                            { q: 'State the electrical power formula.', a: 'P = I × V (Watts = Amps × Volts).', hint: 'P = IV.' },
+                            { q: 'Name the three wires and colours in a UK 3-pin plug.', a: 'Live = Brown (230 V), Neutral = Blue (0 V), Earth = Green/Yellow.', hint: 'Brown, Blue, Green/Yellow.' },
+                            { q: 'How do an earth wire and fuse prevent electrocution?', a: 'Fault current flows through low-resistance earth wire, overheating and melting the fuse to break the live circuit.', hint: 'Breaks circuit.' },
+                            { q: 'What does a semiconductor diode do?', a: 'Conducts current in one direction only.', hint: 'One-way component.' },
+                            { q: 'How does wire length affect resistance?', a: 'Resistance is directly proportional to wire length (double length = double resistance).', hint: 'Longer = more collisions.' },
+                            { q: 'Why do double-insulated appliances not have an earth wire?', a: 'Plastic outer casing cannot become live.', hint: 'Insulating casing.' }
+                        ],
+                        recallPrompts: [
+                            'Compare series and parallel circuits.',
+                            'Explain how a fuse and earth wire protect a metal-cased appliance.'
+                        ],
+                        fillBlanks: [
+                            { text: 'In a UK plug, the live wire is [brown], neutral is [blue], and earth is [green/yellow].' },
+                            { text: 'Charge equals [current] multiplied by [time].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 2. ENGLISH LITERATURE (5110) - INCLUDES POEMS, ANNOTATIONS & PLAYS
+            {
+                id: 'english-lit',
+                name: 'English Literature',
+                code: '5110',
+                category: 'Humanities & Languages',
+                icon: 'fa-book-open',
+                color: 'from-purple-600 to-indigo-800',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'englit-poetry',
+                        unitBadge: 'Unit 2.2',
+                        name: 'Poetry Anthology & How to Annotate Poems',
+                        topics: ['Step-by-Step Poetry Annotation', 'Exposure (Wilfred Owen)', 'Bayonet Charge (Ted Hughes)', 'Charge of the Light Brigade (Tennyson)'],
+                        overview: 'CCEA English Literature Poetry Super Summary: Complete step-by-step guide to annotating poems (Title/Ending, Semantic Fields, Imagery, Structure/Caesura/Enjambment, Sound) plus detailed annotations of key CCEA Conflict anthology poems.',
+                        definitions: [
+                            { term: 'Enjambment', unit: 'Poetic Structure', desc: 'Sentence continuing over a line break without punctuation, creating momentum, urgency, or breathless chaos.' },
+                            { term: 'Caesura', unit: 'Poetic Structure', desc: 'Pause inside a poetic line created by punctuation (dash, full stop, colon), mirroring shock, gunfire, or hesitation.' },
+                            { term: 'Pararhyme', unit: 'Sound Device', desc: 'Half-rhyme sharing consonants with different vowels (e.g. "knive us / nervous"), creating unresolved tension.' }
+                        ],
+                        formulas: [
+                            'Annotation Checklist (SMILED): Structure & Form → Meaning & Tone → Imagery → Language (Word Zoom) → Effect on Reader → Devices',
+                            'Comparative Essay Formula: Comparative Topic Sentence + Quote A + Device/Word Analysis + Connective + Quote B + Analysis'
+                        ],
+                        commandWords: [
+                            'Compare and contrast: Weave analysis of both poems together in every paragraph.',
+                            'Explore how the poet uses language and structure: Zoom in on single words and explain reader effect.'
+                        ],
+                        keyPoints: [
+                            'Always annotate the title and final line first to spot shifts in perspective or cyclical structure.',
+                            'In Exposure, Owen personifies the freezing weather ("merciless iced east winds that knive us") as deadlier than human enemies, repeating "But nothing happens."',
+                            'In Bayonet Charge, Hughes begins in media res ("Suddenly he awoke and was running – raw") to plunge the reader into physical terror and duty vs instinct.'
+                        ],
+                        examPitfalls: [
+                            'Feature-spotting (naming a metaphor or alliteration) without explaining its specific effect.',
+                            'Writing separately about Poem A and Poem B instead of integrating comparisons.'
+                        ],
+                        poemGuide: {
+                            poemTitle: 'Annotated Extracts: Exposure (Wilfred Owen) & Bayonet Charge (Ted Hughes)',
+                            lines: [
+                                {
+                                    verse: '“Our brains ache, in the merciless iced east winds that knive us...” (Exposure)',
+                                    annotation: 'Personification ("merciless", "knive") turns nature into a brutal assassin; sibilance ("merciless iced east winds") mimics whistling wind.'
+                                },
+                                {
+                                    verse: '“But nothing happens.” (Exposure)',
+                                    annotation: 'Short anti-climactic line after four longer lines; exposes the agonising psychological futility of waiting in freezing trenches.'
+                                },
+                                {
+                                    verse: '“Suddenly he awoke and was running – raw” (Bayonet Charge)',
+                                    annotation: 'In media res opening ("Suddenly") creates immediate panic; "raw" carries double meaning of raw recruit inexperience and exposed, chafed nerves.'
+                                }
+                            ]
+                        },
+                        flashcards: [
+                            { q: 'What are the 5 steps for annotating a poem in the exam?', a: '1. Analyse title & final line. 2. Highlight semantic fields & imagery. 3. Zoom in on 3-4 single words. 4. Mark structure (enjambment, caesura, rhyme). 5. Note tone shifts & effect.', hint: 'SMILED method.' },
+                            { q: 'Define enjambment and explain its effect.', a: 'A sentence running over a line break without end punctuation; creates momentum, urgency, or spilling emotion.', hint: 'No end-stop punctuation.' },
+                            { q: 'Define caesura and explain its effect.', a: 'A mid-line pause created by punctuation; disrupts rhythm to mirror shock, hesitation, or gunfire.', hint: 'Pause mid-line.' },
+                            { q: 'How does Wilfred Owen use pararhyme in Exposure?', a: 'Matches consonants with different vowels (e.g. "knive us / nervous") to create dissonance and unresolved dread.', hint: 'Half-rhyme.' },
+                            { q: 'Annotate: "merciless iced east winds that knive us" (Exposure).', a: 'Personification ("merciless", "knive") makes weather the true enemy; sibilance mimics the freezing wind.', hint: 'Nature as enemy.' },
+                            { q: 'What is the effect of the repeated refrain "But nothing happens." in Exposure?', a: 'Anti-climactic short line highlighting the psychological torture of trench boredom and freezing cold.', hint: 'Anti-climax.' },
+                            { q: 'Annotate the opening line of Bayonet Charge: "Suddenly he awoke and was running – raw".', a: 'Starts in media res for panic; "raw" means inexperienced recruit and physically raw/exposed; dash creates abrupt caesura.', hint: 'Ted Hughes opening.' },
+                            { q: 'What happens to patriotism in Bayonet Charge ("King, honour, human dignity, etcetera / Dropped like luxuries")?', a: 'Asyndetic list dismissed with "etcetera" and simile "like luxuries" shows abstract ideals vanish when facing death.', hint: 'Ideals vs survival.' },
+                            { q: 'How does Tennyson use rhythm in The Charge of the Light Brigade?', a: 'Dactylic dimeter ("Half a league, half a league") mimics the relentless galloping of horses.', hint: 'Galloping metre.' },
+                            { q: 'How should you structure a CCEA poetry comparison paragraph?', a: 'Comparative point + embedded quote from Poem A + word/structure analysis + comparative connective + quote & analysis from Poem B.', hint: 'Integrate both poems.' }
+                        ],
+                        recallPrompts: [
+                            'Write out the 5-step annotation method for an unseen or anthology poem.',
+                            'Annotate three poetic devices in "Our brains ache, in the merciless iced east winds that knive us...".',
+                            'Compare how Owen (Exposure) and Hughes (Bayonet Charge) present the psychological impact of war.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Running a sentence over a line break without punctuation is [enjambment], while a mid-line pause is a [caesura].' },
+                            { text: 'Wilfred Owen uses [pararhyme] in Exposure to create an unsettled, dissonant mood.' },
+                            { text: 'Ted Hughes opens Bayonet Charge [in media res] with "Suddenly he awoke and was running – raw".' }
+                        ]
+                    }),
+                    buildComprehensiveUnit({
+                        id: 'englit-plays',
+                        unitBadge: 'Unit 1.1–1.2',
+                        name: 'Plays: An Inspector Calls (Priestley) & Macbeth (Shakespeare)',
+                        topics: ['An Inspector Calls: Social Responsibility', 'Stage Directions & Dramatic Irony', 'Macbeth: Ambition & Guilt', 'Lady Macbeth & Jacobean Context'],
+                        overview: 'CCEA English Literature Drama Super Summary covering J.B. Priestley’s An Inspector Calls (1912 setting vs 1945 audience, class, generational divide, stage directions) and Shakespeare’s Macbeth (hamartia, supernatural, Divine Right of Kings, blood/sleep motifs).',
+                        definitions: [
+                            { term: 'Dramatic Irony', unit: 'An Inspector Calls', desc: 'Audience knows Titanic sank and WWI happened in 1914, discrediting Mr Birling’s confident 1912 predictions.' },
+                            { term: 'Hamartia', unit: 'Macbeth', desc: 'Tragic hero’s fatal flaw—Macbeth’s "vaulting ambition" which leads to regicide and downfall.' }
+                        ],
+                        formulas: [
+                            'Drama Essay Rule: Character/Theme + Quote + Stage Direction / Language Analysis + Historical Context (1912/1945 or 1606 Jacobean)'
+                        ],
+                        commandWords: [
+                            'Explore how Priestley/Shakespeare presents...: Analyse dialogue, stage directions, structure, and context.'
+                        ],
+                        keyPoints: [
+                            'In An Inspector Calls, lighting shifts from "pink and intimate" to "brighter and harder" when Inspector Goole arrives.',
+                            'Generational divide: Sheila & Eric accept moral responsibility; Arthur & Sybil Birling refuse to change.',
+                            'In Macbeth, regicide violates the Jacobean Divine Right of Kings, plunging Scotland into chaos.'
+                        ],
+                        examPitfalls: [
+                            'Retelling the plot instead of analysing dramatic methods and writer’s intention.'
+                        ],
+                        poemGuide: {
+                            poemTitle: 'Annotated Key Drama Quotes: An Inspector Calls & Macbeth',
+                            lines: [
+                                {
+                                    verse: '“We don’t live alone. We are members of one body. We are responsible for each other.” (Inspector Goole, Act 3)',
+                                    annotation: 'Triadic structure of short declarative sentences delivers Priestley’s socialist message of collective responsibility.'
+                                },
+                                {
+                                    verse: '“Will all great Neptune’s ocean wash this blood clean from my hand?” (Macbeth, Act 2 Scene 2)',
+                                    annotation: 'Hyperbolic classical allusion and blood motif convey Macbeth’s overwhelming, irreversible guilt after killing Duncan.'
+                                }
+                            ]
+                        },
+                        flashcards: [
+                            { q: 'When was An Inspector Calls set and written, and why does this matter?', a: 'Set in 1912 (Edwardian class inequality), written in 1945 (post-WWII desire for social reform and the welfare state).', hint: '1912 vs 1945.' },
+                            { q: 'Annotate the Act 1 lighting shift in An Inspector Calls.', a: 'Changes from "pink and intimate" (rose-tinted capitalist comfort) to "brighter and harder" (interrogation spotlight).', hint: 'Stage direction.' },
+                            { q: 'Quote and analyse Mr Birling’s capitalist philosophy in Act 1.', a: '"A man has to mind his own business and look after himself and his own." Reveals selfish individualism immediately undermined by the Inspector.', hint: 'Act 1 speech.' },
+                            { q: 'How do Sheila and Eric contrast with Mr and Mrs Birling by Act 3?', a: 'Sheila and Eric feel remorse and change; Arthur and Sybil care only about reputation and try to dismiss the Inspector.', hint: 'Generational divide.' },
+                            { q: 'Analyse Inspector Goole’s warning of "fire and blood and anguish".', a: 'Violent triplet acting as dramatic irony for the 1945 audience who experienced WWI and WWII.', hint: 'Final speech.' },
+                            { q: 'What is Macbeth’s hamartia (tragic flaw)?', a: '"Vaulting ambition" which overrides his loyalty to King Duncan.', hint: 'Act 1 Scene 7.' },
+                            { q: 'Annotate Lady Macbeth’s soliloquy: "Come, you spirits... unsex me here".', a: 'Imperatives invoke dark forces to strip away maternal softness so she can orchestrate regicide.', hint: 'Act 1 Scene 5.' },
+                            { q: 'How does Lady Macbeth change between Act 2 and Act 5?', a: 'Shifts from claiming "A little water clears us of this deed" to sleepwalking in fragmented prose crying "Out, damned spot!".', hint: 'Guilt arc.' },
+                            { q: 'What is the Jacobean Divine Right of Kings?', a: 'Belief under King James I that monarchs were appointed by God, making regicide a mortal sin against heaven.', hint: '1606 context.' },
+                            { q: 'How does Banquo act as a moral foil to Macbeth?', a: 'Banquo hears the Witches’ prophecies too but resists temptation and remains loyal.', hint: 'Contrast character.' }
+                        ],
+                        recallPrompts: [
+                            'Explain how Priestley uses dramatic irony and stage directions in An Inspector Calls.',
+                            'Trace how Macbeth and Lady Macbeth’s attitudes to guilt reverse across the play.'
+                        ],
+                        fillBlanks: [
+                            { text: 'In An Inspector Calls, lighting shifts from "pink and intimate" to ["brighter and harder"] when Inspector Goole enters.' },
+                            { text: 'In Jacobean England, murdering King Duncan violated the [Divine Right of Kings].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 3. MATHEMATICS (2210)
+            {
+                id: 'mathematics',
+                name: 'Mathematics',
+                code: '2210',
+                category: 'STEM',
+                icon: 'fa-square-root-variable',
+                color: 'from-emerald-600 to-teal-700',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'math-algebra-trig',
+                        unitBadge: 'Units M3/M4/M8',
+                        name: 'Algebra, Quadratics, Trigonometry & Circle Theorems',
+                        topics: ['Quadratic Formula & Factorising', 'Simultaneous Equations & Surds', 'Sine & Cosine Rules', 'Circle Theorems'],
+                        overview: 'CCEA GCSE Mathematics Super Summary covering higher-tier algebraic manipulation, quadratics, indices/surds, non-right-angled trigonometry, and formal circle theorem geometry.',
+                        definitions: [
+                            { term: 'Perpendicular Gradients', unit: 'm₁ × m₂ = -1', desc: 'Two lines are perpendicular when the product of their gradients equals -1 (negative reciprocal).' },
+                            { term: 'Cyclic Quadrilateral', unit: 'Geometry', desc: 'A 4-sided shape whose four vertices all lie on the circumference of a circle; opposite angles add to 180°.' }
+                        ],
+                        formulas: [
+                            'Quadratic Formula:  x = (-b ± √(b² - 4ac)) / (2a)',
+                            'Sine Rule:  a / sin A = b / sin B = c / sin C',
+                            'Cosine Rule:  a² = b² + c² - 2bc cos A   |   cos A = (b² + c² - a²) / (2bc)',
+                            'Area of Triangle:  ½ × a × b × sin C'
+                        ],
+                        commandWords: [
+                            'Show that: Write every step clearly; never skip algebraic manipulation.',
+                            'Give reasons: Quote exact circle theorem wording in full.'
+                        ],
+                        keyPoints: [
+                            'Difference of two squares: a² - b² = (a + b)(a - b).',
+                            'Angle at the centre is twice the angle at the circumference subtended by the same arc.',
+                            'Angle in a semicircle is 90°; a tangent meets a radius at 90°.'
+                        ],
+                        examPitfalls: [
+                            'Forgetting ± when taking a square root.',
+                            'Leaving calculator in Radians instead of Degrees.'
+                        ],
+                        flashcards: [
+                            { q: 'State the Quadratic Formula.', a: 'x = (-b ± √(b² - 4ac)) / (2a).', hint: 'Solves ax² + bx + c = 0.' },
+                            { q: 'State the Sine Rule.', a: 'a / sin A = b / sin B = c / sin C.', hint: 'Side over sine of opposite angle.' },
+                            { q: 'State the Cosine Rule for finding side a.', a: 'a² = b² + c² - 2bc cos A.', hint: 'SAS triangles.' },
+                            { q: 'State the Cosine Rule rearranged for angle A.', a: 'cos A = (b² + c² - a²) / (2bc).', hint: 'SSS triangles.' },
+                            { q: 'State the formula for the area of a non-right-angled triangle.', a: 'Area = ½ab sin C.', hint: 'Two sides and included angle.' },
+                            { q: 'State the Circle Theorem for angle in a semicircle.', a: 'The angle in a semicircle is always 90°.', hint: 'Subtended by diameter.' },
+                            { q: 'State the Circle Theorem comparing angle at centre and circumference.', a: 'Angle at the centre is twice the angle at the circumference subtended by the same arc.', hint: '2x at centre.' },
+                            { q: 'State the Cyclic Quadrilateral Circle Theorem.', a: 'Opposite angles in a cyclic quadrilateral add up to 180°.', hint: 'Four vertices on circle.' },
+                            { q: 'State the Alternate Segment Theorem.', a: 'The angle between a tangent and a chord equals the angle in the alternate segment.', hint: 'Tangent-chord rule.' },
+                            { q: 'How do you rationalise 1 / √a?', a: 'Multiply numerator and denominator by √a to obtain √a / a.', hint: 'Eliminate surd in denominator.' }
+                        ],
+                        recallPrompts: [
+                            'Write out the quadratic formula, sine rule, cosine rule, and triangle area formula.',
+                            'List all 7 Circle Theorems in formal mathematical wording.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Opposite angles in a cyclic quadrilateral sum to [180]°, and a tangent meets a radius at [90]°.' },
+                            { text: 'If two lines are perpendicular, the product of their gradients is [-1].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 4. FURTHER MATHEMATICS (2310)
+            {
+                id: 'further-maths',
+                name: 'Further Mathematics',
+                code: '2310',
+                category: 'STEM',
+                icon: 'fa-calculator',
+                color: 'from-teal-600 to-cyan-700',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'fm-pure-mech',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Pure Mathematics (Calculus, Matrices, Logs) & Mechanics',
+                        topics: ['Differentiation & Integration', 'Stationary Points', '2×2 Matrices & Determinants', 'Logarithms & Kinematics'],
+                        overview: 'CCEA Further Mathematics Super Summary covering polynomial calculus, turning points, 2×2 matrix algebra and inverse matrices, logarithm laws, and constant-acceleration mechanics.',
+                        definitions: [
+                            { term: 'Stationary Point', unit: 'dy/dx = 0', desc: 'Point on a curve where gradient is zero; classified via second derivative d²y/dx² (< 0 max, > 0 min).' },
+                            { term: 'Singular Matrix', unit: 'det(M) = 0', desc: 'A square matrix whose determinant ad - bc = 0, meaning it has no inverse.' }
+                        ],
+                        formulas: [
+                            'Differentiation:  d/dx (axⁿ) = n·a·xⁿ⁻¹   |   Integration:  ∫ axⁿ dx = (a·xⁿ⁺¹)/(n + 1) + c',
+                            'Determinant of [[a, b], [c, d]] = ad - bc',
+                            'Log Laws:  log(xy) = log x + log y,   log(x/y) = log x - log y,   log(xⁿ) = n log x',
+                            'SUVAT:  v = u + at,   s = ut + ½at²,   v² = u² + 2as'
+                        ],
+                        commandWords: [
+                            'Find and classify stationary points: Solve dy/dx = 0, find y-coordinates, and test d²y/dx².'
+                        ],
+                        keyPoints: [
+                            'Always include "+ c" (constant of integration) in indefinite integrals.',
+                            'To find inverse of 2×2 matrix: swap a and d, negate b and c, and divide by determinant (ad - bc).'
+                        ],
+                        examPitfalls: [
+                            'Forgetting "+ c" when integrating indefinitely.',
+                            'Forgetting to divide by (ad - bc) when finding an inverse matrix.'
+                        ],
+                        flashcards: [
+                            { q: 'State the power rule for differentiation.', a: 'If y = axⁿ, then dy/dx = n·a·xⁿ⁻¹.', hint: 'Multiply by power, reduce power by 1.' },
+                            { q: 'State the power rule for indefinite integration.', a: '∫ axⁿ dx = (a·xⁿ⁺¹)/(n + 1) + c (n ≠ -1).', hint: 'Add 1 to power, divide by new power, + c.' },
+                            { q: 'How do you classify a stationary point using the second derivative?', a: 'If d²y/dx² > 0 it is a minimum; if d²y/dx² < 0 it is a maximum.', hint: 'Second derivative test.' },
+                            { q: 'State the determinant of a 2×2 matrix [[a, b], [c, d]].', a: 'det = ad - bc.', hint: 'Main diagonal minus off-diagonal.' },
+                            { q: 'How do you form the inverse of [[a, b], [c, d]]?', a: '(1 / (ad - bc)) × [[d, -b], [-c, a]].', hint: 'Swap a & d, negate b & c, divide by det.' },
+                            { q: 'State the three core logarithm laws.', a: 'log(xy) = log x + log y; log(x/y) = log x - log y; log(xⁿ) = n log x.', hint: 'Product, quotient, power rules.' },
+                            { q: 'Solve 3ˣ = 20 using logarithms.', a: 'x = log(20) / log(3) ≈ 2.73.', hint: 'Take logs of both sides.' },
+                            { q: 'State the three main SUVAT kinematics equations.', a: 'v = u + at; s = ut + ½at²; v² = u² + 2as.', hint: 'Constant acceleration.' },
+                            { q: 'What is the derivative of a constant k?', a: '0.', hint: 'Horizontal line has zero gradient.' },
+                            { q: 'What condition makes a matrix singular?', a: 'Its determinant ad - bc = 0 (no inverse exists).', hint: 'Zero determinant.' }
+                        ],
+                        recallPrompts: [
+                            'Write out the rules for differentiation, integration, and classifying turning points.',
+                            'State the three logarithm laws and the inverse matrix formula.'
+                        ],
+                        fillBlanks: [
+                            { text: 'When integrating indefinitely, always add the constant of integration [+ c].' },
+                            { text: 'If d²y/dx² is negative at a stationary point, the point is a local [maximum].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 5. BIOLOGY (1010)
+            {
+                id: 'biology',
+                name: 'Biology',
+                code: '1010',
+                category: 'STEM',
+                icon: 'fa-dna',
+                color: 'from-emerald-500 to-green-700',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'bio-u1-u2',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Cells, Osmosis, Enzymes, Photosynthesis & Genetics',
+                        topics: ['Cell Ultrastructure & Magnification', 'Osmosis, Diffusion & Active Transport', 'Enzymes & Photosynthesis', 'DNA, Mitosis, Meiosis & Inheritance'],
+                        overview: 'CCEA Biology Super Summary covering cell transport, enzyme lock-and-key specificity, photosynthesis limiting factors, aerobic/anaerobic respiration, and DNA/Punnett square genetics.',
+                        definitions: [
+                            { term: 'Osmosis', unit: 'Membrane Transport', desc: 'Net movement of water molecules from higher to lower water potential through a selectively permeable membrane.' },
+                            { term: 'Enzyme Denaturation', unit: 'Proteins', desc: 'Irreversible change in 3D shape of the active site due to high temperature or extreme pH so substrate no longer binds.' }
+                        ],
+                        formulas: [
+                            'Magnification = Image Size / Actual Size   (1 mm = 1,000 µm)',
+                            'Photosynthesis:  6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+                            'DNA Base Pairing:  A–T  and  C–G'
+                        ],
+                        commandWords: [
+                            'Explain: Include keywords "complementary active site", "enzyme-substrate complex", and "denatured".'
+                        ],
+                        keyPoints: [
+                            'Plant cells have cellulose cell wall, chloroplasts, and permanent vacuole.',
+                            'Mitosis produces 2 genetically identical diploid cells; meiosis produces 4 genetically different haploid gametes.'
+                        ],
+                        examPitfalls: [
+                            'Saying enzymes "die" instead of denaturing.'
+                        ],
+                        flashcards: [
+                            { q: 'Define osmosis.', a: 'Net movement of water molecules from higher to lower water potential across a selectively permeable membrane.', hint: 'Water potential.' },
+                            { q: 'State the magnification formula.', a: 'Magnification = Image Size / Actual Size.', hint: 'I = A × M.' },
+                            { q: 'Why do enzymes stop working at 65°C?', a: 'Bonds break, changing the shape of the active site so the substrate no longer fits (denatured).', hint: 'Active site changes shape.' },
+                            { q: 'State the balanced symbol equation for photosynthesis.', a: '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.', hint: 'Light & chlorophyll required.' },
+                            { q: 'State the three limiting factors of photosynthesis.', a: 'Light intensity, carbon dioxide concentration, and temperature.', hint: 'Three environmental factors.' },
+                            { q: 'Compare aerobic and anaerobic respiration in humans.', a: 'Aerobic uses oxygen, releases much energy, produces CO₂ + H₂O. Anaerobic occurs without oxygen, releases less energy, produces lactic acid.', hint: 'Oxygen debt.' },
+                            { q: 'Compare mitosis and meiosis.', a: 'Mitosis: 2 identical diploid cells. Meiosis: 4 varied haploid gametes.', hint: 'Growth vs gametes.' },
+                            { q: 'State complementary DNA base pairing.', a: 'Adenine–Thymine (A–T) and Cytosine–Guanine (C–G).', hint: 'AT and CG.' },
+                            { q: 'Define active transport.', a: 'Movement of substances against a concentration gradient using energy from respiration.', hint: 'Low to high concentration.' },
+                            { q: 'Name three organelles unique to plant cells.', a: 'Cellulose cell wall, chloroplasts, large permanent vacuole.', hint: 'Absent in animal cells.' }
+                        ],
+                        recallPrompts: [
+                            'Explain the lock-and-key mechanism of enzyme action and what happens during denaturation.',
+                            'Contrast mitosis and meiosis.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Enzymes denature when high heat changes the shape of their [active site].' },
+                            { text: 'In DNA, Adenine pairs with [Thymine] and Cytosine pairs with [Guanine].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 6. CHEMISTRY (1110)
+            {
+                id: 'chemistry',
+                name: 'Chemistry',
+                code: '1110',
+                category: 'STEM',
+                icon: 'fa-flask',
+                color: 'from-cyan-600 to-blue-700',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'chem-u1-u2',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Atomic Structure, Bonding, Moles, Acids & Electrolysis',
+                        topics: ['Isotopes & Bonding', 'Moles & Titrations', 'Acids, Bases & Salts', 'Electrolysis & OIL RIG'],
+                        overview: 'CCEA Chemistry Super Summary covering atomic structure, structure-property explanations for ionic/covalent/metallic lattices, mole stoichiometry, salt preparation, and electrolysis.',
+                        definitions: [
+                            { term: 'Isotopes', unit: 'Atoms', desc: 'Atoms of the same element with the same number of protons but different numbers of neutrons.' },
+                            { term: 'Electrolysis', unit: 'Redox', desc: 'Decomposition of a molten or aqueous ionic compound using direct electric current.' }
+                        ],
+                        formulas: [
+                            'Moles = Mass (g) / Mr',
+                            'Moles = Concentration (mol/dm³) × Volume (dm³)   (1 dm³ = 1,000 cm³)',
+                            'OIL RIG:  Oxidation Is Loss, Reduction Is Gain (of electrons)'
+                        ],
+                        commandWords: [
+                            'Explain in terms of structure and bonding: Identify structure type, particles, forces, and mobile charge carriers.'
+                        ],
+                        keyPoints: [
+                            'Ionic compounds conduct electricity when molten or aqueous because ions are mobile.',
+                            'Simple molecular covalent substances have low boiling points due to weak intermolecular forces.'
+                        ],
+                        examPitfalls: [
+                            'Saying covalent bonds break when water boils.'
+                        ],
+                        flashcards: [
+                            { q: 'Define isotopes.', a: 'Atoms of the same element with the same number of protons but different numbers of neutrons.', hint: 'Same Z, different A.' },
+                            { q: 'Why do ionic compounds conduct when molten or dissolved?', a: 'Ions are free to move and carry electric charge.', hint: 'Mobile ions.' },
+                            { q: 'Why do simple covalent substances have low boiling points?', a: 'Weak intermolecular forces between molecules require little energy to overcome.', hint: 'Not covalent bonds!' },
+                            { q: 'Contrast diamond and graphite.', a: 'Diamond: 4 covalent bonds per C (hard, insulator). Graphite: 3 bonds per C in layers with delocalised electrons (soft, conducts).', hint: 'Carbon allotropes.' },
+                            { q: 'State the two mole equations.', a: 'Moles = Mass / Mr; Moles = Concentration × Volume (in dm³).', hint: 'Divide cm³ by 1000.' },
+                            { q: 'State the three general acid reactions.', a: 'Acid + Base → Salt + Water; Acid + Metal → Salt + Hydrogen; Acid + Carbonate → Salt + Water + CO₂.', hint: 'Salt products.' },
+                            { q: 'What does OIL RIG mean?', a: 'Oxidation Is Loss of electrons; Reduction Is Gain of electrons.', hint: 'Redox.' },
+                            { q: 'Which electrode do positive cations move to during electrolysis?', a: 'The negative cathode, where they gain electrons (reduction).', hint: 'Opposites attract.' },
+                            { q: 'State the chemical test for hydrogen and carbon dioxide.', a: 'Hydrogen: lit splint gives a squeaky pop. CO₂: turns limewater milky/cloudy.', hint: 'Gas tests.' },
+                            { q: 'Why does Group 1 reactivity increase down the group?', a: 'Outer electron is further from the nucleus, more shielded, and more easily lost.', hint: 'Alkali metals.' }
+                        ],
+                        recallPrompts: [
+                            'Explain why sodium chloride conducts when molten but not when solid.',
+                            'State the chemical tests for hydrogen, oxygen, and carbon dioxide.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Simple covalent molecules have low boiling points due to weak [intermolecular] forces.' },
+                            { text: 'Oxidation is [loss] of electrons and reduction is [gain] of electrons.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 7. DOUBLE AWARD SCIENCE (1310)
+            {
+                id: 'double-science',
+                name: 'Double Award Science',
+                code: '1310',
+                category: 'STEM',
+                icon: 'fa-vials',
+                color: 'from-teal-500 to-blue-600',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'das-core',
+                        unitBadge: 'Units B1/C1/P1',
+                        name: 'Combined Biology, Chemistry & Physics Core',
+                        topics: ['Living Processes (B1)', 'Chemical Reactions & Bonding (C1)', 'Motion, Energy & Radioactivity (P1)'],
+                        overview: 'CCEA Double Award Science Super Summary integrating core Biology, Chemistry, and Physics concepts including nuclear radiation (Alpha, Beta, Gamma) and half-life.',
+                        definitions: [
+                            { term: 'Half-Life', unit: 'Radioactivity', desc: 'Average time taken for half of the undecayed radioactive nuclei in a sample to decay.' },
+                            { term: 'Alpha, Beta, Gamma', unit: 'Ionising Radiation', desc: 'Alpha (2p+2n, paper-stopped); Beta (fast electron, 5mm Al-stopped); Gamma (EM wave, thick lead-reduced).' }
+                        ],
+                        formulas: [
+                            'Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+                            'F = m × a   |   v = f × λ   |   V = I × R'
+                        ],
+                        commandWords: [
+                            'Calculate half-life: Subtract background radiation first, then count halvings.'
+                        ],
+                        keyPoints: [
+                            'Alpha is strongly ionising and stopped by paper; Gamma is weakly ionising and penetrates deeply.',
+                            'Background radiation originates from radon gas, rocks, cosmic rays, and medical sources.'
+                        ],
+                        examPitfalls: [
+                            'Forgetting to subtract background count rate before calculating half-life.'
+                        ],
+                        flashcards: [
+                            { q: 'Compare the penetrating power of Alpha, Beta, and Gamma radiation.', a: 'Alpha stopped by paper; Beta stopped by ~5 mm aluminium; Gamma reduced by thick lead/concrete.', hint: 'Paper, Al, Lead.' },
+                            { q: 'Define half-life.', a: 'Average time taken for half the undecayed radioactive nuclei in a sample to decay.', hint: 'Activity halves.' },
+                            { q: 'Name three sources of background radiation.', a: 'Radon gas, rocks/buildings, cosmic rays, food/medical X-rays.', hint: 'Natural and medical.' },
+                            { q: 'What is observed when sodium reacts with water?', a: 'Floats, fizzes (H₂ gas), melts into a sphere, moves across water, forms alkaline NaOH.', hint: 'Group 1 reaction.' },
+                            { q: 'State the equation for aerobic respiration.', a: 'Glucose + Oxygen → Carbon Dioxide + Water (+ Energy).', hint: 'Opposite of photosynthesis.' },
+                            { q: 'What is the role of xylem and phloem in plants?', a: 'Xylem transports water & mineral ions upward; Phloem transports dissolved sugars (translocation).', hint: 'Plant transport.' },
+                            { q: 'Define an ionic bond.', a: 'Electrostatic attraction between oppositely charged ions formed by electron transfer.', hint: 'Metal + non-metal.' },
+                            { q: 'State Newton’s Third Law.', a: 'When body A exerts a force on body B, body B exerts an equal and opposite force on body A.', hint: 'Action-reaction pairs.' },
+                            { q: 'What is the function of white blood cells?', a: 'Phagocytosis (engulfing pathogens) and producing specific antibodies/antitoxins.', hint: 'Immune defence.' },
+                            { q: 'State Ohm’s Law.', a: 'V = I × R (at constant temperature).', hint: 'Voltage = Current × Resistance.' }
+                        ],
+                        recallPrompts: [
+                            'Compare Alpha, Beta, and Gamma radiation in terms of composition, ionising power, and penetration.',
+                            'Describe the observations when potassium reacts with water.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Alpha radiation is stopped by [paper], whereas gamma radiation requires thick [lead].' },
+                            { text: '[Xylem] transports water and minerals, while [phloem] transports sugars.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 8. ENGLISH LANGUAGE (5030)
+            {
+                id: 'english-lang',
+                name: 'English Language',
+                code: '5030',
+                category: 'Humanities & Languages',
+                icon: 'fa-pen-nib',
+                color: 'from-violet-600 to-purple-700',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'englang-core',
+                        unitBadge: 'Units 1 & 4',
+                        name: 'Transactional Writing, Creative Craft & Non-Fiction Analysis',
+                        topics: ['DAFOREST Persuasive Devices', 'Language & Structural Analysis', 'Personal & Creative Writing', 'Comparing Non-Fiction Texts'],
+                        overview: 'CCEA English Language Super Summary covering persuasive writing (speeches, articles, letters), linguistic and structural analysis of non-fiction texts, and narrative/descriptive writing craft.',
+                        definitions: [
+                            { term: 'Pathetic Fallacy', unit: 'Imagery', desc: 'Using weather or nature to reflect human mood or atmosphere (e.g. "relentless storm clouds").' },
+                            { term: 'Juxtaposition', unit: 'Structure', desc: 'Placing two contrasting ideas, images, or tones side by side to highlight difference.' }
+                        ],
+                        formulas: [
+                            'DAFOREST: Direct address, Alliteration, Facts, Opinions, Rhetorical questions, Emotive language, Statistics, Triplets',
+                            'Analysis Paragraph: Point + Embedded Quote + Device/Word Zoom + Effect on Reader'
+                        ],
+                        commandWords: [
+                            'Analyse how the writer uses language and structure: Zoom in on specific word connotations and sentence forms.'
+                        ],
+                        keyPoints: [
+                            'Adapt register, tone, and structural layout to match audience and purpose.',
+                            'Vary sentence structures deliberately (short minor/simple sentences for impact vs multi-clause sentences for detail).'
+                        ],
+                        examPitfalls: [
+                            'Writing vague comments like "this makes the reader want to read on".'
+                        ],
+                        flashcards: [
+                            { q: 'What does DAFOREST stand for?', a: 'Direct address, Alliteration, Facts, Opinions, Rhetorical questions, Emotive language, Statistics, Triplets.', hint: 'Persuasive toolkit.' },
+                            { q: 'Define pathetic fallacy.', a: 'Attributing human emotions to weather or nature to mirror the mood of a scene.', hint: 'Weather reflecting mood.' },
+                            { q: 'What is a cyclical structure?', a: 'Ending a text with a motif, image, or setting that echoes the opening.', hint: 'Full circle.' },
+                            { q: 'Define anaphora.', a: 'Repetition of a word or phrase at the start of successive clauses or sentences for rhetorical emphasis.', hint: 'Repeated opening phrase.' },
+                            { q: 'What is juxtaposition?', a: 'Placing two contrasting ideas or images close together to highlight difference.', hint: 'Side-by-side contrast.' },
+                            { q: 'Define sibilance and its typical effect.', a: 'Repetition of "s" or "sh" sounds; can create a sinister, whispering, or soothing atmosphere.', hint: 'Hissing/soft sound.' },
+                            { q: 'What is the difference between a metaphor and personification?', a: 'Metaphor describes something as being something else; personification gives human qualities to non-human objects/ideas.', hint: 'Human traits = personification.' },
+                            { q: 'How should a formal persuasive article begin?', a: 'Engaging headline, strapline, and a strong hook (rhetorical question, shocking statistic, or anecdote).', hint: 'Newspaper/magazine layout.' },
+                            { q: 'What does "Show, Don’t Tell" mean in descriptive writing?', a: 'Convey emotion through physical actions and sensory imagery rather than stating "he was terrified".', hint: 'Sensory detail.' },
+                            { q: 'Why do writers use a single-sentence paragraph?', a: 'To isolate a crucial idea, shift pace, or create dramatic shock.', hint: 'Structural emphasis.' }
+                        ],
+                        recallPrompts: [
+                            'List all 8 devices in DAFOREST with an example of each.',
+                            'Explain how to analyse a writer’s structural choices in an unseen non-fiction text.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Using weather to reflect a character’s mood is called [pathetic fallacy].' },
+                            { text: 'Repeating a phrase at the start of consecutive sentences is known as [anaphora].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 9. HISTORY (4010)
+            {
+                id: 'history',
+                name: 'History',
+                code: '4010',
+                category: 'Humanities & Languages',
+                icon: 'fa-landmark',
+                color: 'from-amber-500 to-orange-600',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'hist-germany-ni',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Nazi Germany (1933–1945) & Northern Ireland (1965–1998)',
+                        topics: ['Weimar Collapse & Enabling Act', 'Nazi Police State & Persecution', 'NICRA, Internment & Bloody Sunday', 'Sunningdale, Anglo-Irish & Good Friday Agreement'],
+                        overview: 'CCEA History Super Summary covering Hitler’s consolidation of power, Nazi social/racial policies, and Northern Ireland’s political conflict and peace process from 1965 to 1998.',
+                        definitions: [
+                            { term: 'Enabling Act (23 March 1933)', unit: 'Germany', desc: 'Allowed Hitler to pass laws for 4 years without the Reichstag, ending Weimar democracy.' },
+                            { term: 'Good Friday Agreement (10 April 1998)', unit: 'Northern Ireland', desc: 'Established power-sharing at Stormont, the Principle of Consent, decommissioning, and prisoner release.' }
+                        ],
+                        formulas: [
+                            'Germany Dates: 28 June 1919 Versailles → 27 Feb 1933 Reichstag Fire → 23 March 1933 Enabling Act → 30 June 1934 Night of Long Knives → 9-10 Nov 1938 Kristallnacht',
+                            'NI Dates: 1967 NICRA → Aug 1971 Internment → 30 Jan 1972 Bloody Sunday → Dec 1973 Sunningdale → Nov 1985 Anglo-Irish Agreement → 10 April 1998 Good Friday Agreement'
+                        ],
+                        commandWords: [
+                            'Source Utility/Reliability: Evaluate provenance (Author, Date, Purpose) alongside contextual knowledge.'
+                        ],
+                        keyPoints: [
+                            'Nuremberg Laws (Sept 1935) stripped German Jews of citizenship and banned intermarriage.',
+                            'Ulster Workers’ Council (UWC) strike in May 1974 collapsed the Sunningdale power-sharing executive.'
+                        ],
+                        examPitfalls: [
+                            'Confusing Night of the Long Knives (June 1934) with Kristallnacht (November 1938).'
+                        ],
+                        flashcards: [
+                            { q: 'When was the Treaty of Versailles signed and what was Article 231?', a: '28 June 1919; Article 231 was the War Guilt Clause.', hint: 'Post-WWI treaty.' },
+                            { q: 'State the date and impact of the Reichstag Fire.', a: '27 February 1933; led to Emergency Decree suspending civil liberties and arresting communists.', hint: 'Feb 1933.' },
+                            { q: 'What did the Enabling Act (23 March 1933) do?', a: 'Gave Hitler power to pass laws without the Reichstag.', hint: 'Legal dictatorship.' },
+                            { q: 'What happened on the Night of the Long Knives (30 June 1934)?', a: 'SS purged Ernst Röhm and SA leaders to win German Army loyalty.', hint: 'June 1934 purge.' },
+                            { q: 'What were the Nuremberg Laws (1935) and Kristallnacht (Nov 1938)?', a: '1935: stripped Jews of citizenship. Nov 1938: state-backed attacks on Jewish synagogues/shops and 30,000 arrests.', hint: 'Anti-Semitic escalation.' },
+                            { q: 'State three grievances of NICRA (formed 1967).', a: 'Gerrymandering, unfair council housing allocation, and discrimination in jobs/voting.', hint: 'Civil rights.' },
+                            { q: 'What happened on Bloody Sunday (30 January 1972) and in March 1972?', a: 'British paratroopers shot dead 13 civil rights marchers in Derry (14th died later); Stormont was suspended and Direct Rule imposed in March 1972.', hint: '1972 turning point.' },
+                            { q: 'Why did the Sunningdale Agreement collapse in May 1974?', a: 'The Ulster Workers’ Council (UWC) strike brought NI to a standstill.', hint: 'May 1974 strike.' },
+                            { q: 'What was the Anglo-Irish Agreement (15 November 1985)?', a: 'Gave the Irish government a consultative role in NI affairs, sparking fierce Unionist protests.', hint: 'Hillsborough 1985.' },
+                            { q: 'State three key terms of the Good Friday Agreement (10 April 1998).', a: 'Principle of Consent, power-sharing Assembly/Executive at Stormont, and paramilitary decommissioning.', hint: '1998 peace accord.' }
+                        ],
+                        recallPrompts: [
+                            'Outline the timeline of Hitler’s consolidation of power from January 1933 to August 1934.',
+                            'Explain why the Good Friday Agreement succeeded in 1998 after earlier failed initiatives.'
+                        ],
+                        fillBlanks: [
+                            { text: 'The [Enabling Act] was passed in March [1933], and Kristallnacht occurred in November [1938].' },
+                            { text: 'The Good Friday Agreement was signed on [10 April 1998] and established the Principle of [Consent].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 10. GEOGRAPHY (3910)
+            {
+                id: 'geography',
+                name: 'Geography',
+                code: '3910',
+                category: 'Humanities & Languages',
+                icon: 'fa-earth-americas',
+                color: 'from-emerald-600 to-lime-700',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'geo-u1-u2',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Rivers, Coasts, Tectonics, Weather & Human Geography',
+                        topics: ['Erosion & Waterfall Formation', 'Longshore Drift & Coastal Defences', 'Plate Boundaries & Earthquakes', 'Urbanisation & Development'],
+                        overview: 'CCEA Geography Super Summary covering fluvial/coastal geomorphology, tectonic margins, weather systems, population pyramids, and urban sustainability.',
+                        definitions: [
+                            { term: 'Longshore Drift', unit: 'Coasts', desc: 'Zigzag transport of beach sediment along the coast driven by angled swash and 90° gravity backwash.' },
+                            { term: 'Subduction', unit: 'Tectonics', desc: 'Sinking of denser oceanic crust beneath continental crust at a destructive plate margin.' }
+                        ],
+                        formulas: [
+                            '4 Erosion Processes: Hydraulic Action, Abrasion, Attrition, Solution (HAAS)'
+                        ],
+                        commandWords: [
+                            'With reference to a case study: Always include place-specific facts, dates, and impacts.'
+                        ],
+                        keyPoints: [
+                            'Waterfalls form where hard caprock overlies softer rock, creating a plunge pool and overhanging lip that collapses.',
+                            'Winter anticyclones bring clear skies, calm winds, frost, and fog.'
+                        ],
+                        examPitfalls: [
+                            'Confusing attrition (rocks colliding) with abrasion (rocks scraping bed/cliff).'
+                        ],
+                        flashcards: [
+                            { q: 'Define hydraulic action and abrasion.', a: 'Hydraulic action: force of water compressing air into cracks. Abrasion: rocks scraping against river bed or cliff.', hint: 'Erosion processes.' },
+                            { q: 'Explain how a waterfall retreats to form a gorge.', a: 'Softer rock beneath hard rock erodes faster, undercutting an overhang which collapses repeatedly.', hint: 'Hard rock over soft rock.' },
+                            { q: 'Explain longshore drift.', a: 'Prevailing wind pushes swash up the beach at an angle; gravity pulls backwash straight down at 90°.', hint: 'Zigzag sediment movement.' },
+                            { q: 'Compare constructive and destructive plate margins.', a: 'Constructive: plates pull apart (shield volcanoes). Destructive: oceanic plate subducts under continental plate (violent earthquakes/composite volcanoes).', hint: 'Plate tectonics.' },
+                            { q: 'Describe winter anticyclone weather in Northern Ireland.', a: 'High pressure brings sinking air, clear skies, calm winds, cold temperatures, frost, and fog.', hint: 'Dry & clear.' },
+                            { q: 'What is a hydrograph lag time?', a: 'Time difference between peak rainfall and peak river discharge.', hint: 'Shorter in urban areas.' },
+                            { q: 'Compare hard and soft coastal engineering.', a: 'Hard: sea walls, groynes (effective but expensive/visual impact). Soft: beach nourishment, managed retreat (natural/sustainable).', hint: 'Coastal management.' },
+                            { q: 'Define urbanisation.', a: 'An increasing proportion of a country’s population living in urban areas (towns and cities).', hint: 'Rural-to-urban migration.' },
+                            { q: 'What is a spit and how does it form?', a: 'A narrow ridge of sand/shingle extending across a river estuary where longshore drift continues past a bend in the coastline.', hint: 'Depositional landform.' },
+                            { q: 'Distinguish between primary and secondary earthquake impacts.', a: 'Primary: immediate ground shaking effects (collapsed buildings). Secondary: knock-on effects (tsunamis, fires, disease).', hint: 'Immediate vs knock-on.' }
+                        ],
+                        recallPrompts: [
+                            'Explain step by step how an ox-bow lake forms from a river meander.',
+                            'Contrast primary and secondary impacts of a named earthquake case study.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Erosion caused by rocks scraping the cliff or riverbed is called [abrasion].' },
+                            { text: 'At a destructive margin, denser oceanic crust sinks in a process called [subduction].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 11. RELIGIOUS STUDIES (3010)
+            {
+                id: 'religious-studies',
+                name: 'Religious Studies',
+                code: '3010',
+                category: 'Humanities & Languages',
+                icon: 'fa-book-bible',
+                color: 'from-indigo-600 to-blue-800',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'rs-ethics',
+                        unitBadge: 'Unit 6',
+                        name: 'Christian Ethics: Life, Death, War, Peace & Justice',
+                        topics: ['Sanctity vs Quality of Life', 'Abortion & Euthanasia', 'Just War Theory & Pacifism', 'Capital Punishment & Forgiveness'],
+                        overview: 'CCEA Religious Studies Unit 6 Super Summary covering Christian teachings, church denominations (Catholic vs Protestant), Scripture quotes, and balanced 10-mark AO2 evaluation.',
+                        definitions: [
+                            { term: 'Sanctity of Life', unit: 'Christian Ethics', desc: 'Belief that all human life is sacred and belongs to God (Genesis 1:27 – Imago Dei).' },
+                            { term: 'Just War Theory', unit: 'St Thomas Aquinas', desc: 'Criteria for a morally justifiable war: just cause, legitimate authority, last resort, proportionality.' }
+                        ],
+                        formulas: [
+                            '10-Mark AO2 Structure: Arguments FOR (religious/secular) + Arguments AGAINST + Reasoned Conclusion'
+                        ],
+                        commandWords: [
+                            'Evaluate (10 marks): Present balanced viewpoints with Christian teachings and reach a justified conclusion.'
+                        ],
+                        keyPoints: [
+                            'Roman Catholic Church opposes all abortion from conception; many Protestant churches allow exceptions to save the mother’s life.',
+                            'Quakers are absolute pacifists rejecting all violence.'
+                        ],
+                        examPitfalls: [
+                            'Writing one-sided answers on 10-mark evaluation questions.'
+                        ],
+                        flashcards: [
+                            { q: 'Define Sanctity of Life with a Biblical reference.', a: 'All life is sacred and God-given (Genesis 1:27: humans made in the image of God; Exodus 20:13: "Do not murder").', hint: 'Imago Dei.' },
+                            { q: 'Contrast Roman Catholic and Protestant views on abortion.', a: 'Catholic: life begins at conception, abortion always wrong. Protestant: generally opposed, but permitted in tragic cases like saving the mother.', hint: 'Denomination differences.' },
+                            { q: 'Distinguish between active and passive euthanasia.', a: 'Active: deliberately administering a lethal dose (illegal in UK). Passive: withdrawing life-support machine/treatment.', hint: 'Action vs withdrawal.' },
+                            { q: 'State four conditions of Aquinas’s Just War Theory.', a: 'Just cause, legitimate authority, last resort, proportionality (protecting civilians).', hint: 'Moral war criteria.' },
+                            { q: 'What is Christian pacifism?', a: 'Belief that war and violence are always wrong, following Jesus’s teaching to "turn the other cheek" (Matthew 5:39).', hint: 'Quakers.' },
+                            { q: 'State two Christian arguments against capital punishment.', a: 'Only God has the right to take life; Jesus taught forgiveness and reform ("Love your enemies" – Matthew 5:44).', hint: 'Sanctity & forgiveness.' },
+                            { q: 'State three aims of punishment.', a: 'Retribution, deterrence, reformation (rehabilitation), and protection.', hint: 'Justice system.' },
+                            { q: 'What is restorative justice?', a: 'Bringing offenders and victims together to repair harm and encourage genuine remorse.', hint: 'Reconciliation.' },
+                            { q: 'Explain Quality of Life.', a: 'How comfortable, meaningful, and free from suffering a person’s life is.', hint: 'Used in end-of-life debates.' },
+                            { q: 'What is a hospice and palliative care?', a: 'Specialist care relieving pain and supporting dying patients with dignity as an alternative to euthanasia.', hint: 'End-of-life care.' }
+                        ],
+                        recallPrompts: [
+                            'State four conditions of the Just War Theory.',
+                            'Evaluate the statement: "Euthanasia should be legalised." (Give Christian and non-religious arguments).'
+                        ],
+                        fillBlanks: [
+                            { text: 'The belief that all life is sacred and belongs to God is the [sanctity] of life.' },
+                            { text: 'St Thomas Aquinas formulated the criteria for the [Just War] theory.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 12. BUSINESS STUDIES (3210)
+            {
+                id: 'business-studies',
+                name: 'Business Studies',
+                code: '3210',
+                category: 'Creative & Applied',
+                icon: 'fa-chart-line',
+                color: 'from-blue-700 to-indigo-900',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'bus-u1-u2',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Enterprise, Ownership, Marketing, HR & Finance',
+                        topics: ['Business Ownership & Liability', 'Marketing Mix (4Ps) & Research', 'Motivation & Recruitment', 'Break-Even & Cash Flow'],
+                        overview: 'CCEA Business Studies Super Summary covering sole traders, partnerships, Ltd/Plc companies, primary vs secondary market research, the 4Ps, motivation theories, and break-even/cash flow finance.',
+                        definitions: [
+                            { term: 'Limited Liability', unit: 'Ltd / Plc', desc: 'Shareholders are only liable for the amount they invested in shares; personal assets are protected.' },
+                            { term: 'Cash Flow vs Profit', unit: 'Finance', desc: 'Profit = Revenue - Total Costs; Cash Flow = actual inflows and outflows of cash in the bank account.' }
+                        ],
+                        formulas: [
+                            'Break-Even Output = Fixed Costs / (Selling Price per unit - Variable Cost per unit)',
+                            'Net Cash Flow = Total Cash Inflows - Total Cash Outflows'
+                        ],
+                        commandWords: [
+                            'Recommend: Weigh two options in context of the business scenario and justify your decision.'
+                        ],
+                        keyPoints: [
+                            'Primary research gathers new first-hand data (surveys); secondary research uses existing published data.',
+                            '4Ps: Product, Price, Place, Promotion.'
+                        ],
+                        examPitfalls: [
+                            'Confusing profit with cash flow.'
+                        ],
+                        flashcards: [
+                            { q: 'Compare unlimited and limited liability.', a: 'Unlimited (sole traders/partnerships): owners risk personal assets for business debts. Limited (Ltd/Plc): shareholders only lose their invested capital.', hint: 'Personal asset risk.' },
+                            { q: 'State the Break-Even Output formula.', a: 'Fixed Costs / (Selling Price - Variable Cost per unit).', hint: 'Fixed costs divided by contribution.' },
+                            { q: 'Compare primary and secondary market research.', a: 'Primary: new first-hand data (questionnaires, focus groups). Secondary: existing published data (census, competitor reports).', hint: 'Field vs desk.' },
+                            { q: 'Name the 4Ps of the Marketing Mix.', a: 'Product, Price, Place, Promotion.', hint: 'Four marketing pillars.' },
+                            { q: 'Distinguish between price skimming and penetration pricing.', a: 'Skimming: high initial price for innovative products. Penetration: low initial price to gain market share quickly.', hint: 'Pricing strategies.' },
+                            { q: 'Compare internal and external recruitment.', a: 'Internal: promoting existing staff (cheaper, boosts morale). External: hiring outside (new skills/ideas, higher cost).', hint: 'Hiring methods.' },
+                            { q: 'Compare on-the-job and off-the-job training.', a: 'On-the-job: shadowing at workplace (low cost, tailored). Off-the-job: external college/course (expert trainers, lost output).', hint: 'Staff training.' },
+                            { q: 'Why can a profitable business fail due to cash flow?', a: 'If customers pay late on credit while suppliers demand immediate cash, the business runs out of liquidity.', hint: 'Liquidity crisis.' },
+                            { q: 'Name two internal and two external sources of finance.', a: 'Internal: retained profit, sale of assets. External: bank loan, overdraft, share issue.', hint: 'Raising capital.' },
+                            { q: 'What is market segmentation?', a: 'Dividing a market into distinct consumer groups (by age, income, lifestyle, location) to target products effectively.', hint: 'Target audience.' }
+                        ],
+                        recallPrompts: [
+                            'State the break-even formula and explain what happens to break-even if fixed costs rise.',
+                            'Compare operating as a Sole Trader versus a Private Limited Company (Ltd).'
+                        ],
+                        fillBlanks: [
+                            { text: 'Shareholders in a Private Limited Company (Ltd) benefit from [limited] liability.' },
+                            { text: 'The four Ps of the marketing mix are Product, Price, Place, and [Promotion].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 13. DIGITAL TECHNOLOGY (2610)
+            {
+                id: 'digital-technology',
+                name: 'Digital Technology',
+                code: '2610',
+                category: 'Creative & Applied',
+                icon: 'fa-laptop-code',
+                color: 'from-sky-600 to-blue-800',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'digi-core',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Hardware, Networks, Databases, SQL & Cybersecurity',
+                        topics: ['CPU, RAM & ROM', 'Star vs Mesh Networks', 'Relational Databases & SQL', 'Malware & UK GDPR'],
+                        overview: 'CCEA Digital Technology Super Summary covering computer architecture, storage devices, network topologies, relational database keys, SQL queries, and cybersecurity threats.',
+                        definitions: [
+                            { term: 'RAM vs ROM', unit: 'Memory', desc: 'RAM is volatile read/write working memory; ROM is non-volatile permanent memory storing boot instructions.' },
+                            { term: 'Primary & Foreign Key', unit: 'Databases', desc: 'Primary key uniquely identifies each record; Foreign key links two tables together.' }
+                        ],
+                        formulas: [
+                            'SQL Syntax:  SELECT fields FROM table WHERE condition ORDER BY field ASC/DESC'
+                        ],
+                        commandWords: [
+                            'Write an SQL query: Ensure exact keywords SELECT, FROM, WHERE.'
+                        ],
+                        keyPoints: [
+                            'Relational databases reduce data redundancy and improve data integrity.',
+                            'Two-factor authentication (2FA) requires two distinct verification factors (e.g. password + SMS code).'
+                        ],
+                        examPitfalls: [
+                            'Confusing RAM (volatile) with ROM (non-volatile).'
+                        ],
+                        flashcards: [
+                            { q: 'Compare RAM and ROM.', a: 'RAM: volatile, read/write, stores running apps. ROM: non-volatile, read-only, stores bootstrap loader.', hint: 'Volatile vs non-volatile.' },
+                            { q: 'Compare SSD and HDD secondary storage.', a: 'SSD: no moving parts, fast, silent, durable, higher cost per GB. HDD: magnetic spinning platters, cheaper per GB, fragile.', hint: 'Solid-state vs magnetic.' },
+                            { q: 'Define Primary Key and Foreign Key.', a: 'Primary key uniquely identifies each record in a table; Foreign key links to a primary key in another table.', hint: 'Relational database.' },
+                            { q: 'Compare Star and Mesh network topologies.', a: 'Star: nodes connect to a central switch (easy setup, single point of failure). Mesh: nodes interconnect (high reliability, expensive).', hint: 'Network layouts.' },
+                            { q: 'What is phishing?', a: 'Fraudulent emails/messages impersonating trusted organisations to trick users into revealing passwords or bank details.', hint: 'Social engineering.' },
+                            { q: 'What is ransomware?', a: 'Malware that encrypts a victim’s files and demands payment for the decryption key.', hint: 'File encryption attack.' },
+                            { q: 'State two principles of the UK GDPR.', a: 'Personal data must be processed lawfully/fairly, kept accurate, and stored securely for no longer than necessary.', hint: 'Data protection.' },
+                            { q: 'What are the roles of HTML, CSS, and JavaScript?', a: 'HTML: page structure; CSS: styling/layout; JavaScript: interactive behaviour.', hint: 'Web technologies.' },
+                            { q: 'What is Two-Factor Authentication (2FA)?', a: 'Requiring two independent proofs of identity (e.g. password + biometric/one-time code) before granting access.', hint: 'Account security.' },
+                            { q: 'State two advantages and one disadvantage of cloud storage.', a: 'Advantages: access anywhere, automatic backup. Disadvantage: requires internet connection / ongoing subscription.', hint: 'Remote servers.' }
+                        ],
+                        recallPrompts: [
+                            'Explain three advantages of using a relational database over a flat-file database.',
+                            'Compare Star and Mesh network topologies.'
+                        ],
+                        fillBlanks: [
+                            { text: 'RAM is [volatile] memory, whereas ROM is [non-volatile] memory.' },
+                            { text: 'In a relational database, a [primary] key uniquely identifies each record.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 14. COMPUTER SCIENCE (2630)
+            {
+                id: 'computer-science',
+                name: 'Computer Science',
+                code: '2630',
+                category: 'Creative & Applied',
+                icon: 'fa-code',
+                color: 'from-emerald-700 to-teal-900',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'cs-core',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Algorithms, Programming, Binary/Hex & Logic Gates',
+                        topics: ['Binary, Denary & Hexadecimal', 'Boolean Logic Gates', 'Linear & Binary Search', 'Bubble & Merge Sort'],
+                        overview: 'CCEA Computer Science Super Summary covering number base conversions, logic gate truth tables, searching/sorting algorithms, programming constructs, and defensive design.',
+                        definitions: [
+                            { term: 'Binary Search', unit: 'Algorithms', desc: 'Divide-and-conquer search that repeatedly halves a SORTED list until the target is found.' },
+                            { term: 'Merge Sort', unit: 'Algorithms', desc: 'Splits list into individual elements and merges sorted sub-lists back together efficiently.' }
+                        ],
+                        formulas: [
+                            '1 Byte = 8 bits  |  1 Nibble = 4 bits  |  1 Hex digit = 4 bits (1 nibble)'
+                        ],
+                        commandWords: [
+                            'Trace an algorithm: Show variable values step by step in a trace table.'
+                        ],
+                        keyPoints: [
+                            'Binary search only works on a sorted list; linear search works on unsorted lists.',
+                            'Logic gates: AND (both 1), OR (either 1), NOT (inverts input).'
+                        ],
+                        examPitfalls: [
+                            'Applying binary search to an unsorted array.'
+                        ],
+                        flashcards: [
+                            { q: 'How many bits are in a nibble and a byte?', a: 'Nibble = 4 bits; Byte = 8 bits.', hint: '4 and 8.' },
+                            { q: 'Why do computer scientists use hexadecimal?', a: 'Shorter and easier for humans to read/write than long binary strings (1 hex digit = 4 bits).', hint: 'MAC addresses & colour codes.' },
+                            { q: 'Compare Linear Search and Binary Search.', a: 'Linear checks items one by one (works on unsorted lists). Binary repeatedly halves the list (much faster, requires a sorted list).', hint: 'Sorted requirement.' },
+                            { q: 'Explain how Bubble Sort works.', a: 'Repeatedly steps through the list, comparing adjacent pairs and swapping them if in the wrong order until a full pass requires no swaps.', hint: 'Adjacent swaps.' },
+                            { q: 'State the truth table outputs for an AND gate and an OR gate.', a: 'AND outputs 1 only if both inputs are 1. OR outputs 1 if at least one input is 1.', hint: 'Boolean logic.' },
+                            { q: 'Compare a compiler and an interpreter.', a: 'Compiler translates entire source code into machine code at once before execution. Interpreter translates and executes line by line.', hint: 'Code translators.' },
+                            { q: 'Distinguish between a variable and a constant.', a: 'A variable’s value can change during program execution; a constant’s value remains fixed.', hint: 'Mutable vs fixed.' },
+                            { q: 'Compare a FOR loop and a WHILE loop.', a: 'FOR loop is count-controlled (runs a known number of times); WHILE loop is condition-controlled.', hint: 'Iteration constructs.' },
+                            { q: 'What is input validation?', a: 'Checking that user input is reasonable/allowed (e.g. range check, length check, presence check) before processing.', hint: 'Defensive programming.' },
+                            { q: 'What happens during a left binary shift of 1 place?', a: 'Multiplies the binary number by 2.', hint: 'Each place left = ×2.' }
+                        ],
+                        recallPrompts: [
+                            'Compare Bubble Sort and Merge Sort.',
+                            'Convert denary 45 into 8-bit binary and hexadecimal.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Binary search requires the list to be [sorted] before searching.' },
+                            { text: 'One byte equals [8] bits, and one nibble equals [4] bits.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 15. TECHNOLOGY & DESIGN (2910)
+            {
+                id: 'technology-design',
+                name: 'Technology & Design',
+                code: '2910',
+                category: 'Creative & Applied',
+                icon: 'fa-gears',
+                color: 'from-orange-600 to-amber-800',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'tech-core',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Electronic Systems, Mechanisms, Materials & CAD/CAM',
+                        topics: ['Input-Process-Output Systems', 'Transistors, Relays & Potential Dividers', 'Gears, Pulleys & Levers', 'Polymers, Metals, Smart Materials & 6 Rs'],
+                        overview: 'CCEA Technology & Design Super Summary covering electronic control circuits, mechanical transmission ratios, material classification, smart materials, and CAD/CAM manufacturing.',
+                        definitions: [
+                            { term: 'Gear Ratio', unit: 'Mechanisms', desc: 'Ratio of teeth on driven gear to driver gear: Gear Ratio = Driven Teeth / Driver Teeth.' },
+                            { term: 'Thermoplastic vs Thermoset', unit: 'Polymers', desc: 'Thermoplastics soften when heated and can be reshaped; thermosets cure permanently and resist high heat.' }
+                        ],
+                        formulas: [
+                            'Gear Ratio = Driven Teeth / Driver Teeth   |   Output Speed = Input Speed / Gear Ratio',
+                            'V_out = V_in × (R₂ / (R₁ + R₂))'
+                        ],
+                        commandWords: [
+                            'Design and annotate: Use clear 3D sketches with notes on materials, processes, and ergonomics.'
+                        ],
+                        keyPoints: [
+                            'LDR resistance decreases as light increases; Thermistor resistance decreases as temperature increases.',
+                            'A protective diode across a relay coil prevents back-EMF from damaging the transistor.'
+                        ],
+                        examPitfalls: [
+                            'Inverting driver and driven teeth in gear ratio calculations.'
+                        ],
+                        flashcards: [
+                            { q: 'State the Gear Ratio formula.', a: 'Gear Ratio = Number of teeth on driven gear / Number of teeth on driver gear.', hint: 'Driven / Driver.' },
+                            { q: 'How does light intensity affect an LDR’s resistance?', a: 'As light intensity increases, the resistance of an LDR decreases.', hint: 'Light Dependent Resistor.' },
+                            { q: 'How does temperature affect an NTC thermistor’s resistance?', a: 'As temperature increases, resistance decreases.', hint: 'Temperature sensor.' },
+                            { q: 'Why is a diode connected in parallel across a relay coil?', a: 'To protect the transistor from high-voltage back-EMF when the relay switches off.', hint: 'Protective diode.' },
+                            { q: 'Compare thermoplastics and thermosetting plastics.', a: 'Thermoplastics (ABS, acrylic, HDPE) can be reheated and reshaped; thermosets (melamine, epoxy) cannot be reshaped once cured.', hint: 'Polymers.' },
+                            { q: 'What are the 6 Rs of sustainability?', a: 'Reduce, Reuse, Recycle, Rethink, Repair, Refuse.', hint: 'Environmental design.' },
+                            { q: 'Give two examples of smart materials.', a: 'Thermochromic pigment (changes colour with heat) and Shape Memory Alloy / Nitinol (returns to original shape when heated).', hint: 'Respond to external stimuli.' },
+                            { q: 'State the three classes of levers.', a: 'Class 1: fulcrum in middle (scissors). Class 2: load in middle (wheelbarrow). Class 3: effort in middle (tweezers).', hint: 'FLE 1-2-3.' },
+                            { q: 'State two advantages of CAD/CAM.', a: 'High precision/repeatability and rapid digital editing/automated CNC production.', hint: 'Computer-aided design/manufacture.' },
+                            { q: 'Define ergonomics and anthropometrics.', a: 'Ergonomics: designing products for human comfort and efficiency. Anthropometrics: using human body measurements.', hint: 'User-centred design.' }
+                        ],
+                        recallPrompts: [
+                            'Explain how a potential divider using an LDR and a transistor can automatically switch on a streetlamp at dusk.',
+                            'Compare ferrous metals, non-ferrous metals, and alloys with examples.'
+                        ],
+                        fillBlanks: [
+                            { text: 'As light intensity increases, the resistance of an LDR [decreases].' },
+                            { text: 'A [thermoplastic] can be reheated and reshaped repeatedly.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 16. FRENCH (5650)
+            {
+                id: 'french',
+                name: 'French',
+                code: '5650',
+                category: 'Humanities & Languages',
+                icon: 'fa-language',
+                color: 'from-blue-500 to-indigo-700',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'french-core',
+                        unitBadge: 'Contexts 1–3',
+                        name: 'French GCSE Vocabulary, Tenses, Opinions & Translation',
+                        topics: ['Identity & Relationships', 'Hometown, Holidays & Environment', 'School & Future Plans', 'Passé Composé, Imperfect & Conditional'],
+                        overview: 'CCEA French Super Summary covering essential vocabulary across all three contexts, auxiliary verbs (avoir vs être), justified opinions, and complex A* structures.',
+                        definitions: [
+                            { term: 'Passé Composé (avoir vs être)', unit: 'Past Tense', desc: 'Most verbs use avoir; reflexive verbs and DR & MRS VANDERTRAMP movement verbs use être (with past participle agreement).' }
+                        ],
+                        formulas: [
+                            '3-Tense Anchor: Je suis allé(e) (past) + Je vais / Je joue (present) + Je vais aller / J’irais (future/conditional)'
+                        ],
+                        commandWords: [
+                            'Écrivez: Combine past, present, and future tenses with connectives and justified opinions.'
+                        ],
+                        keyPoints: [
+                            'Use "depuis + present tense" for "for/since" (e.g. "J’habite à Bangor depuis dix ans").',
+                            'Use "Si j’avais..., je voyagerais..." for "If I had..., I would travel...".'
+                        ],
+                        examPitfalls: [
+                            'Forgetting past participle agreement with être verbs (e.g. "elle est allée").'
+                        ],
+                        flashcards: [
+                            { q: 'Translate: "Je m’entends bien avec ma famille."', a: 'I get on well with my family.', hint: 'Reflexive verb.' },
+                            { q: 'Translate: "L’année dernière je suis allé(e) en France."', a: 'Last year I went to France.', hint: 'Passé composé with être.' },
+                            { q: 'Give three French opinion starters.', a: 'À mon avis (In my opinion), Je pense que (I think that), Selon moi (According to me).', hint: 'Opinion phrases.' },
+                            { q: 'Translate: "Il faut protéger l’environnement et recycler."', a: 'We must protect the environment and recycle.', hint: 'Il faut + infinitive.' },
+                            { q: 'Translate: "Si j’avais plus d’argent, je voyagerais."', a: 'If I had more money, I would travel.', hint: 'Imperfect + conditional.' },
+                            { q: 'How do you say "I would like" in French?', a: 'Je voudrais / J’aimerais.', hint: 'Conditional.' },
+                            { q: 'Translate: "le réchauffement climatique" and "la pollution".', a: 'Global warming; pollution.', hint: 'Environment vocab.' },
+                            { q: 'How do you form the negative "never" around a verb in French?', a: 'ne + verb + jamais (e.g. "Je ne fume jamais").', hint: 'Negative sandwich.' },
+                            { q: 'Translate: "Il faisait beau" vs "Il pleuvait".', a: 'The weather was nice; It was raining.', hint: 'Imperfect weather.' },
+                            { q: 'Translate: "À l’avenir, je voudrais devenir médecin."', a: 'In the future, I would like to become a doctor.', hint: 'Future plans.' }
+                        ],
+                        recallPrompts: [
+                            'Write four sentences in French covering past holidays, present hobbies, and future ambitions.',
+                            'List five key French phrases about protecting the environment.'
+                        ],
+                        fillBlanks: [
+                            { text: 'In the passé composé, movement verbs like "aller" take [être] as the auxiliary verb.' },
+                            { text: 'To say "I would like" in French, use [je voudrais].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 17. SPANISH (5750)
+            {
+                id: 'spanish',
+                name: 'Spanish',
+                code: '5750',
+                category: 'Humanities & Languages',
+                icon: 'fa-comments',
+                color: 'from-rose-500 to-pink-600',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'span-core',
+                        unitBadge: 'Contexts 1–3',
+                        name: 'Spanish GCSE Vocabulary, Tenses, Opinions & Translation',
+                        topics: ['Relationships & Healthy Living', 'Environment & Holidays', 'Preterite, Imperfect & Conditional', 'Subjunctive & Complex Connectives'],
+                        overview: 'CCEA Spanish Super Summary covering essential vocabulary across Contexts 1–3, preterite vs imperfect tense usage, justified opinions, and high-level structures.',
+                        definitions: [
+                            { term: 'Preterite vs Imperfect', unit: 'Past Tenses', desc: 'Preterite = completed past actions (fui, comí); Imperfect = ongoing/habitual past or descriptions (era, hacía, solía).' }
+                        ],
+                        formulas: [
+                            '3-Tense Anchor: Fui (past) + Voy / Juego (present) + Voy a ir / Viajaría (future/conditional)'
+                        ],
+                        commandWords: [
+                            'Escribe: Include past, present, and future time frames with justified opinions.'
+                        ],
+                        keyPoints: [
+                            'Use "hay que + infinitive" for "we must" and "solía + infinitive" for "I used to".',
+                            'Use "Si tuviera..., viajaría..." for "If I had..., I would travel...".'
+                        ],
+                        examPitfalls: [
+                            'Using "soy" instead of "tengo" for age ("tengo dieciséis años").'
+                        ],
+                        flashcards: [
+                            { q: 'Translate: "Me llevo bien con mi hermano."', a: 'I get on well with my brother.', hint: 'Llevarse bien.' },
+                            { q: 'Translate: "El año pasado fui a España."', a: 'Last year I went to Spain.', hint: 'Preterite of ir.' },
+                            { q: 'Translate: "el medio ambiente" and "la contaminación".', a: 'The environment; pollution.', hint: 'Environment vocab.' },
+                            { q: 'How do you say "We must recycle" using "hay que"?', a: 'Hay que reciclar.', hint: 'Hay que + infinitive.' },
+                            { q: 'Translate: "Si tuviera más dinero, viajaría por el mundo."', a: 'If I had more money, I would travel around the world.', hint: 'Imperfect subjunctive + conditional.' },
+                            { q: 'How do you say "I used to play football"?', a: 'Solía jugar al fútbol.', hint: 'Solía + infinitive.' },
+                            { q: 'Give three high-level Spanish opinion starters.', a: 'A mi juicio, Diría que, Me parece que.', hint: 'Opinion starters.' },
+                            { q: 'Translate: "para llevar una vida sana".', a: 'In order to lead a healthy life.', hint: 'Healthy living.' },
+                            { q: 'Translate: "Hacía sol" vs "Llovía mucho".', a: 'It was sunny; It was raining a lot.', hint: 'Imperfect weather.' },
+                            { q: 'How do you say "I would like" in Spanish?', a: 'Me gustaría / Querría.', hint: 'Conditional.' }
+                        ],
+                        recallPrompts: [
+                            'Write four sentences in Spanish using preterite, imperfect, present, and conditional tenses.',
+                            'List six key Spanish terms for environment and healthy living.'
+                        ],
+                        fillBlanks: [
+                            { text: 'To say "I get on well with" in Spanish, use [me llevo bien con].' },
+                            { text: 'The preterite form of "ir" for "I went" is [fui].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 18. ART & DESIGN (3510)
+            {
+                id: 'art-design',
+                name: 'Art & Design',
+                code: '3510',
+                category: 'Creative & Applied',
+                icon: 'fa-palette',
+                color: 'from-pink-600 to-purple-800',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'art-core',
+                        unitBadge: 'Components 1 & 2',
+                        name: 'Formal Visual Elements, Contextual Annotation & Portfolio',
+                        topics: ['The 7 Formal Visual Elements', 'Annotating Artist Research (AO1)', 'Media Experimentation (AO2)', 'Primary Observation & Final Outcome (AO3/AO4)'],
+                        overview: 'CCEA Art & Design Super Summary covering visual analysis vocabulary, critical annotation structure, primary observational recording, and refining ideas into a personal final outcome.',
+                        definitions: [
+                            { term: 'Chiaroscuro', unit: 'Tone & Light', desc: 'Dramatic contrast between strong light and deep shadow to create 3D volume and mood.' },
+                            { term: 'Primary Observation', unit: 'AO3 Recording', desc: 'Drawing, painting, or photographing directly from real-life objects rather than secondary internet images.' }
+                        ],
+                        formulas: [
+                            'Annotation Framework: Context → Formal Elements (Line, Tone, Texture, Colour, Form, Composition) → Mood → Link to Own Work'
+                        ],
+                        commandWords: [
+                            'Refine and evaluate: Explain why an experiment succeeded or failed and how you adapted your technique.'
+                        ],
+                        keyPoints: [
+                            'The 7 formal elements: Line, Tone, Texture, Colour, Shape, Form, Pattern.',
+                            'Complementary colours sit opposite each other on the colour wheel (e.g. blue/orange, red/green).'
+                        ],
+                        examPitfalls: [
+                            'Copying artist biographies instead of analysing visual techniques.'
+                        ],
+                        flashcards: [
+                            { q: 'Name the 7 formal visual elements in Art & Design.', a: 'Line, Tone, Texture, Colour, Shape, Form, and Pattern.', hint: 'Core visual language.' },
+                            { q: 'Define chiaroscuro.', a: 'Strong contrast between light and dark tones to create three-dimensional form and dramatic mood.', hint: 'Light and shadow.' },
+                            { q: 'What are complementary colours?', a: 'Colours opposite each other on the colour wheel (e.g. red and green, blue and orange).', hint: 'Maximum contrast.' },
+                            { q: 'Distinguish between primary and secondary sources.', a: 'Primary: real objects/own photos. Secondary: books, magazines, internet images.', hint: 'Direct observation.' },
+                            { q: 'What is impasto?', a: 'Paint applied thickly so brush or palette knife textures stand out from the surface.', hint: 'Thick textured paint.' },
+                            { q: 'What does AO1 assess in CCEA Art & Design?', a: 'Developing ideas through contextual investigations and critical understanding of artists/designers.', hint: 'Contextual research.' },
+                            { q: 'What does AO2 assess?', a: 'Refining work by exploring ideas and experimenting with appropriate media, materials, and techniques.', hint: 'Experimentation.' },
+                            { q: 'What is a focal point in composition?', a: 'The area of an artwork that immediately draws the viewer’s eye through contrast, leading lines, or placement.', hint: 'Centre of interest.' },
+                            { q: 'Define tonal range.', a: 'The spectrum of values from brightest highlight through mid-tones to darkest shadow.', hint: 'Light to dark.' },
+                            { q: 'What is mixed media?', a: 'Combining two or more artistic materials (e.g. ink, collage, acrylic, pastel) in one piece.', hint: 'Multiple materials.' }
+                        ],
+                        recallPrompts: [
+                            'List the 7 formal elements and explain how to annotate an artist’s work effectively.',
+                            'Explain the four Assessment Objectives (AO1–AO4) in CCEA Art & Design.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Dramatic contrast between light and dark tones is called [chiaroscuro].' },
+                            { text: 'Drawing directly from real-life objects is called [primary] observation.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 19. MUSIC (7010)
+            {
+                id: 'music',
+                name: 'Music',
+                code: '7010',
+                category: 'Creative & Applied',
+                icon: 'fa-music',
+                color: 'from-violet-700 to-indigo-900',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'music-core',
+                        unitBadge: 'Component 3',
+                        name: 'Listening, Appraising Set Works & Musical Elements',
+                        topics: ['Musical Elements (DR SMITH)', 'Texture & Cadences', 'Western Classical & Film Music', 'Irish Traditional Music'],
+                        overview: 'CCEA Music Super Summary covering technical musical vocabulary, harmonic cadences, textures, dynamics/tempo markings, and Irish traditional dance forms.',
+                        definitions: [
+                            { term: 'Musical Textures', unit: 'Layers', desc: 'Monophonic (1 line), Homophonic (melody + chords), Polyphonic (interweaving independent melodies), Heterophonic (simultaneous variations).' },
+                            { term: 'Cadences', unit: 'Harmony', desc: 'Perfect (V–I), Plagal (IV–I), Imperfect (I–V), Interrupted (V–vi).' }
+                        ],
+                        formulas: [
+                            'DR SMITH: Dynamics, Rhythm, Structure, Melody, Instrumentation, Texture, Harmony'
+                        ],
+                        commandWords: [
+                            'Identify and describe: Use Italian musical terms (allegro, forte, crescendo, staccato).'
+                        ],
+                        keyPoints: [
+                            'Irish Jig = 6/8 compound duple time; Irish Reel = 4/4 simple quadruple time.',
+                            'Pedal note: a sustained/repeated bass note while harmonies change above.'
+                        ],
+                        examPitfalls: [
+                            'Using everyday words ("fast", "loud") instead of musical terms ("allegro", "forte").'
+                        ],
+                        flashcards: [
+                            { q: 'Define monophonic, homophonic, and polyphonic texture.', a: 'Monophonic: single unaccompanied melody. Homophonic: melody with chordal accompaniment. Polyphonic: two or more independent melodies weaving together.', hint: 'Layers of sound.' },
+                            { q: 'State the chords for Perfect, Plagal, Imperfect, and Interrupted cadences.', a: 'Perfect: V–I; Plagal: IV–I; Imperfect: I–V; Interrupted: V–vi.', hint: 'Musical punctuation.' },
+                            { q: 'Compare the time signatures of an Irish Jig and an Irish Reel.', a: 'Jig: 6/8 (compound duple). Reel: 4/4 (simple quadruple).', hint: 'Irish trad dances.' },
+                            { q: 'Name four traditional Irish instruments.', a: 'Uilleann pipes, bodhrán, fiddle, tin whistle (or harp).', hint: 'NI/Irish folk.' },
+                            { q: 'What is a pedal note?', a: 'A sustained or repeated note (usually in the bass) held while harmonies change above it.', hint: 'Sustained bass.' },
+                            { q: 'Define ostinato.', a: 'A persistently repeated musical phrase or rhythm.', hint: 'Repeated pattern.' },
+                            { q: 'What do crescendo and diminuendo mean?', a: 'Crescendo: gradually getting louder. Diminuendo: gradually getting quieter.', hint: 'Dynamics.' },
+                            { q: 'Define staccato and legato.', a: 'Staccato: short, detached notes. Legato: smooth, joined notes.', hint: 'Articulation.' },
+                            { q: 'What is syncopation?', a: 'Stressing off-beats or weak beats in a bar.', hint: 'Off-beat rhythm.' },
+                            { q: 'What does DR SMITH stand for?', a: 'Dynamics, Rhythm, Structure, Melody, Instrumentation, Texture, Harmony.', hint: 'Listening checklist.' }
+                        ],
+                        recallPrompts: [
+                            'Define all four musical textures and all four cadences.',
+                            'List five characteristic features of Irish Traditional Music.'
+                        ],
+                        fillBlanks: [
+                            { text: 'A cadence from chord V to chord I is a [perfect] cadence.' },
+                            { text: 'An Irish jig uses a [6/8] time signature, while a reel uses [4/4].' }
+                        ]
+                    })
+                ]
+            },
+
+            // 20. PHYSICAL EDUCATION (7210)
+            {
+                id: 'physical-education',
+                name: 'Physical Education',
+                code: '7210',
+                category: 'Creative & Applied',
+                icon: 'fa-person-running',
+                color: 'from-emerald-600 to-green-800',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'pe-core',
+                        unitBadge: 'Components 1 & 2',
+                        name: 'Anatomy, Physiology, Training Principles & Sports Health',
+                        topics: ['Musculoskeletal & Cardiorespiratory Systems', 'Aerobic vs Anaerobic Exercise', 'SPORT & FITT Principles', 'Nutrition, Hydration & Arousal'],
+                        overview: 'CCEA GCSE Physical Education Super Summary covering antagonistic muscle pairs, cardiac output, aerobic/anaerobic energy systems, training principles, and sports nutrition.',
+                        definitions: [
+                            { term: 'Cardiac Output (Q)', unit: 'Q = SV × HR', desc: 'Volume of blood pumped by the left ventricle per minute (Stroke Volume × Heart Rate).' },
+                            { term: 'Tendons vs Ligaments', unit: 'Joints', desc: 'Tendons attach muscle to bone; ligaments attach bone to bone.' }
+                        ],
+                        formulas: [
+                            'Cardiac Output = Stroke Volume × Heart Rate',
+                            'Training Principles: SPORT (Specificity, Progressive Overload, Reversibility, Tedium) & FITT (Frequency, Intensity, Time, Type)'
+                        ],
+                        commandWords: [
+                            'Apply: Connect anatomical or training principles to named sporting movements.'
+                        ],
+                        keyPoints: [
+                            'Antagonistic pairs: Biceps/Triceps (elbow); Quadriceps/Hamstrings (knee).',
+                            'Anaerobic exercise produces lactic acid leading to muscle fatigue and oxygen debt.'
+                        ],
+                        examPitfalls: [
+                            'Confusing tendons (muscle-to-bone) with ligaments (bone-to-bone).'
+                        ],
+                        flashcards: [
+                            { q: 'State the Cardiac Output equation.', a: 'Cardiac Output = Stroke Volume × Heart Rate (Q = SV × HR).', hint: 'Volume per minute.' },
+                            { q: 'Distinguish between tendons and ligaments.', a: 'Tendons join muscle to bone; ligaments join bone to bone.', hint: 'Connective tissues.' },
+                            { q: 'Compare aerobic and anaerobic respiration.', a: 'Aerobic: with oxygen, moderate intensity, long duration (marathon). Anaerobic: without oxygen, high intensity, short burst, produces lactic acid (100m sprint).', hint: 'Oxygen vs lactic acid.' },
+                            { q: 'What does SPORT stand for in training?', a: 'Specificity, Progressive Overload, Reversibility, Tedium.', hint: 'Training principles.' },
+                            { q: 'What does FITT stand for?', a: 'Frequency, Intensity, Time, Type.', hint: 'Overload variables.' },
+                            { q: 'Name the antagonistic muscles at the knee and elbow.', a: 'Knee: Quadriceps and Hamstrings. Elbow: Biceps and Triceps.', hint: 'Agonist/antagonist.' },
+                            { q: 'Define VO2 max.', a: 'The maximum volume of oxygen an athlete can take in and use per minute during intense exercise.', hint: 'Cardiovascular fitness.' },
+                            { q: 'State two long-term effects of aerobic training on the heart.', a: 'Cardiac hypertrophy (stronger heart wall) and lower resting heart rate (bradycardia).', hint: 'Chronic adaptations.' },
+                            { q: 'What is EPOC (oxygen debt)?', a: 'Excess Post-exercise Oxygen Consumption needed after anaerobic exercise to break down lactic acid.', hint: 'Heavy breathing after sprinting.' },
+                            { q: 'Define agility and power.', a: 'Agility: changing direction quickly at speed with control. Power: strength × speed.', hint: 'Skill-related fitness.' }
+                        ],
+                        recallPrompts: [
+                            'Explain the antagonistic muscle action at the knee joint when kicking a football.',
+                            'State the SPORT and FITT principles of training.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Cardiac output equals stroke volume multiplied by [heart rate].' },
+                            { text: 'Tendons connect muscle to [bone], whereas ligaments connect bone to bone.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 21. FOOD & NUTRITION (4910)
+            {
+                id: 'food-nutrition',
+                name: 'Food & Nutrition',
+                code: '4910',
+                category: 'Creative & Applied',
+                icon: 'fa-utensils',
+                color: 'from-amber-600 to-yellow-800',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'food-core',
+                        unitBadge: 'Unit 1',
+                        name: 'Macronutrients, Micronutrients, Life Stages & Food Safety',
+                        topics: ['HBV vs LBV Proteins, Fats & Carbs', 'Vitamins, Minerals & Deficiencies', 'Life-Stage Dietary Needs', 'Danger Zone & Food Poisoning Bacteria'],
+                        overview: 'CCEA Food & Nutrition Super Summary covering macro/micronutrients, deficiency diseases, Eatwell Guide dietary recommendations, and microbiological food hygiene temperatures.',
+                        definitions: [
+                            { term: 'HBV vs LBV Protein', unit: 'Macronutrients', desc: 'HBV contains all essential amino acids (meat, fish, eggs, dairy, soya); LBV lacks one or more (pulses, cereals, nuts).' },
+                            { term: 'Danger Zone', unit: '5°C – 63°C', desc: 'Temperature range where food poisoning bacteria multiply rapidly (optimum 37°C).' }
+                        ],
+                        formulas: [
+                            'Key Temperatures: Freezer -18°C | Fridge 0°C–5°C | Danger Zone 5°C–63°C | Core Cooking/Reheating ≥ 75°C'
+                        ],
+                        commandWords: [
+                            'Evaluate diet: Link specific nutrients to health outcomes and deficiency/excess conditions.'
+                        ],
+                        keyPoints: [
+                            'Iron forms haemoglobin; deficiency causes anaemia (Vitamin C aids iron absorption).',
+                            'Calcium & Vitamin D build strong bones/teeth; deficiency causes rickets in children and osteoporosis in adults.'
+                        ],
+                        examPitfalls: [
+                            'Confusing fat-soluble vitamins (A, D, E, K) with water-soluble vitamins (B, C).'
+                        ],
+                        flashcards: [
+                            { q: 'Compare HBV and LBV proteins with examples.', a: 'HBV contain all essential amino acids (meat, fish, eggs, dairy, soya). LBV lack at least one essential amino acid (beans, lentils, cereals, nuts).', hint: 'Protein complementation.' },
+                            { q: 'State the Danger Zone, fridge, freezer, and safe cooking temperatures.', a: 'Danger Zone: 5°C–63°C; Fridge: 0°C–5°C; Freezer: -18°C; Safe cooking/reheating: ≥ 75°C.', hint: 'Food hygiene temps.' },
+                            { q: 'State the function and deficiency of Iron, and which vitamin helps absorb it.', a: 'Forms haemoglobin in red blood cells to carry oxygen; deficiency causes anaemia. Vitamin C enhances non-haem iron absorption.', hint: 'Iron + Vit C.' },
+                            { q: 'State the function and deficiency of Calcium and Vitamin D.', a: 'Strengthens bones and teeth; deficiency causes rickets in children and osteomalacia/osteoporosis in adults.', hint: 'Bone health.' },
+                            { q: 'Name the fat-soluble and water-soluble vitamins.', a: 'Fat-soluble: A, D, E, K. Water-soluble: B group and C.', hint: 'ADEK vs BC.' },
+                            { q: 'Name three food poisoning bacteria and their main sources.', a: 'Salmonella (raw poultry/eggs), Campylobacter (undercooked chicken), E. coli (raw beef/contaminated water).', hint: 'Pathogens.' },
+                            { q: 'State the function of dietary fibre (NSP).', a: 'Aids peristalsis, prevents constipation, and lowers risk of bowel disease.', hint: 'Wholegrains, fruit, veg.' },
+                            { q: 'How do you prevent cross-contamination in the kitchen?', a: 'Use separate colour-coded chopping boards (Red = raw meat, Green = salad/fruit), wash hands, and store raw meat on bottom fridge shelf.', hint: 'Hygiene rules.' },
+                            { q: 'Compare saturated and unsaturated fats.', a: 'Saturated fats (animal fats, butter) raise blood cholesterol/CHD risk; unsaturated fats (olive oil, oily fish) are healthier.', hint: 'Heart health.' },
+                            { q: 'What is protein complementation?', a: 'Combining two LBV protein foods in one meal (e.g. beans on wholemeal toast) to supply all essential amino acids.', hint: 'Vegetarian nutrition.' }
+                        ],
+                        recallPrompts: [
+                            'List the critical temperatures for freezer, fridge, danger zone, and core cooking.',
+                            'Explain the roles and deficiency diseases of Iron, Calcium, Vitamin C, and Vitamin D.'
+                        ],
+                        fillBlanks: [
+                            { text: 'The temperature Danger Zone for bacterial growth is [5°C to 63°C], and food should be cooked to at least [75°C].' },
+                            { text: 'Iron deficiency causes [anaemia], and [Vitamin C] helps the body absorb iron.' }
+                        ]
+                    })
+                ]
+            },
+
+            // 22. LEARNING FOR LIFE AND WORK (4810)
+            {
+                id: 'llw',
+                name: 'Learning for Life & Work',
+                code: '4810',
+                category: 'Creative & Applied',
+                icon: 'fa-handshake-angle',
+                color: 'from-cyan-700 to-indigo-800',
+                units: [
+                    buildComprehensiveUnit({
+                        id: 'llw-core',
+                        unitBadge: 'Units 1–3',
+                        name: 'Local & Global Citizenship, Personal Development & Employability',
+                        topics: ['Diversity, Inclusion & Human Rights', 'Democracy & NI Assembly', 'Personal Health & Financial Capability', 'Employability, Rights & Enterprise'],
+                        overview: 'CCEA Learning for Life and Work (LLW) Super Summary covering human rights (UNCRC/UDHR), diversity and prejudice in Northern Ireland, mental/physical wellbeing, budgeting, and workplace rights.',
+                        definitions: [
+                            { term: 'Prejudice vs Discrimination', unit: 'Citizenship', desc: 'Prejudice is prejudging someone unfairly based on stereotypes; discrimination is acting unfairly upon that prejudice.' },
+                            { term: 'UNCRC', unit: 'Human Rights', desc: 'United Nations Convention on the Rights of the Child—protects rights of under-18s to education, safety, and voice.' }
+                        ],
+                        formulas: [
+                            'Citizenship + Personal Development + Employability = CCEA LLW Core'
+                        ],
+                        commandWords: [
+                            'Discuss/Evaluate: Consider community, personal, and economic viewpoints in Northern Ireland.'
+                        ],
+                        keyPoints: [
+                            'Section 75 of the Northern Ireland Act 1998 promotes equality of opportunity across religion, political opinion, race, age, gender, and disability.',
+                            'Employees have rights to National Minimum Wage, safe working conditions, and protection from unfair dismissal.'
+                        ],
+                        examPitfalls: [
+                            'Giving vague common-sense answers without referencing rights, laws, or NGOs.'
+                        ],
+                        flashcards: [
+                            { q: 'Distinguish between prejudice and discrimination.', a: 'Prejudice is holding an unfair preconceived opinion; discrimination is treating someone unfairly because of it.', hint: 'Attitude vs action.' },
+                            { q: 'What is the UNCRC?', a: 'United Nations Convention on the Rights of the Child, setting out civil, political, economic, and social rights for everyone under 18.', hint: 'Children’s rights.' },
+                            { q: 'What does Section 75 of the Northern Ireland Act 1998 require?', a: 'Public authorities in NI must promote equality of opportunity across 9 categories (religion, gender, race, disability, age, etc.).', hint: 'NI equality law.' },
+                            { q: 'Name two roles of Non-Governmental Organisations (NGOs).', a: 'Raise awareness/campaign for human rights and provide practical humanitarian aid or community support.', hint: 'e.g. Amnesty, Shelter, Trócaire.' },
+                            { q: 'Compare gross pay and net pay.', a: 'Gross pay is total earnings before deductions; net pay (take-home pay) is earnings after Income Tax and National Insurance.', hint: 'Payslip terms.' },
+                            { q: 'State three key employability skills valued by employers.', a: 'Communication, teamwork, problem-solving, reliability, and digital literacy.', hint: 'Workplace skills.' },
+                            { q: 'What is the role of a Trade Union?', a: 'Protects workers’ rights, negotiates fair pay/conditions, and represents employees in workplace disputes.', hint: 'Worker representation.' },
+                            { q: 'Define budgeting and why it is important.', a: 'Planning income against expenditure to avoid debt, build savings, and live within financial means.', hint: 'Personal finance.' },
+                            { q: 'How does the Northern Ireland Assembly represent citizens?', a: 'MLAs elected via Proportional Representation (STV) debate laws and scrutinise Executive ministers at Stormont.', hint: 'Devolved government.' },
+                            { q: 'State two ways to promote positive mental health in young people.', a: 'Regular physical exercise, talking to trusted adults/counsellors, balanced sleep, and limiting social media stress.', hint: 'Personal development.' }
+                        ],
+                        recallPrompts: [
+                            'Explain the difference between prejudice, stereotyping, and discrimination.',
+                            'State four rights and responsibilities of employees in the workplace.'
+                        ],
+                        fillBlanks: [
+                            { text: '[Prejudice] is an unfair attitude, whereas [discrimination] is acting unfairly toward someone.' },
+                            { text: 'Take-home earnings after tax and National Insurance deductions are called [net] pay.' }
+                        ]
+                    })
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           3. APPLICATION STATE & PERSISTENCE
+           ========================================================================== */
+        let state = {
+            currentView: 'dashboard',
+            selectedSubjectId: null,
+            selectedUnitId: null,
+            activeStudioTab: 'summary',
+            xp: parseInt(localStorage.getItem('gradeup_xp') || '120'),
+            streak: parseInt(localStorage.getItem('gradeup_streak') || '4'),
+            timerSeconds: 1500,
+            timerActive: false,
+            timerInterval: null
+        };
+
+        let currentCardIdx = 0;
+        let isCardFlipped = false;
+
+        function saveState() {
+            localStorage.setItem('gradeup_xp', state.xp);
+            localStorage.setItem('gradeup_streak', state.streak);
+            updateNavStats();
+        }
+
+        function updateNavStats() {
+            document.getElementById('nav-xp').innerText = state.xp + ' XP';
+            document.getElementById('nav-streak').innerText = state.streak + ' Day Streak';
+        }
+
+        const router = {
+            navigate(view, subjectId = null, unitId = null) {
+                state.currentView = view;
+                if (subjectId) state.selectedSubjectId = subjectId;
+                if (unitId) {
+                    state.selectedUnitId = unitId;
+                    currentCardIdx = 0;
+                    isCardFlipped = false;
+                }
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        function render() {
+            const main = document.getElementById('main-view');
+            updateNavStats();
+            if (state.currentView === 'dashboard') main.innerHTML = renderDashboard();
+            else if (state.currentView === 'units') main.innerHTML = renderUnitsView();
+            else if (state.currentView === 'studio') {
+                main.innerHTML = renderStudioView();
+                initStudioListeners();
+            } else if (state.currentView === 'timer') main.innerHTML = renderTimerView();
+        }
+
+        /* ==========================================================================
+           4. VIEW RENDERERS
+           ========================================================================== */
+        function renderDashboard() {
+            const totalUnits = cceaSubjects.reduce((sum, s) => sum + s.units.length, 0);
+            const totalCards = cceaSubjects.reduce((sum, s) => sum + s.units.reduce((uSum, u) => uSum + u.flashcards.length, 0), 0);
+            return `
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <span class="bg-brand-500/20 text-brand-400 text-xs font-bold px-3 py-1 rounded-full border border-brand-500/30 uppercase tracking-wider">Complete 22-Subject CCEA GCSE Hub</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white mt-3 tracking-tight">Every Subject. Detailed Super Summaries. 10 Cards Per Unit.</h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">Includes comprehensive CCEA revision summaries (definitions, units, equations, command words, pitfalls &amp; poetry/drama annotations), 10 flashcards per unit, 10+ Active Recall prompts, and 10+ Fill-in-the-Blanks.</p>
+                        <div class="mt-4 flex flex-wrap gap-3 text-xs font-mono">
+                            <span class="bg-slate-950/80 border border-slate-700 px-3 py-1.5 rounded-lg text-brand-300">${cceaSubjects.length} CCEA Subjects</span>
+                            <span class="bg-slate-950/80 border border-slate-700 px-3 py-1.5 rounded-lg text-emerald-300">${totalUnits} Units</span>
+                            <span class="bg-slate-950/80 border border-slate-700 px-3 py-1.5 rounded-lg text-cyan-300">${totalCards} Flashcards (10/unit)</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-book text-brand-500"></i> All 22 CCEA GCSE Subjects</h3>
+                        <input type="text" oninput="filterSubjects(this.value)" placeholder="Search subject, unit, or code..." class="w-full sm:w-72 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="subjects-grid">
+                        ${renderSubjectCards(cceaSubjects)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSubjectCards(list) {
+            return list.map(sub => `
+                <div onclick="router.navigate('units', '${sub.id}')" class="bg-slate-900 hover:bg-slate-900/80 border border-slate-800 hover:border-brand-500/50 rounded-2xl p-5 cursor-pointer transition group shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${sub.color} flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition">
+                                <i class="fa-solid ${sub.icon}"></i>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">CCEA ${sub.code}</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white group-hover:text-brand-400 transition">${sub.name}</h4>
+                        <p class="text-xs text-slate-400 mt-1">${sub.category}</p>
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                            ${sub.units.map(u => `<span class="text-[11px] bg-slate-950 text-slate-300 px-2 py-0.5 rounded border border-slate-800">${u.unitBadge}: ${u.name.split(':')[0].split(',')[0].trim()}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span>${sub.units.length} ${sub.units.length === 1 ? 'Unit' : 'Units'} &bull; ${sub.units.length * 10} Cards</span>
+                        <span class="text-brand-400 font-semibold group-hover:translate-x-1 transition">Open <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderUnitsView() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            if (!subject) return '';
+            return `
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <button onclick="router.navigate('dashboard')" class="hover:text-white"><i class="fa-solid fa-arrow-left"></i> All 22 Subjects</button>
+                        <span>/</span>
+                        <span class="text-white font-medium">${subject.name}</span>
+                    </div>
+
+                    <div class="bg-gradient-to-r ${subject.color} rounded-2xl p-6 sm:p-8 text-white shadow-xl flex items-center gap-5">
+                        <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0"><i class="fa-solid ${subject.icon}"></i></div>
+                        <div>
+                            <span class="bg-black/30 text-xs font-mono px-2.5 py-1 rounded-lg">CCEA Code: ${subject.code}</span>
+                            <h2 class="text-2xl sm:text-3xl font-black mt-2">${subject.name}</h2>
+                            <p class="text-white/90 text-xs sm:text-sm mt-1">Each unit contains a full Super Summary, 10 Flashcards, 10+ Active Recall Prompts, and 10+ Fill-in-the-Blanks.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${subject.units.map(unit => `
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                                <div class="space-y-2 flex-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="bg-brand-500/20 text-brand-400 font-mono text-xs font-bold px-2.5 py-1 rounded-lg border border-brand-500/30">${unit.unitBadge}</span>
+                                        <span class="text-xs text-slate-400 font-mono">${unit.flashcards.length} Cards &bull; ${unit.recallPrompts.length} Recall &bull; ${unit.fillBlanks.length} Cloze</span>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-white">${unit.name}</h4>
+                                    <p class="text-xs text-slate-400">${unit.superSummary.overview}</p>
+                                    <div class="flex flex-wrap gap-2 pt-1">
+                                        ${unit.topics.map(t => `<span class="bg-slate-950 text-slate-300 text-xs px-2.5 py-1 rounded-lg border border-slate-800">${t}</span>`).join('')}
+                                    </div>
+                                </div>
+                                <button onclick="router.navigate('studio', '${subject.id}', '${unit.id}')" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-6 py-3.5 rounded-xl text-xs transition shadow-lg shadow-brand-600/30 shrink-0">
+                                    <i class="fa-solid fa-brain mr-1.5"></i> Revise ${unit.unitBadge}
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStudioView() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!subject || !unit) return '';
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <button onclick="router.navigate('dashboard')" class="hover:text-white">Subjects</button>
+                            <span>/</span>
+                            <button onclick="router.navigate('units', '${subject.id}')" class="hover:text-white">${subject.name}</button>
+                            <span>/</span>
+                            <span class="text-white font-medium">${unit.unitBadge}</span>
+                        </div>
+                        <select onchange="router.navigate('studio', '${subject.id}', this.value)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+                            ${subject.units.map(u => `<option value="${u.id}" ${u.id === unit.id ? 'selected' : ''}>${u.unitBadge}: ${u.name}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono bg-brand-500/20 text-brand-400 px-2.5 py-1 rounded-lg border border-brand-500/30">${subject.name} (${subject.code}) &bull; ${unit.unitBadge}</span>
+                            <h2 class="text-xl font-bold text-white mt-2">${unit.name}</h2>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+                            <button onclick="setStudioTab('summary')" id="tab-btn-summary" class="px-3 py-2 rounded-lg text-xs font-semibold transition ${state.activeStudioTab === 'summary' ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-file-lines mr-1.5"></i>Super Summary</button>
+                            <button onclick="setStudioTab('flashcards')" id="tab-btn-flashcards" class="px-3 py-2 rounded-lg text-xs font-semibold transition ${state.activeStudioTab === 'flashcards' ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-clone mr-1.5"></i>Flashcards (${unit.flashcards.length})</button>
+                            <button onclick="setStudioTab('recall')" id="tab-btn-recall" class="px-3 py-2 rounded-lg text-xs font-semibold transition ${state.activeStudioTab === 'recall' ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-pen-nib mr-1.5"></i>Active Recall (${unit.recallPrompts.length})</button>
+                            <button onclick="setStudioTab('blanks')" id="tab-btn-blanks" class="px-3 py-2 rounded-lg text-xs font-semibold transition ${state.activeStudioTab === 'blanks' ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-puzzle-piece mr-1.5"></i>Fill Blanks (${unit.fillBlanks.length})</button>
+                        </div>
+                    </div>
+
+                    <div id="studio-content-body">${renderStudioTabContent(unit)}</div>
+                </div>
+            `;
+        }
+
+        function setStudioTab(tab) {
+            state.activeStudioTab = tab;
+            ['summary', 'flashcards', 'recall', 'blanks'].forEach(t => {
+                const btn = document.getElementById('tab-btn-' + t);
+                if (btn) btn.className = `px-3 py-2 rounded-lg text-xs font-semibold transition ${t === tab ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}`;
+            });
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            const body = document.getElementById('studio-content-body');
+            if (body && unit) {
+                body.innerHTML = renderStudioTabContent(unit);
+                initStudioListeners();
+            }
+        }
+
+        function renderStudioTabContent(unit) {
+            if (state.activeStudioTab === 'summary') {
+                const defsHtml = unit.superSummary.definitions.length ? `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-book-bookmark text-cyan-400"></i> Key Definitions &amp; Units</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${unit.superSummary.definitions.map(d => `
+                                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-bold text-sm text-white">${d.term}</span>
+                                        <span class="text-[11px] font-mono bg-slate-800 text-cyan-300 px-2 py-0.5 rounded">${d.unit}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${d.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                const formulasHtml = unit.superSummary.formulas.length ? `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-square-root-variable text-amber-400"></i> Equations, Timelines &amp; Core Rules</h3>
+                        <div class="space-y-2">
+                            ${unit.superSummary.formulas.map(f => `<div class="bg-slate-950 border border-amber-500/30 rounded-xl px-4 py-3 font-mono text-xs sm:text-sm text-amber-200">${f}</div>`).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                const poemHtml = unit.superSummary.poemGuide ? `
+                    <div class="bg-slate-900 border border-purple-500/40 rounded-2xl p-6 space-y-3">
+                        <h3 class="text-lg font-bold text-purple-300"><i class="fa-solid fa-feather-pointed mr-2"></i>${unit.superSummary.poemGuide.poemTitle}</h3>
+                        ${unit.superSummary.poemGuide.lines.map(l => `
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1.5">
+                                <p class="font-serif italic text-amber-200 text-sm">${l.verse}</p>
+                                <p class="text-xs text-slate-300"><span class="text-purple-400 font-bold">Annotation:</span> ${l.annotation}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-2">
+                                <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-circle-info text-brand-500 mr-2"></i>Super Summary Overview</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">${unit.superSummary.overview}</p>
+                            </div>
+                            ${defsHtml}
+                            ${formulasHtml}
+                            ${poemHtml}
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-list-check text-brand-500 mr-2"></i>Detailed Revision Notes</h3>
+                                <ul class="space-y-2.5">
+                                    ${unit.superSummary.keyPoints.map(p => `<li class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-300 flex gap-3"><i class="fa-solid fa-check-circle text-brand-500 mt-0.5 shrink-0"></i><span>${p}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-brand-400"><i class="fa-solid fa-gavel mr-1.5"></i>CCEA Command Words</h3>
+                                <ul class="space-y-2">
+                                    ${unit.superSummary.commandWords.map(c => `<li class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300">${c}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-rose-400"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Examiner Pitfalls</h3>
+                                <ul class="space-y-2">
+                                    ${unit.superSummary.examPitfalls.map(p => `<li class="bg-slate-950 p-3 rounded-xl border border-rose-900/40 text-xs text-rose-200">${p}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.activeStudioTab === 'flashcards') {
+                return `
+                    <div class="space-y-6 max-w-3xl mx-auto">
+                        <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" onclick="flipCard()">
+                            <div id="flashcard-inner" class="relative w-full h-full duration-500 transform-style-3d shadow-2xl rounded-2xl">
+                                <div class="absolute inset-0 backface-hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                                        <span>Card <span id="card-current-idx">1</span> of <span id="card-total-idx">${unit.flashcards.length}</span></span>
+                                        <span class="bg-brand-500/20 text-brand-400 px-2.5 py-1 rounded-md border border-brand-500/30">${unit.unitBadge}</span>
+                                    </div>
+                                    <div class="text-center my-auto px-2">
+                                        <h4 id="card-question-text" class="text-lg sm:text-2xl font-bold text-white"></h4>
+                                        <p id="card-hint-text" class="text-xs text-slate-400 mt-4 italic"></p>
+                                    </div>
+                                    <div class="text-center text-xs text-slate-500">Click or press <kbd class="bg-slate-800 px-2 py-0.5 rounded text-slate-300">Space</kbd> to flip</div>
+                                </div>
+                                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-950 border border-brand-500/50 rounded-2xl p-8 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-xs text-brand-400 font-mono">
+                                        <span>Answer</span>
+                                        <span>${unit.unitBadge}</span>
+                                    </div>
+                                    <div class="text-center my-auto px-2">
+                                        <h4 id="card-answer-text" class="text-base sm:text-xl font-medium text-emerald-300 leading-relaxed"></h4>
+                                    </div>
+                                    <div class="text-center text-xs text-slate-500">Use &larr; / &rarr; keys or buttons below</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="prevCard()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold"><i class="fa-solid fa-arrow-left mr-1.5"></i>Previous</button>
+                            <button onclick="rateCard('easy')" class="bg-brand-950/60 hover:bg-brand-900/60 border border-brand-800/60 text-brand-300 px-4 py-2.5 rounded-xl text-xs font-semibold">Mastered (+20 XP)</button>
+                            <button onclick="nextCard()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold">Next<i class="fa-solid fa-arrow-right ml-1.5"></i></button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.activeStudioTab === 'recall') {
+                return `
+                    <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-pen-nib text-brand-500 mr-2"></i>Active Recall (${unit.recallPrompts.length} Prompts) — ${unit.unitBadge}</h3>
+                        </div>
+                        ${unit.recallPrompts.map((prompt, idx) => `
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                                <p class="text-sm font-bold text-white">${idx + 1}. ${prompt}</p>
+                                <textarea rows="3" placeholder="Write everything you remember from memory..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-brand-500"></textarea>
+                                <button onclick="toggleBlurtModel(this)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-medium">Reveal Key Points</button>
+                                <div class="hidden p-3 bg-brand-950/40 border border-brand-800/40 rounded-xl text-xs text-brand-200 space-y-1">
+                                    ${unit.superSummary.keyPoints.map(kp => `<p>&bull; ${kp}</p>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-puzzle-piece text-brand-500 mr-2"></i>Fill in the Blanks (${unit.fillBlanks.length} Questions) — ${unit.unitBadge}</h3>
+                    </div>
+                    ${unit.fillBlanks.map((item, idx) => `
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
+                            <p class="text-xs sm:text-sm text-slate-300 leading-loose cloze-sentence"><span class="font-mono text-slate-500 mr-2">${idx + 1}.</span>${renderClozeHTML(item.text)}</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="checkCloze(${idx})" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-4 py-2 rounded-xl text-xs">Check</button>
+                                <button onclick="revealCloze(${idx})" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-xl text-xs">Reveal</button>
+                                <span id="cloze-feedback-${idx}" class="text-xs font-semibold ml-2"></span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderTimerView() {
+            const mins = Math.floor(state.timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (state.timerSeconds % 60).toString().padStart(2, '0');
+            return `
+                <div class="max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-6">
+                    <h2 class="text-2xl font-black text-white">Pomodoro Focus Timer</h2>
+                    <div id="timer-display" class="text-5xl font-black font-mono text-brand-400 bg-slate-950 py-8 rounded-2xl border border-slate-800">${mins}:${secs}</div>
+                    <div class="flex justify-center gap-3">
+                        <button onclick="toggleTimer()" id="timer-toggle-btn" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-6 py-3 rounded-xl text-xs">${state.timerActive ? 'Pause' : 'Start'}</button>
+                        <button onclick="resetTimer()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-3 rounded-xl text-xs">Reset</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ==========================================================================
+           5. INTERACTIVE HELPERS
+           ========================================================================== */
+        function filterSubjects(query) {
+            const q = query.toLowerCase();
+            const filtered = cceaSubjects.filter(s =>
+                s.name.toLowerCase().includes(q) ||
+                s.code.includes(q) ||
+                s.units.some(u => u.name.toLowerCase().includes(q) || u.topics.some(t => t.toLowerCase().includes(q)))
+            );
+            const grid = document.getElementById('subjects-grid');
+            if (grid) grid.innerHTML = renderSubjectCards(filtered);
+        }
+
+        function initStudioListeners() {
+            if (state.activeStudioTab === 'flashcards') loadCurrentCard();
+        }
+
+        function loadCurrentCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit || !unit.flashcards.length) return;
+            const card = unit.flashcards[currentCardIdx];
+            document.getElementById('card-current-idx').innerText = currentCardIdx + 1;
+            document.getElementById('card-total-idx').innerText = unit.flashcards.length;
+            document.getElementById('card-question-text').innerText = card.q;
+            document.getElementById('card-hint-text').innerText = 'Hint: ' + card.hint;
+            document.getElementById('card-answer-text').innerText = card.a;
+            const inner = document.getElementById('flashcard-inner');
+            if (inner && isCardFlipped) {
+                inner.classList.remove('rotate-y-180');
+                isCardFlipped = false;
+            }
+        }
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            if (inner) {
+                isCardFlipped = !isCardFlipped;
+                inner.classList.toggle('rotate-y-180', isCardFlipped);
+            }
+        }
+
+        function nextCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit) return;
+            currentCardIdx = (currentCardIdx + 1) % unit.flashcards.length;
+            loadCurrentCard();
+        }
+
+        function prevCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit) return;
+            currentCardIdx = (currentCardIdx - 1 + unit.flashcards.length) % unit.flashcards.length;
+            loadCurrentCard();
+        }
+
+        function rateCard(type) {
+            if (type === 'easy') {
+                state.xp += 20;
+                saveState();
+            }
+            nextCard();
+        }
+
+        function toggleBlurtModel(btn) {
+            const box = btn.nextElementSibling;
+            if (box) box.classList.toggle('hidden');
+        }
+
+        function renderClozeHTML(text) {
+            return text.replace(/\[(.*?)\]/g, (_, ans) => `<input type="text" data-answer="${encodeURIComponent(ans.trim())}" class="cloze-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-brand-300 font-mono mx-1 focus:outline-none focus:border-brand-500 w-36 text-center" placeholder="[blank]">`);
+        }
+
+        function checkCloze(idx) {
+            const container = document.querySelectorAll('.cloze-sentence')[idx];
+            if (!container) return;
+            let allOk = true;
+            container.querySelectorAll('.cloze-input').forEach(inp => {
+                const expected = decodeURIComponent(inp.dataset.answer).toLowerCase();
+                const ok = inp.value.trim().toLowerCase() === expected;
+                if (!ok) allOk = false;
+                inp.classList.toggle('border-brand-500', ok);
+                inp.classList.toggle('border-rose-500', !ok);
+            });
+            const fb = document.getElementById(`cloze-feedback-${idx}`);
+            if (fb) {
+                fb.className = `text-xs font-semibold ml-2 ${allOk ? 'text-brand-400' : 'text-rose-400'}`;
+                fb.innerText = allOk ? 'Correct! (+10 XP)' : 'Check highlighted blanks';
+            }
+            if (allOk) {
+                state.xp += 10;
+                saveState();
+            }
+        }
+
+        function revealCloze(idx) {
+            const container = document.querySelectorAll('.cloze-sentence')[idx];
+            if (!container) return;
+            container.querySelectorAll('.cloze-input').forEach(inp => {
+                inp.value = decodeURIComponent(inp.dataset.answer);
+                inp.classList.remove('border-rose-500');
+                inp.classList.add('border-brand-500');
+            });
+        }
+
+        function toggleTimer() {
+            state.timerActive = !state.timerActive;
+            const btn = document.getElementById('timer-toggle-btn');
+            if (btn) btn.innerText = state.timerActive ? 'Pause' : 'Start';
+            if (state.timerActive) {
+                state.timerInterval = setInterval(() => {
+                    if (state.timerSeconds > 0) {
+                        state.timerSeconds--;
+                        const disp = document.getElementById('timer-display');
+                        if (disp) {
+                            const m = Math.floor(state.timerSeconds / 60).toString().padStart(2, '0');
+                            const s = (state.timerSeconds % 60).toString().padStart(2, '0');
+                            disp.innerText = `${m}:${s}`;
+                        }
+                    } else {
+                        clearInterval(state.timerInterval);
+                        state.timerActive = false;
+                        state.xp += 50;
+                        saveState();
+                    }
+                }, 1000);
+            } else {
+                clearInterval(state.timerInterval);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(state.timerInterval);
+            state.timerActive = false;
+            state.timerSeconds = 1500;
+            const disp = document.getElementById('timer-display');
+            const btn = document.getElementById('timer-toggle-btn');
+            if (disp) disp.innerText = '25:00';
+            if (btn) btn.innerText = 'Start';
+        }
+
+        window.addEventListener('keydown', e => {
+            if (state.currentView === 'studio' && state.activeStudioTab === 'flashcards') {
+                if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+                else if (e.code === 'ArrowRight') nextCard();
+                else if (e.code === 'ArrowLeft') prevCard();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>
