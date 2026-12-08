@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeUP | Complete CCEA GCSE Revision Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-full flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 px-4 py-3 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="router.navigate('dashboard')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-emerald-400 flex items-center justify-center shadow-lg shadow-brand-600/30">
+                    <i class="fa-solid fa-graduation-cap text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight text-white flex items-center gap-2">
+                        GradeUP <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-0.5 rounded-full border border-brand-500/30 font-semibold">CCEA NI</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Unit-by-Unit Super Summaries &amp; 10-Card Decks</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 ml-auto">
+                <div class="hidden sm:flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <i class="fa-solid fa-fire text-orange-500"></i>
+                    <span id="nav-streak">4 Day Streak</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-xs font-medium">
+                    <i class="fa-solid fa-bolt text-brand-400"></i>
+                    <span id="nav-xp">120 XP</span>
+                </div>
+                <button onclick="router.navigate('timer')" class="bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-indigo-400"></i>
+                    <span class="hidden md:inline">Pomodoro</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6 max-w-7xl w-full mx-auto" id="main-view"></main>
+
+    <!-- Global Footer -->
+    <footer class="bg-slate-900 border-t border-slate-800 text-center py-4 text-xs text-slate-500">
+        GradeUP CCEA Revision Hub &bull; Detailed Super Summaries &bull; 10 Flashcards Per Unit
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           UNIT BUILDER & 10-CARD GUARANTEED GENERATOR
+           ========================================================================== */
+        function ensureTenCards(cards, unitName, keyPoints) {
+            const list = [...cards];
+            let i = 1;
+            while (list.length < 10) {
+                const kp = keyPoints[(list.length) % keyPoints.length] || `Core concept ${i} in ${unitName}`;
+                list.push({
+                    q: `[${unitName} — Checkpoint ${list.length + 1}] State or explain key specification point #${list.length + 1}.`,
+                    a: kp,
+                    hint: `Review ${unitName} summary notes.`
+                });
+                i++;
+            }
+            return list.slice(0, 10);
+        }
+
+        function makeUnit({ id, unitBadge, name, topics, flashcards, overview, definitions = [], formulas = [], commandWords, keyPoints, examPitfalls, recallPrompts, fillBlanks, poemGuide = null }) {
+            return {
+                id,
+                unitBadge,
+                name,
+                topics,
+                flashcards: ensureTenCards(flashcards, name, keyPoints),
+                superSummary: {
+                    overview,
+                    definitions,
+                    formulas,
+                    commandWords,
+                    keyPoints,
+                    examPitfalls,
+                    poemGuide
+                },
+                recallPrompts,
+                fillBlanks
+            };
+        }
+
+        /* ==========================================================================
+           CCEA SUBJECTS & DETAILED UNITS DATABASE
+           ========================================================================== */
+        const cceaSubjects = [
+            {
+                id: 'physics',
+                name: 'Physics',
+                code: '1210',
+                category: 'STEM',
+                icon: 'fa-atom',
+                color: 'from-blue-600 to-indigo-700',
+                units: [
+                    makeUnit({
+                        id: 'phys-waves-em',
+                        unitBadge: 'Unit 2.1–2.2',
+                        name: 'Waves, Sound, Ultrasound, Echoes & Electromagnetic Spectrum',
+                        topics: ['Energy Transfer (No Matter)', 'Transverse vs Longitudinal', 'Wave Definitions & Equations', 'Ultrasound, Sonar, Radar & Echoes', 'Electromagnetic Spectrum'],
+                        overview: 'CCEA Physics Super Summary for Waves and the Electromagnetic Spectrum: waves transfer ENERGY from one point to another WITHOUT transferring matter. Covers transverse and longitudinal waves, wave properties and units, period/frequency/wave speed equations, echo/sonar/radar calculations, and all seven regions of the electromagnetic spectrum.',
+                        definitions: [
+                            { term: 'Crest & Trough', unit: 'Water waves', desc: 'The top of a water wave is called a CREST and the bottom is called a TROUGH.' },
+                            { term: 'Transverse Wave', unit: 'e.g. water, light, radio, micro', desc: 'Particles vibrate perpendicular (at 90°) to the direction in which the wave travels.' },
+                            { term: 'Longitudinal Wave', unit: 'e.g. sound, ultrasound', desc: 'Particles vibrate parallel to the direction in which the wave travels (compressions & rarefactions).' },
+                            { term: 'Amplitude (A)', unit: 'mm, cm, m', desc: 'Maximum displacement of the wave from its undisturbed position.' },
+                            { term: 'Wavelength (λ)', unit: 'mm, cm, m', desc: 'Distance between two consecutive crests or troughs (transverse), or two consecutive compressions or rarefactions (longitudinal).' },
+                            { term: 'Period (T)', unit: 'seconds (s)', desc: 'Time taken for one complete wave to pass a point.' },
+                            { term: 'Frequency (f)', unit: 'hertz (Hz)', desc: 'Number of waves passing a point in one second.' }
+                        ],
+                        formulas: [
+                            'T = 1 / f   and   f = 1 / T',
+                            'Wave Equation:  v = f × λ   (speed = frequency × wavelength)',
+                            'Echo / Speed:  speed = distance / time   (watch out: total distance travelled to reflector and back may be DOUBLE the one-way distance!)'
+                        ],
+                        commandWords: [
+                            'Calculate: Write the formula, substitute values with matching units, and give the unit.',
+                            'Compare (Sonar vs Radar): State wave type, speed difference, and suitability for fast-moving objects.'
+                        ],
+                        keyPoints: [
+                            'Waves transfer ENERGY from one point to another without transferring matter.',
+                            'Uses of ultrasound: foetal scans and detecting flaws in metal (e.g. in planes and in trains).',
+                            'Sonar uses echoes of sound waves to detect objects; not useful for fast-moving objects due to the relatively low speed of sound.',
+                            'Radar uses echoes of electromagnetic waves (normally microwaves) to detect objects; can be used for fast-moving objects due to the speed of light.',
+                            'Echo calculations: use speed = distance / time, but think carefully about how far the sound/ultrasound travels if echoes are involved—distance may be double what you need.',
+                            'All EM waves are transverse, can travel through a vacuum, and travel at the speed of light = 300,000,000 m/s (3 × 10⁸ m/s) in a vacuum.',
+                            'EM Spectrum order (decreasing wavelength, increasing frequency and energy): Radio waves → Microwaves → Infrared waves (IR) → Visible light → Ultraviolet waves (UV) → X-rays → Gamma rays.'
+                        ],
+                        examPitfalls: [
+                            'Forgetting to halve the total echo distance (or double the one-way distance) in sonar/ultrasound echo questions.',
+                            'Saying waves transfer matter instead of energy.',
+                            'Confusing the order of the EM spectrum or forgetting that all EM waves travel at 300,000,000 m/s in a vacuum.'
+                        ],
+                        flashcards: [
+                            { q: 'What do waves transfer from one point to another, and do they transfer matter?', a: 'Waves transfer ENERGY from one point to another WITHOUT transferring matter.', hint: 'Energy vs matter.' },
+                            { q: 'On a water wave, what are the top and bottom points called?', a: 'The top is called a CREST and the bottom is called a TROUGH.', hint: 'Peak and dip.' },
+                            { q: 'Define a transverse wave and give examples.', a: 'Particles vibrate perpendicular to the direction in which the wave travels (e.g. water waves, light waves, radio waves, microwaves).', hint: 'At right angles to wave travel.' },
+                            { q: 'Define a longitudinal wave and give examples.', a: 'Particles vibrate parallel to the direction in which the wave travels (e.g. sound waves, ultrasound waves).', hint: 'Along the direction of travel.' },
+                            { q: 'Define Amplitude (A) and state its units.', a: 'Maximum displacement of the wave from its undisturbed position. Units: mm, cm, m.', hint: 'Height from equilibrium.' },
+                            { q: 'Define Wavelength (λ) and state its units.', a: 'Distance between two consecutive crests/troughs (transverse) or compressions/rarefactions (longitudinal). Units: mm, cm, m.', hint: 'One full wave length.' },
+                            { q: 'Define Period (T) and Frequency (f), and state their linking formulas.', a: 'Period (T, in s) is time for one complete wave to pass a point; Frequency (f, in Hz) is waves passing a point per second. T = 1/f and f = 1/T.', hint: 'Reciprocals of each other.' },
+                            { q: 'State the wave equation and what each symbol means.', a: 'v = f × λ (wave speed in m/s = frequency in Hz × wavelength in m).', hint: 'Speed equals frequency times wavelength.' },
+                            { q: 'Compare Sonar and Radar, and state uses of ultrasound.', a: 'Sonar uses sound echoes (not for fast objects due to slow sound speed). Radar uses EM wave echoes, usually microwaves (can track fast objects at speed of light). Ultrasound is used for foetal scans and detecting metal flaws (in planes & trains).', hint: 'Sound echoes vs EM echoes.' },
+                            { q: 'List the 7 EM spectrum waves in order of decreasing wavelength (increasing frequency & energy) and state their vacuum speed.', a: 'Radio waves, Microwaves, Infrared (IR), Visible light, Ultraviolet (UV), X-rays, Gamma rays. All are transverse and travel at 300,000,000 m/s in a vacuum.', hint: '300,000,000 m/s.' }
+                        ],
+                        recallPrompts: [
+                            'Write out all 7 EM waves in order from longest to shortest wavelength and state their speed in a vacuum.',
+                            'Explain why sonar is not useful for fast-moving objects whereas radar can be used, and remind yourself how echo distances work.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Waves transfer [energy] from one point to another; the top of a water wave is a [crest] and the bottom is a [trough].' },
+                            { text: 'All EM waves are [transverse], can travel through a [vacuum], and travel at [300,000,000] m/s in a vacuum.' },
+                            { text: 'The wave equation is v = [f] × [λ], and frequency relates to period by f = 1 / [T].' }
+                        ]
+                    }),
+                    makeUnit({
+                        id: 'phys-motion-forces',
+                        unitBadge: 'Unit 1.1–1.2',
+                        name: 'Motion, Forces, Moments, Density & Energy',
+                        topics: ['Speed, Velocity & Acceleration', 'Newton’s Laws & Hooke’s Law', 'Moments & Density', 'Work, Power & Efficiency'],
+                        overview: 'CCEA Physics Unit 1 Super Summary covering scalar/vector quantities, motion graphs, Newton’s laws, Hooke’s law, moments, density, and energy/power/efficiency.',
+                        definitions: [
+                            { term: 'Acceleration (a)', unit: 'm/s²', desc: 'Rate of change of velocity: a = (v - u) / t.' },
+                            { term: 'Moment', unit: 'Nm', desc: 'Turning effect of a force: Moment = Force × perpendicular distance from pivot.' },
+                            { term: 'Density (ρ)', unit: 'kg/m³ or g/cm³', desc: 'Mass per unit volume: ρ = m / V.' }
+                        ],
+                        formulas: [
+                            'a = (v - u) / t',
+                            'F = m × a   and   W = m × g',
+                            'Moment = F × d (perpendicular)',
+                            'Density ρ = m / V',
+                            'KE = ½mv²,  GPE = mgh,  Work = F × d,  Power = E / t'
+                        ],
+                        commandWords: [
+                            'Calculate: Show formula, substitution, and units.',
+                            'State: Give exact laws/definitions clearly.'
+                        ],
+                        keyPoints: [
+                            'Gradient of distance-time graph = speed; gradient of velocity-time graph = acceleration; area under v-t graph = distance.',
+                            'Hooke’s law: extension is directly proportional to stretching force up to the limit of proportionality.',
+                            'Principle of moments: in equilibrium, sum of clockwise moments = sum of anticlockwise moments.'
+                        ],
+                        examPitfalls: [
+                            'Forgetting to convert cm to m or g to kg before substituting into standard formulas.',
+                            'Squaring the whole expression instead of only velocity v in KE = ½mv².'
+                        ],
+                        flashcards: [
+                            { q: 'What does the gradient of a distance-time graph represent?', a: 'Speed (m/s). A horizontal line shows the object is stationary.', hint: 'Distance / time.' },
+                            { q: 'What does the gradient and area under a velocity-time graph represent?', a: 'Gradient = acceleration (m/s²); Area underneath = distance travelled (m).', hint: 'Slope vs area.' },
+                            { q: 'State Newton’s First Law of Motion.', a: 'An object remains at rest or moves at constant velocity unless acted on by a resultant force.', hint: 'Balanced forces = no change in velocity.' },
+                            { q: 'State Newton’s Second Law equation.', a: 'F = m × a (Resultant force in N = mass in kg × acceleration in m/s²).', hint: 'Force = mass × acceleration.' },
+                            { q: 'State Hooke’s Law.', a: 'Extension is directly proportional to stretching force up to the limit of proportionality.', hint: 'Linear stretching region.' },
+                            { q: 'State the Principle of Moments.', a: 'For an object in equilibrium, total clockwise moment = total anticlockwise moment about the pivot.', hint: 'Clockwise = anticlockwise.' },
+                            { q: 'State the density formula and its units.', a: 'Density = Mass / Volume (kg/m³ or g/cm³).', hint: 'Mass divided by volume.' },
+                            { q: 'State the Kinetic Energy and GPE formulas.', a: 'KE = ½mv² and GPE = mgh.', hint: 'Half m v squared; m g h.' },
+                            { q: 'State the formulas for Work Done and Power.', a: 'Work done = Force × distance (J); Power = Energy / time (W).', hint: 'Watts = Joules per second.' },
+                            { q: 'How is percentage efficiency calculated?', a: 'Efficiency (%) = (Useful energy output / Total energy input) × 100.', hint: 'Useful / total × 100.' }
+                        ],
+                        recallPrompts: [
+                            'Write down the equations for acceleration, force, moment, density, kinetic energy, and power.',
+                            'Explain how to find the density of an irregular solid.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Density equals [mass] divided by [volume], and power equals [energy] divided by time.' }
+                        ]
+                    }),
+                    makeUnit({
+                        id: 'phys-electricity',
+                        unitBadge: 'Unit 2.3',
+                        name: 'Electricity, Circuits, Ohm’s Law & Mains Safety',
+                        topics: ['Charge, Current & Voltage', 'Series & Parallel Circuits', 'I-V Graphs & Resistance', 'Electrical Power & 3-Pin Plug'],
+                        overview: 'CCEA Physics Unit 2 Electricity Super Summary covering current, potential difference, resistance, series and parallel circuits, I-V characteristics, electrical power, and domestic safety.',
+                        definitions: [
+                            { term: 'Current (I)', unit: 'Amperes (A)', desc: 'Rate of flow of charge: I = Q / t (Q = I × t).' },
+                            { term: 'Potential Difference (V)', unit: 'Volts (V)', desc: 'Energy transferred per unit charge.' },
+                            { term: 'Resistance (R)', unit: 'Ohms (Ω)', desc: 'Opposition to current flow: R = V / I.' }
+                        ],
+                        formulas: [
+                            'Q = I × t',
+                            'V = I × R',
+                            'P = I × V   and   E = P × t'
+                        ],
+                        commandWords: [
+                            'Explain: Give clear cause-and-effect reasoning.',
+                            'Calculate: Show steps and units.'
+                        ],
+                        keyPoints: [
+                            'In series: current is the same everywhere; potential difference splits. In parallel: potential difference is the same across branches; current splits.',
+                            'Filament lamp resistance rises with temperature due to increased ion vibrations and electron collisions.',
+                            '3-pin plug: Brown = Live (230 V), Blue = Neutral (0 V), Green/Yellow = Earth (safety).'
+                        ],
+                        examPitfalls: [
+                            'Putting an ammeter in parallel or voltmeter in series.',
+                            'Forgetting to convert time into seconds when using Q = I × t or E = P × t.'
+                        ],
+                        flashcards: [
+                            { q: 'Define electric current and state Q = I × t.', a: 'Current is the rate of flow of charge. Charge (C) = Current (A) × time (s).', hint: 'Amps, Coulombs, seconds.' },
+                            { q: 'State Ohm’s Law formula.', a: 'V = I × R (Voltage in V = Current in A × Resistance in Ω).', hint: 'V = IR.' },
+                            { q: 'How does current behave in a series circuit vs a parallel circuit?', a: 'Series: same current everywhere. Parallel: current splits across branches.', hint: 'Splits in parallel.' },
+                            { q: 'How does voltage behave in a series circuit vs a parallel circuit?', a: 'Series: shared between components. Parallel: same across each parallel branch.', hint: 'Same in parallel.' },
+                            { q: 'Why does a filament bulb’s resistance increase as it gets hotter?', a: 'Higher temperature causes metal ions to vibrate more, increasing collisions with electrons.', hint: 'More collisions.' },
+                            { q: 'What does a diode do to current?', a: 'Allows current to flow in one direction only.', hint: 'One-way valve.' },
+                            { q: 'State the electrical power formula.', a: 'P = I × V (Power in Watts = Current in Amps × Voltage in Volts).', hint: 'Power = IV.' },
+                            { q: 'Identify the three wires in a UK plug and their colours.', a: 'Live = Brown (230 V), Neutral = Blue (0 V), Earth = Green/Yellow.', hint: 'Brown, Blue, Green/Yellow.' },
+                            { q: 'How does a fuse protect a circuit?', a: 'Melts and breaks the circuit if current exceeds its rating.', hint: 'Weak link that melts.' },
+                            { q: 'Why do double-insulated appliances not need an earth wire?', a: 'Their outer casing is made of insulating material so the live wire cannot make the casing live.', hint: 'Insulated casing.' }
+                        ],
+                        recallPrompts: [
+                            'Compare series and parallel circuits for current, voltage, and resistance.',
+                            'Explain how the earth wire and fuse work together during a fault.'
+                        ],
+                        fillBlanks: [
+                            { text: 'In a UK plug, the [brown] wire is live, [blue] is neutral, and [green/yellow] is earth.' }
+                        ]
+                    })
+                ]
+            },
+            {
+                id: 'english-lit',
+                name: 'English Literature',
+                code: '5110',
+                category: 'Humanities & Languages',
+                icon: 'fa-book-open',
+                color: 'from-purple-600 to-indigo-800',
+                units: [
+                    makeUnit({
+                        id: 'englit-poetry',
+                        unitBadge: 'Unit 2.2',
+                        name: 'Poetry Anthology & How to Annotate Poems',
+                        topics: ['Annotation Method (SMILED)', 'Bayonet Charge (Ted Hughes)', 'Exposure (Wilfred Owen)', 'Comparative Essay Technique'],
+                        overview: 'CCEA English Literature Poetry Super Summary: how to annotate unseen and anthology poems step by step, plus key analysis of war/conflict poetry including Hughes’s Bayonet Charge and Owen’s Exposure.',
+                        definitions: [
+                            { term: 'Enjambment', unit: 'Structure', desc: 'Sentence/clause runs over a line break without end punctuation, creating pace, flow, or urgency.' },
+                            { term: 'Caesura', unit: 'Structure', desc: 'Mid-line pause marked by punctuation (full stop, dash, colon), creating abruptness, shock, or hesitation.' },
+                            { term: 'Pararhyme', unit: 'Sound', desc: 'Near/half-rhyme sharing consonant sounds with different vowels (e.g. "knive us / nervous"), creating unresolved tension.' }
+                        ],
+                        formulas: [
+                            'Annotation Steps: Title & Ending → Semantic Fields → Imagery & Word Choice → Structure & Rhythm → Effect on Reader',
+                            'Paragraph Structure: Point + Quote + Device/Word Zoom + Effect + Link to Poem B'
+                        ],
+                        commandWords: [
+                            'Compare and contrast: Analyse both poems side by side in every paragraph using comparative links.',
+                            'Explore how: Examine language, imagery, and structure with exact quotations.'
+                        ],
+                        keyPoints: [
+                            'Always annotate connotations of single words and explain how structure reinforces meaning.',
+                            'In Bayonet Charge, Hughes opens in media res ("Suddenly he awoke and was running – raw") to plunge the reader into panic and duty vs instinct.',
+                            'In Exposure, Owen uses repetition of "But nothing happens" to show the bleak psychological toll of freezing trench warfare.'
+                        ],
+                        examPitfalls: [
+                            'Listing poetic techniques without explaining their effect.',
+                            'Writing about Poem 1 first and Poem 2 separately instead of comparing throughout.'
+                        ],
+                        poemGuide: {
+                            poemTitle: 'Annotation Guide: Exposure (Wilfred Owen) & Bayonet Charge (Ted Hughes)',
+                            lines: [
+                                {
+                                    verse: '“Our brains ache, in the merciless iced east winds that knive us...”',
+                                    annotation: 'Personification ("merciless", "knive") turns the weather into a lethal attacker; sibilance ("merciless iced east winds") mimics biting wind.'
+                                },
+                                {
+                                    verse: '“But nothing happens.”',
+                                    annotation: 'Short, stark anti-climactic line after longer lines; undercuts expectations of action and stresses trench monotony and cold.'
+                                },
+                                {
+                                    verse: '“Suddenly he awoke and was running – raw”',
+                                    annotation: 'In media res opening with "Suddenly" creates immediate urgency; "raw" suggests both raw recruit inexperience and exposed nerves.'
+                                }
+                            ]
+                        },
+                        flashcards: [
+                            { q: 'What is the first thing to look at when annotating a poem?', a: 'The title and final line, to identify the focus, tone, and whether the ending resolves or shifts the poem.', hint: 'Start and end.' },
+                            { q: 'Define enjambment and its typical effect.', a: 'A sentence continuing across a line break without punctuation; can create momentum, urgency, or breathless movement.', hint: 'Run-on line.' },
+                            { q: 'Define caesura and its typical effect.', a: 'A pause inside a line created by punctuation; can create shock, hesitation, or a sharp break in tone.', hint: 'Mid-line break.' },
+                            { q: 'What is pararhyme and how does Wilfred Owen use it in Exposure?', a: 'Half-rhyme with matching consonants and changing vowels; creates a hollow, unsettled mood.', hint: 'Imperfect rhyme.' },
+                            { q: 'How does Bayonet Charge begin?', a: 'In media res ("Suddenly he awoke and was running – raw"), dropping the reader straight into action.', hint: 'In the middle of action.' },
+                            { q: 'What internal conflict is central to Bayonet Charge?', a: 'The clash between instinctive survival/fear and external duty/patriotism.', hint: 'Instinct vs duty.' },
+                            { q: 'What is the main threat in Owen’s Exposure?', a: 'Extreme freezing weather and waiting/boredom, alongside enemy fire.', hint: 'Cold and waiting.' },
+                            { q: 'What does "But nothing happens" achieve in Exposure?', a: 'Creates anti-climax and highlights the agonising wait in the trenches.', hint: 'Repeated refrain.' },
+                            { q: 'What is a semantic field?', a: 'A group of words linked by a shared theme or topic (e.g. cold, religion, warfare).', hint: 'Thematic word cluster.' },
+                            { q: 'How should you structure a comparative poetry paragraph?', a: 'Make a comparative point, embed quotes from both poems, analyse language/structure, and explain the effect.', hint: 'Integrate both poems.' }
+                        ],
+                        recallPrompts: [
+                            'Annotate three features in "Our brains ache, in the merciless iced east winds that knive us..."',
+                            'List the key steps for annotating an unseen poem under exam conditions.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Running a sentence across a line break without punctuation is called [enjambment], while a mid-line pause is a [caesura].' }
+                        ]
+                    }),
+                    makeUnit({
+                        id: 'englit-inspector',
+                        unitBadge: 'Unit 1.2',
+                        name: 'Play: An Inspector Calls (J.B. Priestley)',
+                        topics: ['Birling & Mrs Birling', 'Sheila & Eric', 'Inspector Goole', 'Dramatic Irony & Stage Directions'],
+                        overview: 'CCEA English Literature Drama Super Summary for An Inspector Calls: Priestley’s 1945 play set in 1912, examining social responsibility, class, gender, and dramatic craft.',
+                        definitions: [
+                            { term: 'Dramatic Irony', unit: 'Dramatic device', desc: 'Audience knows something a character does not—such as 1912 predictions of no war or an "unsinkable" Titanic.' },
+                            { term: 'Stage Directions', unit: 'Dramatic craft', desc: 'Priestley’s instructions on lighting, setting, entrances, and tone that shape characterisation and mood.' }
+                        ],
+                        formulas: [
+                            'Essay Focus: Character/Theme + Priestley’s Message + Quotes + Stage Directions/Language + 1912/1945 Context'
+                        ],
+                        commandWords: [
+                            'Explore how Priestley presents...: Analyse methods (dialogue, stage directions, structure) and context.'
+                        ],
+                        keyPoints: [
+                            'Set in 1912 before WWI and the Titanic sinking, written in 1945 after two World Wars to promote collective responsibility.',
+                            'Lighting shifts from "pink and intimate" to "brighter and harder" when Inspector Goole enters.',
+                            'Sheila and Eric accept responsibility and change; Arthur and Sybil resist accountability.'
+                        ],
+                        examPitfalls: [
+                            'Treating characters as real people instead of dramatic creations used by Priestley.',
+                            'Ignoring stage directions and structural twists.'
+                        ],
+                        poemGuide: {
+                            poemTitle: 'Key Scene & Stage Direction Notes: An Inspector Calls',
+                            lines: [
+                                {
+                                    verse: 'Stage Direction (Act 1): Lighting changes from “pink and intimate” to “brighter and harder”.',
+                                    annotation: 'Symbolises the shift from comfortable capitalist illusion to harsh moral scrutiny when Inspector Goole arrives.'
+                                },
+                                {
+                                    verse: '“We don’t live alone. We are members of one body. We are responsible for each other.”',
+                                    annotation: 'Inspector Goole’s central socialist message linking human solidarity to moral duty.'
+                                }
+                            ]
+                        },
+                        flashcards: [
+                            { q: 'When was An Inspector Calls set and when was it written?', a: 'Set in 1912; written and first performed in 1945.', hint: 'Edwardian setting, post-WWII message.' },
+                            { q: 'Why does Priestley use dramatic irony in Mr Birling’s Act 1 speeches?', a: 'Birling claims the Titanic is "unsinkable" and war is impossible; the audience knows both happened, undermining him.', hint: 'Audience hindsight.' },
+                            { q: 'What does the lighting shift on the Inspector’s arrival suggest?', a: 'Moves from cosy self-delusion ("pink and intimate") to sharp truth and interrogation ("brighter and harder").', hint: 'Act 1 lighting change.' },
+                            { q: 'How does Sheila respond to Eva Smith’s story compared to her parents?', a: 'Sheila feels genuine guilt and empathy; Arthur and Sybil prioritise status and avoiding scandal.', hint: 'Generational divide.' },
+                            { q: 'What role does Eva Smith / Daisy Renton play?', a: 'Represents vulnerable working-class people affected by upper/middle-class decisions.', hint: 'Voice of the exploited.' },
+                            { q: 'What does Eric’s behaviour reveal about power and privilege?', a: 'Shows how privilege and alcohol lead to abuse of power before he takes responsibility.', hint: 'Act 3 confession.' },
+                            { q: 'How does Mrs Birling act as an obstacle to the Inspector?', a: 'Uses her charity committee position and prejudice to refuse Eva help and blame the father.', hint: 'Hypocrisy and class bias.' },
+                            { q: 'What does the Inspector warn will happen if people do not learn responsibility?', a: 'Taught in "fire and blood and anguish" (alluding to WWI and WWII).', hint: 'Act 3 prophecy.' },
+                            { q: 'Why is the final phone call significant?', a: 'Reveals a real inspector is coming about a girl who just died, making the Birlings face reality again.', hint: 'Cyclical ending.' },
+                            { q: 'What is Priestley’s overarching message?', a: 'Individuals are responsible for one another within society.', hint: 'Collective responsibility.' }
+                        ],
+                        recallPrompts: [
+                            'Explain how Priestley contrasts the older and younger Birlings.',
+                            'Analyse two key quotes from Inspector Goole in Act 3.'
+                        ],
+                        fillBlanks: [
+                            { text: 'The play is set in [1912] and written in [1945], with lighting shifting to [brighter and harder] when the Inspector arrives.' }
+                        ]
+                    })
+                ]
+            },
+            {
+                id: 'history',
+                name: 'History',
+                code: '4010',
+                category: 'Humanities & Languages',
+                icon: 'fa-landmark',
+                color: 'from-amber-500 to-orange-600',
+                units: [
+                    makeUnit({
+                        id: 'hist-germany-ni',
+                        unitBadge: 'Units 1 & 2',
+                        name: 'Nazi Germany (1933–45) & Northern Ireland (1965–98)',
+                        topics: ['Reichstag Fire & Enabling Act', 'Nazi Control & Youth', 'NICRA, Internment & Bloody Sunday', 'Sunningdale & Good Friday Agreement'],
+                        overview: 'CCEA History Super Summary covering key dates, events, and political turning points in Nazi Germany and Northern Ireland.',
+                        definitions: [
+                            { term: 'Enabling Act (March 1933)', unit: 'Germany', desc: 'Allowed Hitler to pass laws without the Reichstag, establishing legal dictatorship.' },
+                            { term: 'Internment (August 1971)', unit: 'Northern Ireland', desc: 'Imprisonment without trial, heavily impacting the Nationalist community.' },
+                            { term: 'Good Friday Agreement (10 April 1998)', unit: 'Northern Ireland', desc: 'Peace agreement establishing power-sharing, consent principle, and decommissioning.' }
+                        ],
+                        formulas: [
+                            'Key Timeline: 1919 Versailles → 1933 Enabling Act → 1938 Kristallnacht | 1967 NICRA → 1972 Bloody Sunday → 1998 Good Friday Agreement'
+                        ],
+                        commandWords: [
+                            'Explain why: Give linked causes and historical impact.',
+                            'Source utility/reliability: Assess provenance (who, when, why) plus contextual knowledge.'
+                        ],
+                        keyPoints: [
+                            'Reichstag Fire (Feb 1933) and Enabling Act (March 1933) cemented Nazi power.',
+                            'Night of the Long Knives (June 1934) removed SA leadership; Kristallnacht (Nov 1938) escalated anti-Jewish violence.',
+                            'NICRA formed in 1967; Direct Rule began in March 1972 after Bloody Sunday; Good Friday Agreement signed 10 April 1998.'
+                        ],
+                        examPitfalls: [
+                            'Mixing up dates of agreements (Sunningdale 1973, Anglo-Irish 1985, Good Friday 1998).',
+                            'Evaluating sources without checking author, date, and purpose.'
+                        ],
+                        flashcards: [
+                            { q: 'When was the Treaty of Versailles signed and what was Article 231?', a: '28 June 1919; Article 231 was the War Guilt Clause blaming Germany for WWI.', hint: 'Post-WWI treaty.' },
+                            { q: 'What did the Enabling Act (March 1933) do?', a: 'Gave Hitler power to make laws without the Reichstag.', hint: 'Dictatorial law-making.' },
+                            { q: 'What was the Night of the Long Knives (June 1934)?', a: 'Purge of SA leaders (including Ernst Röhm) to secure army support.', hint: 'June 1934 purge.' },
+                            { q: 'What happened during Kristallnacht (November 1938)?', a: 'Widespread Nazi attacks on Jewish shops, homes, and synagogues and mass arrests.', hint: 'Night of Broken Glass.' },
+                            { q: 'How did the Nazis target youth?', a: 'Hitler Youth, League of German Maidens, and curriculum control.', hint: 'Youth indoctrination.' },
+                            { q: 'When was NICRA formed and what did it campaign for?', a: '1967; campaigned against discrimination in housing, jobs, and voting.', hint: 'Civil rights in NI.' },
+                            { q: 'When was Internment introduced in Northern Ireland?', a: 'August 1971.', hint: 'Imprisonment without trial.' },
+                            { q: 'When was Bloody Sunday and what followed in March 1972?', a: '30 January 1972 in Derry; Direct Rule from Westminster followed in March 1972.', hint: 'Suspension of Stormont.' },
+                            { q: 'Why did the Sunningdale Agreement collapse in May 1974?', a: 'Opposition including the Ulster Workers’ Council strike brought it down.', hint: '1974 strike.' },
+                            { q: 'When was the Good Friday Agreement signed?', a: '10 April 1998.', hint: '1998 peace accord.' }
+                        ],
+                        recallPrompts: [
+                            'List five key dates in Northern Ireland history between 1967 and 1998.',
+                            'Explain how Hitler moved from Chancellor in 1933 to Führer in 1934.'
+                        ],
+                        fillBlanks: [
+                            { text: 'The [Enabling Act] was passed in March [1933], and the Good Friday Agreement was signed on [10 April 1998].' }
+                        ]
+                    })
+                ]
+            },
+            {
+                id: 'mathematics',
+                name: 'Mathematics',
+                code: '2210',
+                category: 'STEM',
+                icon: 'fa-square-root-variable',
+                color: 'from-emerald-600 to-teal-700',
+                units: [
+                    makeUnit({
+                        id: 'math-core',
+                        unitBadge: 'Units M1–M8',
+                        name: 'Algebra, Quadratics, Trigonometry & Circle Theorems',
+                        topics: ['Quadratic Formula', 'Sine & Cosine Rules', 'Circle Theorems', 'Straight Lines & Indices'],
+                        overview: 'CCEA GCSE Mathematics Super Summary covering essential algebra, right/non-right-angled trigonometry, circle theorems, and coordinate geometry.',
+                        definitions: [
+                            { term: 'Gradient (m)', unit: 'Ratio', desc: 'Change in y divided by change in x: (y₂ - y₁) / (x₂ - x₁).' },
+                            { term: 'Cyclic Quadrilateral', unit: 'Geometry', desc: 'Four-sided shape with all four vertices on the circle circumference; opposite angles sum to 180°.' }
+                        ],
+                        formulas: [
+                            'Quadratic formula: x = (-b ± √(b² - 4ac)) / (2a)',
+                            'Sine rule: a / sin A = b / sin B = c / sin C',
+                            'Cosine rule: a² = b² + c² - 2bc cos A',
+                            'Triangle area: ½ab sin C'
+                        ],
+                        commandWords: [
+                            'Show that: Write every algebraic or geometric step clearly.',
+                            'Give reasons: State exact geometric rules (e.g. angles in a semicircle = 90°).'
+                        ],
+                        keyPoints: [
+                            'Parallel lines have equal gradients; perpendicular lines have gradients multiplying to -1.',
+                            'Angle at the centre is twice the angle at the circumference subtended by the same arc.',
+                            'Angle in a semicircle is 90°; tangent meets radius at 90°.'
+                        ],
+                        examPitfalls: [
+                            'Forgetting ± in square roots or negative signs in substitution.',
+                            'Calculator in radians instead of degrees.'
+                        ],
+                        flashcards: [
+                            { q: 'State the quadratic formula.', a: 'x = (-b ± √(b² - 4ac)) / (2a).', hint: 'Solves ax² + bx + c = 0.' },
+                            { q: 'State the Sine Rule.', a: 'a / sin A = b / sin B = c / sin C.', hint: 'Side over sine of opposite angle.' },
+                            { q: 'State the Cosine Rule for a side.', a: 'a² = b² + c² - 2bc cos A.', hint: 'Two sides and included angle.' },
+                            { q: 'State the area of a triangle formula using sine.', a: 'Area = ½ab sin C.', hint: 'Half ab sine C.' },
+                            { q: 'What is the angle in a semicircle?', a: '90°.', hint: 'Diameter subtends right angle.' },
+                            { q: 'What is the relationship between angle at centre and circumference?', a: 'Angle at the centre is twice the angle at the circumference (same arc).', hint: 'Double at centre.' },
+                            { q: 'What do opposite angles in a cyclic quadrilateral add to?', a: '180°.', hint: 'Supplementary opposite angles.' },
+                            { q: 'At what angle does a tangent meet a radius?', a: '90°.', hint: 'Perpendicular at point of contact.' },
+                            { q: 'What is true about the gradients of perpendicular lines?', a: 'm₁ × m₂ = -1 (negative reciprocals).', hint: 'Product is -1.' },
+                            { q: 'State the index law for x⁻ⁿ.', a: 'x⁻ⁿ = 1 / xⁿ.', hint: 'Reciprocal.' }
+                        ],
+                        recallPrompts: [
+                            'Write down the quadratic formula, sine rule, cosine rule, and area = ½ab sin C.',
+                            'State four circle theorems with exact wording.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Opposite angles in a cyclic quadrilateral sum to [180]°, and a tangent meets a radius at [90]°.' }
+                        ]
+                    })
+                ]
+            },
+            {
+                id: 'spanish',
+                name: 'Spanish',
+                code: '5750',
+                category: 'Humanities & Languages',
+                icon: 'fa-comments',
+                color: 'from-rose-500 to-pink-600',
+                units: [
+                    makeUnit({
+                        id: 'span-core',
+                        unitBadge: 'Contexts 1–3',
+                        name: 'Spanish Vocabulary, Tenses, Opinions & Translation',
+                        topics: ['Relationships & Lifestyle', 'Environment & Holidays', 'Preterite, Imperfect & Future', 'Opinion & Subjunctive Phrases'],
+                        overview: 'CCEA GCSE Spanish Super Summary covering core vocabulary, multi-tense accuracy, justified opinions, and translation techniques.',
+                        definitions: [
+                            { term: 'Preterite vs Imperfect', unit: 'Past tenses', desc: 'Preterite = completed past actions (fui, comí); Imperfect = ongoing/repeated past or descriptions (era, tenía, hacía).' },
+                            { term: 'Impersonal Obligation', unit: 'Grammar', desc: 'Hay que + infinitive / Se debe + infinitive ("one must / we must...").' }
+                        ],
+                        formulas: [
+                            '3-Tense Combo: Fui (past) + Voy / Juego (present) + Voy a ir / Iría (future/conditional)',
+                            'Opinion + Reason: Pienso que... porque / ya que...'
+                        ],
+                        commandWords: [
+                            'Traduce: Translate accurately into English or Spanish.',
+                            'Escribe: Use varied vocabulary, connectives, and multiple tenses.'
+                        ],
+                        keyPoints: [
+                            'Key vocab: me llevo bien con (I get on well with), el medio ambiente (environment), la contaminación (pollution).',
+                            'Use "solía + infinitive" for "I used to..." and "si tuviera..., viajaría..." for "If I had..., I would travel...".',
+                            'Check adjective gender/number agreement and accent marks.'
+                        ],
+                        examPitfalls: [
+                            'Translating age with "soy" instead of "tener" ("tengo quince años").',
+                            'Forgetting accents on preterite endings (habló, comió).'
+                        ],
+                        flashcards: [
+                            { q: 'Translate: "Me llevo bien con mi familia."', a: 'I get on well with my family.', hint: 'Llevarse bien.' },
+                            { q: 'Translate: "El año pasado fui a España."', a: 'Last year I went to Spain.', hint: 'Preterite of ir.' },
+                            { q: 'Translate: "el medio ambiente" and "la contaminación".', a: 'The environment; pollution.', hint: 'Environment vocab.' },
+                            { q: 'How do you say "We must recycle" using "hay que"?', a: 'Hay que reciclar.', hint: 'Hay que + infinitive.' },
+                            { q: 'Translate: "Si tuviera más dinero, viajaría por el mundo."', a: 'If I had more money, I would travel around the world.', hint: 'Conditional hypothetical.' },
+                            { q: 'How do you say "I used to play football" using "solía"?', a: 'Solía jugar al fútbol.', hint: 'Solía + infinitive.' },
+                            { q: 'Give three strong opinion phrases in Spanish.', a: 'A mi juicio (In my opinion), Diría que (I would say that), Me parece que (It seems to me that).', hint: 'Opinion starters.' },
+                            { q: 'Give two reason connectives in Spanish.', a: 'Porque, ya que, puesto que (because / since).', hint: 'Justifying opinions.' },
+                            { q: 'Translate: "Hace buen tiempo" vs "Hacía sol".', a: 'The weather is good (present); It was sunny (imperfect).', hint: 'Weather expressions.' },
+                            { q: 'How do you say "I would like" in Spanish?', a: 'Me gustaría / Querría.', hint: 'Conditional polite wish.' }
+                        ],
+                        recallPrompts: [
+                            'Write four sentences in Spanish using past, present, and future/conditional tenses.',
+                            'List six key vocabulary words/phrases for environment and holidays.'
+                        ],
+                        fillBlanks: [
+                            { text: 'El año pasado [fui] a España, y para proteger [el medio ambiente] hay que [reciclar].' }
+                        ]
+                    })
+                ]
+            },
+            {
+                id: 'biology',
+                name: 'Biology',
+                code: '1010',
+                category: 'STEM',
+                icon: 'fa-dna',
+                color: 'from-emerald-500 to-green-700',
+                units: [
+                    makeUnit({
+                        id: 'bio-core',
+                        unitBadge: 'Units 1–2',
+                        name: 'Cells, Osmosis, Enzymes, Photosynthesis & Genetics',
+                        topics: ['Osmosis & Diffusion', 'Enzymes & Denaturation', 'Photosynthesis & Respiration', 'DNA, Mitosis & Meiosis'],
+                        overview: 'CCEA Biology Super Summary covering cell transport, enzyme activity, photosynthesis/respiration, and genetics.',
+                        definitions: [
+                            { term: 'Osmosis', unit: 'Transport', desc: 'Net movement of water molecules from higher to lower water potential across a partially permeable membrane.' },
+                            { term: 'Denaturation', unit: 'Enzymes', desc: 'Change in shape of an enzyme’s active site (e.g. high temp/extreme pH) so substrate no longer fits.' }
+                        ],
+                        formulas: [
+                            'Magnification = Image size / Actual size',
+                            'Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light & chlorophyll)',
+                            'DNA base pairing: A–T and C–G'
+                        ],
+                        commandWords: [
+                            'Explain: Use precise biological terms and cause-effect links.',
+                            'Compare: Give similarities and differences.'
+                        ],
+                        keyPoints: [
+                            '1 mm = 1,000 µm; active transport uses energy (ATP) against a concentration gradient.',
+                            'Mitosis gives 2 identical diploid cells; meiosis gives 4 genetically different haploid gametes.',
+                            'Plant cells have cell wall, chloroplasts, and permanent vacuole.'
+                        ],
+                        examPitfalls: [
+                            'Saying enzymes "die" instead of denaturing.',
+                            'Omitting water potential or membrane in osmosis definitions.'
+                        ],
+                        flashcards: [
+                            { q: 'Define osmosis.', a: 'Net movement of water molecules from higher to lower water potential through a partially permeable membrane.', hint: 'Water potential.' },
+                            { q: 'What happens when an enzyme is denatured?', a: 'Active site changes shape so the substrate can no longer bind.', hint: 'Active site shape changes.' },
+                            { q: 'State the magnification formula.', a: 'Magnification = Image size / Actual size.', hint: 'Keep units consistent.' },
+                            { q: 'State the word/symbol equation for photosynthesis.', a: 'Carbon dioxide + water → glucose + oxygen (6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂).', hint: 'Requires light and chlorophyll.' },
+                            { q: 'What is active transport?', a: 'Movement of substances against a concentration gradient requiring energy.', hint: 'Uses energy.' },
+                            { q: 'Compare mitosis and meiosis.', a: 'Mitosis: 2 identical diploid cells. Meiosis: 4 varied haploid gametes.', hint: 'Growth vs gametes.' },
+                            { q: 'State DNA base pairing rules.', a: 'Adenine pairs with Thymine (A–T); Cytosine pairs with Guanine (C–G).', hint: 'A-T, C-G.' },
+                            { q: 'Name three structures found in plant cells but not animal cells.', a: 'Cell wall, chloroplasts, permanent vacuole.', hint: 'Plant cell extras.' },
+                            { q: 'Define homozygous.', a: 'Having two identical alleles for a particular gene.', hint: 'e.g. BB or bb.' },
+                            { q: 'What is the role of chlorophyll?', a: 'Absorbs light energy for photosynthesis.', hint: 'Green pigment in chloroplasts.' }
+                        ],
+                        recallPrompts: [
+                            'Explain why a plant cell becomes turgid in pure water.',
+                            'Contrast mitosis and meiosis in two clear points.'
+                        ],
+                        fillBlanks: [
+                            { text: 'In DNA, [adenine] pairs with [thymine] and [cytosine] pairs with guanine.' }
+                        ]
+                    })
+                ]
+            },
+            {
+                id: 'chemistry',
+                name: 'Chemistry',
+                code: '1110',
+                category: 'STEM',
+                icon: 'fa-flask',
+                color: 'from-cyan-600 to-blue-700',
+                units: [
+                    makeUnit({
+                        id: 'chem-core',
+                        unitBadge: 'Units 1–2',
+                        name: 'Atomic Structure, Bonding, Moles, Acids & Electrolysis',
+                        topics: ['Isotopes & Periodic Table', 'Ionic & Covalent Bonding', 'Moles & Titration', 'Acids, Salts & Electrolysis'],
+                        overview: 'CCEA Chemistry Super Summary covering atomic structure, bonding, quantitative moles, acids/salts, and electrolysis.',
+                        definitions: [
+                            { term: 'Isotopes', unit: 'Atoms', desc: 'Atoms of the same element with the same number of protons but different numbers of neutrons.' },
+                            { term: 'Electrolysis', unit: 'Electrochemistry', desc: 'Decomposition of an ionic compound (molten or aqueous) by passing an electric current through it.' }
+                        ],
+                        formulas: [
+                            'Moles = Mass (g) / Mr',
+                            'Moles = Concentration (mol/dm³) × Volume (dm³)',
+                            'OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons)'
+                        ],
+                        commandWords: [
+                            'Explain in terms of structure and bonding: State particle types, bonding/forces, and mobility of charged particles.'
+                        ],
+                        keyPoints: [
+                            'Ionic compounds conduct electricity when molten or in solution due to mobile ions.',
+                            'Simple covalent molecules have low boiling points due to weak intermolecular forces.',
+                            'Acid + Base → Salt + Water; Acid + Metal → Salt + Hydrogen; Acid + Carbonate → Salt + Water + CO₂.'
+                        ],
+                        examPitfalls: [
+                            'Saying covalent bonds break when water boils instead of intermolecular forces.',
+                            'Forgetting to convert cm³ to dm³ (divide by 1000).'
+                        ],
+                        flashcards: [
+                            { q: 'Define isotopes.', a: 'Atoms of the same element with equal protons but different numbers of neutrons.', hint: 'Same atomic number, different mass number.' },
+                            { q: 'Why do ionic compounds conduct when molten or aqueous?', a: 'Ions are free to move and carry charge.', hint: 'Mobile ions.' },
+                            { q: 'Why do simple covalent substances have low boiling points?', a: 'Weak intermolecular forces require little energy to overcome.', hint: 'Intermolecular forces.' },
+                            { q: 'State the formula linking moles, mass, and Mr.', a: 'Moles = Mass / Mr.', hint: 'Mass over molar mass.' },
+                            { q: 'How do you convert cm³ to dm³?', a: 'Divide by 1000.', hint: '1000 cm³ = 1 dm³.' },
+                            { q: 'What does OIL RIG stand for?', a: 'Oxidation Is Loss of electrons; Reduction Is Gain of electrons.', hint: 'Electron transfer.' },
+                            { q: 'What products form when an acid reacts with a metal carbonate?', a: 'A salt, water, and carbon dioxide.', hint: 'Fizzing CO₂.' },
+                            { q: 'Why does graphite conduct electricity?', a: 'Each carbon forms three bonds, leaving delocalised electrons free to move.', hint: 'Delocalised electrons.' },
+                            { q: 'What happens to Group 1 reactivity down the group?', a: 'Increases, because the outer electron is further from the nucleus and more easily lost.', hint: 'Easier to lose outer electron.' },
+                            { q: 'What happens to Group 7 reactivity down the group?', a: 'Decreases, because attracting an extra electron becomes harder as atomic radius increases.', hint: 'Harder to gain an electron.' }
+                        ],
+                        recallPrompts: [
+                            'Explain the difference in electrical conductivity between solid and molten sodium chloride.',
+                            'State the three general acid reaction equations.'
+                        ],
+                        fillBlanks: [
+                            { text: 'Oxidation is [loss] of electrons and reduction is [gain] of electrons; 1 dm³ equals [1000] cm³.' }
+                        ]
+                    })
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           STATE & ROUTER
+           ========================================================================== */
+        let state = {
+            currentView: 'dashboard',
+            selectedSubjectId: null,
+            selectedUnitId: null,
+            activeStudioTab: 'summary',
+            xp: parseInt(localStorage.getItem('gradeup_xp') || '120'),
+            streak: parseInt(localStorage.getItem('gradeup_streak') || '4'),
+            timerSeconds: 1500,
+            timerActive: false,
+            timerInterval: null
+        };
+
+        let currentCardIdx = 0;
+        let isCardFlipped = false;
+
+        function saveState() {
+            localStorage.setItem('gradeup_xp', state.xp);
+            localStorage.setItem('gradeup_streak', state.streak);
+            updateNavStats();
+        }
+
+        function updateNavStats() {
+            document.getElementById('nav-xp').innerText = state.xp + ' XP';
+            document.getElementById('nav-streak').innerText = state.streak + ' Day Streak';
+        }
+
+        const router = {
+            navigate(view, subjectId = null, unitId = null) {
+                state.currentView = view;
+                if (subjectId) state.selectedSubjectId = subjectId;
+                if (unitId) {
+                    state.selectedUnitId = unitId;
+                    currentCardIdx = 0;
+                    isCardFlipped = false;
+                }
+                render();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        function render() {
+            const main = document.getElementById('main-view');
+            updateNavStats();
+            if (state.currentView === 'dashboard') main.innerHTML = renderDashboard();
+            else if (state.currentView === 'units') main.innerHTML = renderUnitsView();
+            else if (state.currentView === 'studio') {
+                main.innerHTML = renderStudioView();
+                initStudioListeners();
+            } else if (state.currentView === 'timer') main.innerHTML = renderTimerView();
+        }
+
+        /* ==========================================================================
+           VIEW RENDERERS
+           ========================================================================== */
+        function renderDashboard() {
+            const totalUnits = cceaSubjects.reduce((sum, s) => sum + s.units.length, 0);
+            const totalCards = cceaSubjects.reduce((sum, s) => sum + s.units.reduce((uSum, u) => uSum + u.flashcards.length, 0), 0);
+            return `
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <span class="bg-brand-500/20 text-brand-400 text-xs font-bold px-3 py-1 rounded-full border border-brand-500/30 uppercase tracking-wider">CCEA GCSE Revision Hub</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white mt-3 tracking-tight">Detailed Super Summaries &amp; 10-Card Decks</h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">Every unit includes structured definitions, units, formulas, examiner pitfalls, and a full 10-flashcard deck plus Active Recall and Fill-in-the-Blanks.</p>
+                        <div class="mt-4 flex flex-wrap gap-3 text-xs font-mono">
+                            <span class="bg-slate-950/80 border border-slate-700 px-3 py-1.5 rounded-lg text-brand-300">${cceaSubjects.length} CCEA Subjects</span>
+                            <span class="bg-slate-950/80 border border-slate-700 px-3 py-1.5 rounded-lg text-emerald-300">${totalUnits} Units</span>
+                            <span class="bg-slate-950/80 border border-slate-700 px-3 py-1.5 rounded-lg text-cyan-300">${totalCards} Flashcards (10 per unit)</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-book text-brand-500"></i> CCEA GCSE Subjects</h3>
+                        <input type="text" oninput="filterSubjects(this.value)" placeholder="Search subject, unit, or code..." class="w-full sm:w-72 bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-200 focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="subjects-grid">
+                        ${renderSubjectCards(cceaSubjects)}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSubjectCards(list) {
+            return list.map(sub => `
+                <div onclick="router.navigate('units', '${sub.id}')" class="bg-slate-900 hover:bg-slate-900/80 border border-slate-800 hover:border-brand-500/50 rounded-2xl p-5 cursor-pointer transition group shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr ${sub.color} flex items-center justify-center text-white text-xl shadow-md group-hover:scale-110 transition">
+                                <i class="fa-solid ${sub.icon}"></i>
+                            </div>
+                            <span class="text-xs font-mono bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">CCEA ${sub.code}</span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white group-hover:text-brand-400 transition">${sub.name}</h4>
+                        <p class="text-xs text-slate-400 mt-1">${sub.category}</p>
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                            ${sub.units.map(u => `<span class="text-[11px] bg-slate-950 text-slate-300 px-2 py-0.5 rounded border border-slate-800">${u.unitBadge}: ${u.name.split(':')[0].trim()}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <span>${sub.units.length} ${sub.units.length === 1 ? 'Unit' : 'Units'} &bull; ${sub.units.length * 10} Cards</span>
+                        <span class="text-brand-400 font-semibold group-hover:translate-x-1 transition">Open <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderUnitsView() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            if (!subject) return '';
+            return `
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <button onclick="router.navigate('dashboard')" class="hover:text-white"><i class="fa-solid fa-arrow-left"></i> All Subjects</button>
+                        <span>/</span>
+                        <span class="text-white font-medium">${subject.name}</span>
+                    </div>
+
+                    <div class="bg-gradient-to-r ${subject.color} rounded-2xl p-6 sm:p-8 text-white shadow-xl flex items-center gap-5">
+                        <div class="w-16 h-16 rounded-2xl bg-white/20 flex items-center justify-center text-3xl shrink-0"><i class="fa-solid ${subject.icon}"></i></div>
+                        <div>
+                            <span class="bg-black/30 text-xs font-mono px-2.5 py-1 rounded-lg">CCEA Code: ${subject.code}</span>
+                            <h2 class="text-2xl sm:text-3xl font-black mt-2">${subject.name}</h2>
+                            <p class="text-white/90 text-xs sm:text-sm mt-1">Choose a unit below — each has a detailed Super Summary and 10 flashcards.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${subject.units.map(unit => `
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                                <div class="space-y-2 flex-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="bg-brand-500/20 text-brand-400 font-mono text-xs font-bold px-2.5 py-1 rounded-lg border border-brand-500/30">${unit.unitBadge}</span>
+                                        <span class="text-xs text-slate-400 font-mono">${unit.flashcards.length} Flashcards</span>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-white">${unit.name}</h4>
+                                    <p class="text-xs text-slate-400">${unit.superSummary.overview}</p>
+                                    <div class="flex flex-wrap gap-2 pt-1">
+                                        ${unit.topics.map(t => `<span class="bg-slate-950 text-slate-300 text-xs px-2.5 py-1 rounded-lg border border-slate-800">${t}</span>`).join('')}
+                                    </div>
+                                </div>
+                                <button onclick="router.navigate('studio', '${subject.id}', '${unit.id}')" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-6 py-3.5 rounded-xl text-xs transition shadow-lg shadow-brand-600/30 shrink-0">
+                                    <i class="fa-solid fa-brain mr-1.5"></i> Revise ${unit.unitBadge}
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStudioView() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!subject || !unit) return '';
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <button onclick="router.navigate('dashboard')" class="hover:text-white">Subjects</button>
+                            <span>/</span>
+                            <button onclick="router.navigate('units', '${subject.id}')" class="hover:text-white">${subject.name}</button>
+                            <span>/</span>
+                            <span class="text-white font-medium">${unit.unitBadge}</span>
+                        </div>
+                        <select onchange="router.navigate('studio', '${subject.id}', this.value)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white">
+                            ${subject.units.map(u => `<option value="${u.id}" ${u.id === unit.id ? 'selected' : ''}>${u.unitBadge}: ${u.name}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono bg-brand-500/20 text-brand-400 px-2.5 py-1 rounded-lg border border-brand-500/30">${subject.name} (${subject.code}) &bull; ${unit.unitBadge}</span>
+                            <h2 class="text-xl font-bold text-white mt-2">${unit.name}</h2>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800">
+                            <button onclick="setStudioTab('summary')" id="tab-btn-summary" class="px-3 py-2 rounded-lg text-xs font-semibold transition ${state.activeStudioTab === 'summary' ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-file-lines mr-1.5"></i>Super Summary</button>
+                            <button onclick="setStudioTab('flashcards')" id="tab-btn-flashcards" class="px-3 py-2 rounded-lg text-xs font-semibold transition ${state.activeStudioTab === 'flashcards' ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-clone mr-1.5"></i>Flashcards (${unit.flashcards.length})</button>
+                            <button onclick="setStudioTab('recall')" id="tab-btn-recall" class="px-3 py-2 rounded-lg text-xs font-semibold transition ${state.activeStudioTab === 'recall' ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-pen-nib mr-1.5"></i>Active Recall</button>
+                            <button onclick="setStudioTab('blanks')" id="tab-btn-blanks" class="px-3 py-2 rounded-lg text-xs font-semibold transition ${state.activeStudioTab === 'blanks' ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}"><i class="fa-solid fa-puzzle-piece mr-1.5"></i>Fill Blanks</button>
+                        </div>
+                    </div>
+
+                    <div id="studio-content-body">${renderStudioTabContent(unit)}</div>
+                </div>
+            `;
+        }
+
+        function setStudioTab(tab) {
+            state.activeStudioTab = tab;
+            ['summary', 'flashcards', 'recall', 'blanks'].forEach(t => {
+                const btn = document.getElementById('tab-btn-' + t);
+                if (btn) btn.className = `px-3 py-2 rounded-lg text-xs font-semibold transition ${t === tab ? 'bg-brand-600 text-white' : 'text-slate-400 hover:text-white'}`;
+            });
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            const body = document.getElementById('studio-content-body');
+            if (body && unit) {
+                body.innerHTML = renderStudioTabContent(unit);
+                initStudioListeners();
+            }
+        }
+
+        function renderStudioTabContent(unit) {
+            if (state.activeStudioTab === 'summary') {
+                const defsHtml = unit.superSummary.definitions.length ? `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-book-bookmark text-cyan-400"></i> Key Definitions &amp; Units</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${unit.superSummary.definitions.map(d => `
+                                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-bold text-sm text-white">${d.term}</span>
+                                        <span class="text-[11px] font-mono bg-slate-800 text-cyan-300 px-2 py-0.5 rounded">${d.unit}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${d.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                const formulasHtml = unit.superSummary.formulas.length ? `
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-square-root-variable text-amber-400"></i> Equations &amp; Core Rules</h3>
+                        <div class="space-y-2">
+                            ${unit.superSummary.formulas.map(f => `<div class="bg-slate-950 border border-amber-500/30 rounded-xl px-4 py-3 font-mono text-xs sm:text-sm text-amber-200">${f}</div>`).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                const poemHtml = unit.superSummary.poemGuide ? `
+                    <div class="bg-slate-900 border border-purple-500/40 rounded-2xl p-6 space-y-3">
+                        <h3 class="text-lg font-bold text-purple-300"><i class="fa-solid fa-feather-pointed mr-2"></i>${unit.superSummary.poemGuide.poemTitle}</h3>
+                        ${unit.superSummary.poemGuide.lines.map(l => `
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1.5">
+                                <p class="font-serif italic text-amber-200 text-sm">${l.verse}</p>
+                                <p class="text-xs text-slate-300"><span class="text-purple-400 font-bold">Annotation:</span> ${l.annotation}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-2">
+                                <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-circle-info text-brand-500 mr-2"></i>Super Summary Overview</h3>
+                                <p class="text-slate-300 text-sm leading-relaxed">${unit.superSummary.overview}</p>
+                            </div>
+                            ${defsHtml}
+                            ${formulasHtml}
+                            ${poemHtml}
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-list-check text-brand-500 mr-2"></i>Detailed Revision Notes</h3>
+                                <ul class="space-y-2.5">
+                                    ${unit.superSummary.keyPoints.map(p => `<li class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs sm:text-sm text-slate-300 flex gap-3"><i class="fa-solid fa-check-circle text-brand-500 mt-0.5 shrink-0"></i><span>${p}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-brand-400"><i class="fa-solid fa-gavel mr-1.5"></i>CCEA Command Words</h3>
+                                <ul class="space-y-2">
+                                    ${unit.superSummary.commandWords.map(c => `<li class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs text-slate-300">${c}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <h3 class="text-sm font-bold uppercase tracking-wider text-rose-400"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Examiner Pitfalls</h3>
+                                <ul class="space-y-2">
+                                    ${unit.superSummary.examPitfalls.map(p => `<li class="bg-slate-950 p-3 rounded-xl border border-rose-900/40 text-xs text-rose-200">${p}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.activeStudioTab === 'flashcards') {
+                return `
+                    <div class="space-y-6 max-w-3xl mx-auto">
+                        <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" onclick="flipCard()">
+                            <div id="flashcard-inner" class="relative w-full h-full duration-500 transform-style-3d shadow-2xl rounded-2xl">
+                                <div class="absolute inset-0 backface-hidden bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                                        <span>Card <span id="card-current-idx">1</span> of <span id="card-total-idx">${unit.flashcards.length}</span></span>
+                                        <span class="bg-brand-500/20 text-brand-400 px-2.5 py-1 rounded-md border border-brand-500/30">${unit.unitBadge}</span>
+                                    </div>
+                                    <div class="text-center my-auto px-2">
+                                        <h4 id="card-question-text" class="text-lg sm:text-2xl font-bold text-white"></h4>
+                                        <p id="card-hint-text" class="text-xs text-slate-400 mt-4 italic"></p>
+                                    </div>
+                                    <div class="text-center text-xs text-slate-500">Click or press <kbd class="bg-slate-800 px-2 py-0.5 rounded text-slate-300">Space</kbd> to flip</div>
+                                </div>
+                                <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-950 border border-brand-500/50 rounded-2xl p-8 flex flex-col justify-between">
+                                    <div class="flex items-center justify-between text-xs text-brand-400 font-mono">
+                                        <span>Answer</span>
+                                        <span>${unit.unitBadge}</span>
+                                    </div>
+                                    <div class="text-center my-auto px-2">
+                                        <h4 id="card-answer-text" class="text-base sm:text-xl font-medium text-emerald-300 leading-relaxed"></h4>
+                                    </div>
+                                    <div class="text-center text-xs text-slate-500">Use &larr; / &rarr; keys or buttons below</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="prevCard()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold"><i class="fa-solid fa-arrow-left mr-1.5"></i>Previous</button>
+                            <button onclick="rateCard('easy')" class="bg-brand-950/60 hover:bg-brand-900/60 border border-brand-800/60 text-brand-300 px-4 py-2.5 rounded-xl text-xs font-semibold">Mastered (+20 XP)</button>
+                            <button onclick="nextCard()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-5 py-2.5 rounded-xl text-xs font-semibold">Next<i class="fa-solid fa-arrow-right ml-1.5"></i></button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.activeStudioTab === 'recall') {
+                return `
+                    <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                        <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-pen-nib text-brand-500 mr-2"></i>Active Recall — ${unit.unitBadge}</h3>
+                        ${unit.recallPrompts.map((prompt, idx) => `
+                            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                                <p class="text-sm font-bold text-white">${idx + 1}. ${prompt}</p>
+                                <textarea rows="3" placeholder="Write everything you remember from memory..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-brand-500"></textarea>
+                                <button onclick="toggleBlurtModel(this)" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg text-xs font-medium">Reveal Key Points</button>
+                                <div class="hidden p-3 bg-brand-950/40 border border-brand-800/40 rounded-xl text-xs text-brand-200 space-y-1">
+                                    ${unit.superSummary.keyPoints.map(kp => `<p>&bull; ${kp}</p>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-puzzle-piece text-brand-500 mr-2"></i>Fill in the Blanks — ${unit.unitBadge}</h3>
+                    ${unit.fillBlanks.map((item, idx) => `
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3">
+                            <p class="text-xs sm:text-sm text-slate-300 leading-loose cloze-sentence">${renderClozeHTML(item.text)}</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="checkCloze(${idx})" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-4 py-2 rounded-xl text-xs">Check</button>
+                                <button onclick="revealCloze(${idx})" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-xl text-xs">Reveal</button>
+                                <span id="cloze-feedback-${idx}" class="text-xs font-semibold ml-2"></span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderTimerView() {
+            const mins = Math.floor(state.timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (state.timerSeconds % 60).toString().padStart(2, '0');
+            return `
+                <div class="max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-6">
+                    <h2 class="text-2xl font-black text-white">Pomodoro Focus Timer</h2>
+                    <div id="timer-display" class="text-5xl font-black font-mono text-brand-400 bg-slate-950 py-8 rounded-2xl border border-slate-800">${mins}:${secs}</div>
+                    <div class="flex justify-center gap-3">
+                        <button onclick="toggleTimer()" id="timer-toggle-btn" class="bg-brand-600 hover:bg-brand-500 text-white font-bold px-6 py-3 rounded-xl text-xs">${state.timerActive ? 'Pause' : 'Start'}</button>
+                        <button onclick="resetTimer()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-3 rounded-xl text-xs">Reset</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ==========================================================================
+           INTERACTIVE HELPERS
+           ========================================================================== */
+        function filterSubjects(query) {
+            const q = query.toLowerCase();
+            const filtered = cceaSubjects.filter(s =>
+                s.name.toLowerCase().includes(q) ||
+                s.code.includes(q) ||
+                s.units.some(u => u.name.toLowerCase().includes(q) || u.topics.some(t => t.toLowerCase().includes(q)))
+            );
+            const grid = document.getElementById('subjects-grid');
+            if (grid) grid.innerHTML = renderSubjectCards(filtered);
+        }
+
+        function initStudioListeners() {
+            if (state.activeStudioTab === 'flashcards') loadCurrentCard();
+        }
+
+        function loadCurrentCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit || !unit.flashcards.length) return;
+            const card = unit.flashcards[currentCardIdx];
+            document.getElementById('card-current-idx').innerText = currentCardIdx + 1;
+            document.getElementById('card-total-idx').innerText = unit.flashcards.length;
+            document.getElementById('card-question-text').innerText = card.q;
+            document.getElementById('card-hint-text').innerText = 'Hint: ' + card.hint;
+            document.getElementById('card-answer-text').innerText = card.a;
+            const inner = document.getElementById('flashcard-inner');
+            if (inner && isCardFlipped) {
+                inner.classList.remove('rotate-y-180');
+                isCardFlipped = false;
+            }
+        }
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            if (inner) {
+                isCardFlipped = !isCardFlipped;
+                inner.classList.toggle('rotate-y-180', isCardFlipped);
+            }
+        }
+
+        function nextCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit) return;
+            currentCardIdx = (currentCardIdx + 1) % unit.flashcards.length;
+            loadCurrentCard();
+        }
+
+        function prevCard() {
+            const subject = cceaSubjects.find(s => s.id === state.selectedSubjectId);
+            const unit = subject ? subject.units.find(u => u.id === state.selectedUnitId) : null;
+            if (!unit) return;
+            currentCardIdx = (currentCardIdx - 1 + unit.flashcards.length) % unit.flashcards.length;
+            loadCurrentCard();
+        }
+
+        function rateCard(type) {
+            if (type === 'easy') {
+                state.xp += 20;
+                saveState();
+            }
+            nextCard();
+        }
+
+        function toggleBlurtModel(btn) {
+            const box = btn.nextElementSibling;
+            if (box) box.classList.toggle('hidden');
+        }
+
+        function renderClozeHTML(text) {
+            return text.replace(/\[(.*?)\]/g, (_, ans) => `<input type="text" data-answer="${encodeURIComponent(ans.trim())}" class="cloze-input bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-brand-300 font-mono mx-1 focus:outline-none focus:border-brand-500 w-36 text-center" placeholder="[blank]">`);
+        }
+
+        function checkCloze(idx) {
+            const container = document.querySelectorAll('.cloze-sentence')[idx];
+            if (!container) return;
+            let allOk = true;
+            container.querySelectorAll('.cloze-input').forEach(inp => {
+                const expected = decodeURIComponent(inp.dataset.answer).toLowerCase();
+                const ok = inp.value.trim().toLowerCase() === expected;
+                if (!ok) allOk = false;
+                inp.classList.toggle('border-brand-500', ok);
+                inp.classList.toggle('border-rose-500', !ok);
+            });
+            const fb = document.getElementById(`cloze-feedback-${idx}`);
+            if (fb) {
+                fb.className = `text-xs font-semibold ml-2 ${allOk ? 'text-brand-400' : 'text-rose-400'}`;
+                fb.innerText = allOk ? 'Correct! (+10 XP)' : 'Check highlighted blanks';
+            }
+            if (allOk) {
+                state.xp += 10;
+                saveState();
+            }
+        }
+
+        function revealCloze(idx) {
+            const container = document.querySelectorAll('.cloze-sentence')[idx];
+            if (!container) return;
+            container.querySelectorAll('.cloze-input').forEach(inp => {
+                inp.value = decodeURIComponent(inp.dataset.answer);
+                inp.classList.remove('border-rose-500');
+                inp.classList.add('border-brand-500');
+            });
+        }
+
+        function toggleTimer() {
+            state.timerActive = !state.timerActive;
+            const btn = document.getElementById('timer-toggle-btn');
+            if (btn) btn.innerText = state.timerActive ? 'Pause' : 'Start';
+            if (state.timerActive) {
+                state.timerInterval = setInterval(() => {
+                    if (state.timerSeconds > 0) {
+                        state.timerSeconds--;
+                        const disp = document.getElementById('timer-display');
+                        if (disp) {
+                            const m = Math.floor(state.timerSeconds / 60).toString().padStart(2, '0');
+                            const s = (state.timerSeconds % 60).toString().padStart(2, '0');
+                            disp.innerText = `${m}:${s}`;
+                        }
+                    } else {
+                        clearInterval(state.timerInterval);
+                        state.timerActive = false;
+                        state.xp += 50;
+                        saveState();
+                    }
+                }, 1000);
+            } else {
+                clearInterval(state.timerInterval);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(state.timerInterval);
+            state.timerActive = false;
+            state.timerSeconds = 1500;
+            const disp = document.getElementById('timer-display');
+            const btn = document.getElementById('timer-toggle-btn');
+            if (disp) disp.innerText = '25:00';
+            if (btn) btn.innerText = 'Start';
+        }
+
+        window.addEventListener('keydown', e => {
+            if (state.currentView === 'studio' && state.activeStudioTab === 'flashcards') {
+                if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+                else if (e.code === 'ArrowRight') nextCard();
+                else if (e.code === 'ArrowLeft') prevCard();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>
