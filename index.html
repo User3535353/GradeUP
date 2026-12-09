@@ -1305,7 +1305,7 @@
                 ]
             },
 
-            // 5. BIOLOGY (1010)
+  // 5. BIOLOGY (1010) - UPDATED WITH UNIT 1 (CELLS, LIVING PROCESSES, BIODIVERSITY - 20 CARDS) & UNIT 2 (BODY SYSTEMS, GENETICS, MICROORGANISMS - 20 CARDS)
             {
                 id: 'biology',
                 name: 'Biology',
@@ -1315,53 +1315,202 @@
                 color: 'from-emerald-500 to-green-700',
                 units: [
                     buildComprehensiveUnit({
-                        id: 'bio-u1-u2',
-                        unitBadge: 'Units 1 & 2',
-                        name: 'Cells, Osmosis, Enzymes, Photosynthesis & Genetics',
-                        topics: ['Cell Ultrastructure & Magnification', 'Osmosis, Diffusion & Active Transport', 'Enzymes & Photosynthesis', 'DNA, Mitosis, Meiosis & Inheritance'],
-                        overview: 'CCEA Biology Super Summary covering cell transport, enzyme lock-and-key specificity, photosynthesis limiting factors, aerobic/anaerobic respiration, and DNA/Punnett square genetics.',
+                        id: 'bio-u1',
+                        unitBadge: 'Unit 1',
+                        name: 'Cells, Living Processes & Biodiversity',
+                        topics: [
+                            '1. Cells: Microscopy, Size & Magnification',
+                            'Cells & Specialisation (Animal, Plant & Bacterial)',
+                            'Diffusion & Exchange Surfaces',
+                            '2. Living Processes: Photosynthesis & Plants',
+                            'Nutrition & Food Tests',
+                            'Enzymes & Digestion',
+                            'Respiration & Breathing',
+                            'The Nervous System & Eye Structure',
+                            'Hormones: Blood Glucose, Diabetes & Phytohormones',
+                            '3. Biodiversity: Fieldwork & Competition',
+                            'Ecological Relationships & Energy Flow',
+                            'Carbon Cycle & Decomposition',
+                            'Global Warming, Human Activity & Conservation',
+                            'Nitrogen Cycle, Minerals & Eutrophication'
+                        ],
+                        targetFlashcards: 20,
+                        overview: 'CCEA GCSE Biology Unit 1 Super Summary covering three core modules: (1) Cells — light & electron microscopy, magnification calculations, animal/plant/bacterial cell structures, specialised cells, diffusion & exchange surfaces; (2) Living Processes — photosynthesis (leaf anatomy, limiting factors & experiments), nutrition & chemical food tests, enzymes & the digestive tract, respiration & breathing (alveolar gas exchange, ventilation & aerobic/anaerobic respiration), the nervous system (reflex pathways, synapses & eye structure), and hormones (blood glucose control, diabetes & plant phytohormones); (3) Biodiversity — fieldwork sampling (quadrats, transects & abiotic/biotic factors), ecological relationships & energy flow (food webs, chains, pyramids of numbers & biomass), the carbon cycle & decomposition, global warming, human activity & conservation, and the nitrogen cycle, minerals & eutrophication.',
                         definitions: [
-                            { term: 'Osmosis', unit: 'Membrane Transport', desc: 'Net movement of water molecules from higher to lower water potential through a selectively permeable membrane.' },
-                            { term: 'Enzyme Denaturation', unit: 'Proteins', desc: 'Irreversible change in 3D shape of the active site due to high temperature or extreme pH so substrate no longer binds.' }
+                            { term: 'Magnification & Resolution', unit: 'Microscopy', desc: 'Magnification = Image Size ÷ Actual Size (1 mm = 1,000 µm). Electron microscopes have higher magnification and resolving power than light microscopes, revealing sub-cellular organelles.' },
+                            { term: 'Diffusion & Exchange Surfaces', unit: 'Cells', desc: 'Net movement of particles from a region of higher concentration to a region of lower concentration down a concentration gradient (passive). Exchange surfaces (alveoli, villi) have large surface area, thin walls, and steep concentration gradients.' },
+                            { term: 'Enzymes & Denaturation', unit: 'Living Processes', desc: 'Biological catalysts (proteins) with a specific 3D active site complementary to one substrate (lock-and-key). High temperature or extreme pH breaks bonds, changing the active site shape so the substrate no longer fits (denaturation).' },
+                            { term: 'Synapse & Reflex Arc', unit: 'Nervous System', desc: 'A reflex arc (Stimulus → Receptor → Sensory neurone → Relay neurone in CNS → Motor neurone → Effector → Response) bypasses the conscious brain. At a synapse, electrical impulses trigger neurotransmitter diffusion across the synaptic cleft.' },
+                            { term: 'Insulin, Glucagon & Phytohormones', unit: 'Hormones', desc: 'Pancreas secretes insulin (lowers blood glucose by converting glucose to glycogen in liver/muscles) and glucagon (raises blood glucose). Auxins are plant phytohormones controlling phototropism and gravitropism by unequal cell elongation.' },
+                            { term: 'Quadrats, Transects & Eutrophication', unit: 'Biodiversity', desc: 'Random quadrats estimate abundance in uniform habitats; belt/line transects measure distribution across an environmental gradient. Eutrophication occurs when fertiliser nitrate run-off causes algal blooms, blocking light so plants die and aerobic bacteria decompose them, depleting oxygen.' }
                         ],
                         formulas: [
-                            'Magnification = Image Size / Actual Size   (1 mm = 1,000 µm)',
-                            'Photosynthesis:  6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
-                            'DNA Base Pairing:  A–T  and  C–G'
+                            'Magnification = Image Size / Actual Size   (1 mm = 1,000 µm = 1,000,000 nm)',
+                            'Photosynthesis:  6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂   (requires light & chlorophyll)',
+                            'Aerobic Respiration:  C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (+ energy)',
+                            'Anaerobic Respiration:  Animals: Glucose → Lactic Acid   |   Yeast/Plants: Glucose → Ethanol + CO₂'
                         ],
                         commandWords: [
-                            'Explain: Include keywords "complementary active site", "enzyme-substrate complex", and "denatured".'
+                            'Describe a food test: State exact reagent, any heating required, initial colour, and positive colour change.',
+                            'Explain eutrophication: Link nitrate leaching → algal bloom → blocked sunlight → aquatic plant death → bacterial decomposition → oxygen depletion → fish death.'
                         ],
                         keyPoints: [
-                            'Plant cells have cellulose cell wall, chloroplasts, and permanent vacuole.',
-                            'Mitosis produces 2 genetically identical diploid cells; meiosis produces 4 genetically different haploid gametes.'
+                            '1. Cells: Bacterial cells lack a true membrane-bound nucleus (have circular chromosomal DNA and plasmids) and lack mitochondria/chloroplasts. Specialised cells include root hair cells, palisade mesophyll cells, red blood cells, ciliated epithelial cells, nerve cells, and sperm cells.',
+                            '2. Living Processes — Leaf & Food Tests: Palisade mesophyll is packed with chloroplasts; spongy mesophyll has air spaces for gas exchange; stomata controlled by guard cells. Food tests: Benedict’s (reducing sugars, heat → brick-red), Iodine (starch → blue-black), Biuret (protein → purple/lilac), Ethanol emulsion (lipids → cloudy white emulsion), DCPIP (Vitamin C → decolourises blue to colourless).',
+                            '2. Living Processes — Digestion, Breathing, Nervous & Hormones: Amylase breaks starch → maltose; protease breaks protein → amino acids; lipase breaks lipids → fatty acids + glycerol; bile emulsifies fats and neutralises stomach acid. Inhalation: external intercostal muscles and diaphragm contract, thorax volume increases, pressure drops below atmospheric pressure. Eye: ciliary muscles contract and suspensory ligaments slacken so lens becomes thicker/more convex to focus on near objects.',
+                            '3. Biodiversity: Pyramids of biomass are always pyramid-shaped because energy is lost at each trophic level via respiration, movement, heat, and excretion. Nitrogen cycle: nitrogen-fixing bacteria (in root nodules/soil) convert N₂ → nitrates; nitrifying bacteria convert ammonia → nitrites → nitrates; denitrifying bacteria convert nitrates → N₂ in waterlogged soil.'
                         ],
                         examPitfalls: [
-                            'Saying enzymes "die" instead of denaturing.'
+                            'Saying enzymes "die" instead of denaturing, or saying bile digests fat (bile emulsifies fat physically, increasing surface area for lipase).',
+                            'Confusing ciliary muscles and suspensory ligaments during eye accommodation for near vs distant objects.',
+                            'Saying algal blooms directly suffocate fish in eutrophication instead of aerobic decomposers using up dissolved oxygen.'
                         ],
                         flashcards: [
-                            { q: 'Define osmosis.', a: 'Net movement of water molecules from higher to lower water potential across a selectively permeable membrane.', hint: 'Water potential.' },
-                            { q: 'State the magnification formula.', a: 'Magnification = Image Size / Actual Size.', hint: 'I = A × M.' },
-                            { q: 'Why do enzymes stop working at 65°C?', a: 'Bonds break, changing the shape of the active site so the substrate no longer fits (denatured).', hint: 'Active site changes shape.' },
-                            { q: 'State the balanced symbol equation for photosynthesis.', a: '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.', hint: 'Light & chlorophyll required.' },
-                            { q: 'State the three limiting factors of photosynthesis.', a: 'Light intensity, carbon dioxide concentration, and temperature.', hint: 'Three environmental factors.' },
-                            { q: 'Compare aerobic and anaerobic respiration in humans.', a: 'Aerobic uses oxygen, releases much energy, produces CO₂ + H₂O. Anaerobic occurs without oxygen, releases less energy, produces lactic acid.', hint: 'Oxygen debt.' },
-                            { q: 'Compare mitosis and meiosis.', a: 'Mitosis: 2 identical diploid cells. Meiosis: 4 varied haploid gametes.', hint: 'Growth vs gametes.' },
-                            { q: 'State complementary DNA base pairing.', a: 'Adenine–Thymine (A–T) and Cytosine–Guanine (C–G).', hint: 'AT and CG.' },
-                            { q: 'Define active transport.', a: 'Movement of substances against a concentration gradient using energy from respiration.', hint: 'Low to high concentration.' },
-                            { q: 'Name three organelles unique to plant cells.', a: 'Cellulose cell wall, chloroplasts, large permanent vacuole.', hint: 'Absent in animal cells.' }
+                            { q: 'Define Magnification and state how to convert millimetres (mm) to micrometres (µm).', a: 'Magnification = Image Size ÷ Actual Size. Multiply mm by 1,000 to convert to µm (1 mm = 1,000 µm).', hint: 'I = A × M.' },
+                            { q: 'Compare the structures of animal, plant, and bacterial cells.', a: 'Animal & plant cells are eukaryotic (membrane-bound nucleus, mitochondria). Plant cells also have a cellulose cell wall, chloroplasts, and a permanent vacuole. Bacterial cells are prokaryotic: no true nucleus (circular DNA + plasmids), non-cellulose cell wall, no mitochondria or chloroplasts.', hint: 'Eukaryotic vs prokaryotic.' },
+                            { q: 'Define diffusion and state three adaptations of efficient exchange surfaces (e.g. alveoli, villi).', a: 'Diffusion is the net movement of particles from a region of higher concentration to a region of lower concentration down a concentration gradient. Adaptations: large surface area, thin walls (short diffusion distance), and rich blood supply/ventilation maintaining a steep concentration gradient.', hint: 'Passive movement down gradient.' },
+                            { q: 'Define photosynthesis and state its three limiting factors.', a: 'Endothermic process in chloroplasts where plants use light energy and chlorophyll to convert CO₂ and water into glucose and oxygen (6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂). Limiting factors: light intensity, CO₂ concentration, and temperature.', hint: 'Chloroplasts & sunlight.' },
+                            { q: 'Define the chemical food tests for starch, reducing sugars, protein, and lipids.', a: 'Starch: Iodine turns orange-brown to blue-black. Reducing sugars: Benedict’s heated to 80°C turns blue to brick-red. Protein: Biuret turns blue to purple/lilac. Lipids: Ethanol + water forms a cloudy white emulsion.', hint: 'Four core food tests.' },
+                            { q: 'Define an enzyme and explain enzyme denaturation.', a: 'An enzyme is a biological catalyst (protein) with a specific active site complementary to one substrate. Denaturation occurs when high temperature or extreme pH breaks bonds, irreversibly altering the active site shape so the substrate no longer binds.', hint: 'Lock-and-key specificity.' },
+                            { q: 'Define emulsification and state the two roles of bile in digestion.', a: 'Emulsification is breaking large fat droplets into smaller droplets to increase surface area for lipase. Bile (made in liver, stored in gall bladder) emulsifies fats and neutralises acidic chyme from the stomach.', hint: 'Physical breakdown, not chemical digestion.' },
+                            { q: 'Compare aerobic and anaerobic respiration in humans and yeast.', a: 'Aerobic: uses O₂, complete glucose breakdown, releases large energy, forms CO₂ + H₂O. Anaerobic in humans: without O₂, releases less energy, forms lactic acid (oxygen debt). Anaerobic in yeast: forms ethanol + CO₂ (fermentation).', hint: 'With vs without oxygen.' },
+                            { q: 'Explain the mechanism of inhalation (breathing in) in humans.', a: 'External intercostal muscles contract (ribs move up and out) and diaphragm contracts (flattens), increasing thorax volume, decreasing lung pressure below atmospheric pressure, so air rushes in.', hint: 'Volume up, pressure down.' },
+                            { q: 'Define a reflex arc and list its components in order.', a: 'An automatic, rapid, protective response that bypasses the conscious brain: Stimulus → Receptor → Sensory neurone → Relay neurone (CNS) → Motor neurone → Effector → Response.', hint: 'Fast protective pathway.' },
+                            { q: 'Define a synapse and explain how an impulse crosses it.', a: 'A microscopic gap between two neurones. An electrical impulse triggers release of chemical neurotransmitter molecules that diffuse across the synaptic cleft and bind to receptors on the next neurone, triggering a new impulse.', hint: 'Chemical diffusion across gap.' },
+                            { q: 'Explain how the eye accommodates (focuses) on a near object.', a: 'Ciliary muscles contract, suspensory ligaments slacken, the lens becomes thicker/more convex, refracting light rays more strongly onto the retina.', hint: 'Ciliary contract, ligaments slacken.' },
+                            { q: 'Define a hormone and explain how insulin and glucagon regulate blood glucose.', a: 'A chemical messenger secreted by an endocrine gland into the blood to act on target organs. High blood glucose: pancreas secretes insulin, stimulating liver/muscles to convert glucose to insoluble glycogen. Low blood glucose: glucagon converts glycogen back to glucose.', hint: 'Negative feedback homeostasis.' },
+                            { q: 'Compare Type 1 and Type 2 diabetes.', a: 'Type 1: pancreas fails to produce sufficient insulin (usually early onset; treated with insulin injections). Type 2: body cells become resistant to insulin (linked to obesity/age; managed via diet, exercise, medication).', hint: 'Lack of insulin vs insulin resistance.' },
+                            { q: 'Define phototropism and explain the role of auxins (phytohormones).', a: 'Phototropism is a directional plant growth response towards light. Auxins accumulate on the shaded side of a shoot, stimulating greater cell elongation there so the shoot bends towards light.', hint: 'Unequal cell elongation.' },
+                            { q: 'Distinguish between random quadrat sampling and belt transect sampling in fieldwork.', a: 'Random quadrats (using random coordinates) estimate species abundance/percentage cover in a uniform area; a transect samples systematically along a line to show how distribution changes across an abiotic gradient.', hint: 'Uniform area vs environmental gradient.' },
+                            { q: 'Define a trophic level and explain why pyramids of biomass are always pyramid-shaped.', a: 'A trophic level is a feeding position in a food chain. Biomass decreases at each higher level because energy is lost via respiration, heat, movement, and undigested waste (faeces/urine).', hint: 'Only ~10% energy passed on.' },
+                            { q: 'Outline the key processes of the carbon cycle.', a: 'Photosynthesis removes CO₂ from the atmosphere; respiration (plants, animals, decomposers) and combustion of fossil fuels return CO₂ to the atmosphere.', hint: 'Photosynthesis vs respiration/combustion.' },
+                            { q: 'Define the greenhouse effect and name three greenhouse gases.', a: 'Trapping of infrared radiation reflected from Earth’s surface by atmospheric greenhouse gases (carbon dioxide, methane, water vapour), warming the planet.', hint: 'CO₂ and methane.' },
+                            { q: 'Define nitrogen fixation, nitrification, denitrification, and eutrophication.', a: 'Nitrogen fixation: converting atmospheric N₂ into nitrates/ammonia (by Rhizobium/lightning). Nitrification: ammonia → nitrites → nitrates. Denitrification: nitrates → N₂ in waterlogged soil. Eutrophication: nitrate run-off causes algal bloom, blocking light, killing aquatic plants, and depleting O₂ via bacterial decomposition.', hint: 'Nitrogen cycle & agricultural run-off.' }
                         ],
                         recallPrompts: [
-                            'Explain the lock-and-key mechanism of enzyme action and what happens during denaturation.',
-                            'Contrast mitosis and meiosis.'
+                            'Compare light and electron microscopes and write out the magnification formula with unit conversions.',
+                            'Compare the structures of animal, plant, and bacterial cells, and name three specialised cells with their adaptations.',
+                            'Explain how alveoli and small intestine villi are adapted for rapid diffusion.',
+                            'Write the equation for photosynthesis, explain its three limiting factors, and describe how to test a leaf for starch.',
+                            'List the chemical reagents and positive colour changes for starch, reducing sugars, protein, and lipids.',
+                            'Explain enzyme action using the lock-and-key model and describe the effects of temperature and pH.',
+                            'Trace the pathway of a reflex arc and explain how nerve impulses cross a synapse.',
+                            'Explain how insulin and glucagon maintain blood glucose homeostasis, and contrast Type 1 and Type 2 diabetes.',
+                            'Explain how quadrats and transects are used in fieldwork and why energy decreases along a food chain.',
+                            'Trace the steps of the carbon cycle, the nitrogen cycle, and eutrophication caused by fertiliser run-off.'
                         ],
                         fillBlanks: [
-                            { text: 'Enzymes denature when high heat changes the shape of their [active site].' },
-                            { text: 'In DNA, Adenine pairs with [Thymine] and Cytosine pairs with [Guanine].' }
+                            { text: 'Magnification equals [image size] divided by [actual size], and 1 mm equals [1,000] µm.' },
+                            { text: 'Bacterial cells have circular DNA and [plasmids] instead of a membrane-bound nucleus.' },
+                            { text: 'Enzymes denature when high temperature or extreme pH alters the shape of the [active site].' },
+                            { text: 'Bile [emulsifies] large fat droplets into smaller droplets to increase surface area for [lipase].' },
+                            { text: 'At a synapse, chemical [neurotransmitters] diffuse across the gap between neurones.' },
+                            { text: 'To focus on a near object, ciliary muscles [contract], suspensory ligaments [slacken], and the lens becomes thicker.' },
+                            { text: 'High blood glucose stimulates the pancreas to secrete [insulin], converting glucose into [glycogen] in the liver.' },
+                            { text: 'Plant growth hormones called [auxins] accumulate on the shaded side of a shoot to stimulate cell [elongation].' },
+                            { text: 'In the nitrogen cycle, [nitrifying] bacteria convert ammonia into nitrates, whereas [denitrifying] bacteria convert nitrates back into nitrogen gas.' },
+                            { text: 'Fertiliser run-off causes [eutrophication], where algal blooms block sunlight and decomposers deplete dissolved [oxygen].' }
+                        ]
+                    }),
+                    buildComprehensiveUnit({
+                        id: 'bio-u2',
+                        unitBadge: 'Unit 2',
+                        name: 'Body Systems & Transport, Genetics & Inheritance, and Microorganisms & Health',
+                        topics: [
+                            '1. Body Systems & Transport: Osmosis & Water Transport in Plants',
+                            'Blood Components & Clotting',
+                            'Blood Vessels & Circulatory System',
+                            '2. Genetics & Inheritance: Cell Division (Mitosis & Meiosis)',
+                            'DNA, Chromosomes, Genes & Alleles',
+                            'Genetic Diagrams & Inherited Conditions',
+                            'Sex Chromosomes & Sex-Linked Conditions',
+                            'Genetic Screening & Genetic Engineering',
+                            'Variation & Natural Selection',
+                            '3. Microorganisms & Health: Communicable & Non-Communicable Diseases',
+                            'Body Defence Mechanisms',
+                            'Aseptic Techniques & Microbiology',
+                            'Treatments: Vaccinations & Antibiotics'
+                        ],
+                        targetFlashcards: 20,
+                        overview: 'CCEA GCSE Biology Unit 2 Super Summary covering three major pillars: (1) Body Systems & Transport — osmosis in animal and plant cells (turgid, plasmolysed, lysis), transpiration stream, xylem vs phloem, potometers, blood components (red blood cells, white blood cells, platelets, plasma), blood clotting, and structure/function of arteries, veins, and capillaries; (2) Genetics & Inheritance — mitosis vs meiosis, DNA double helix, genes & alleles (dominant, recessive, homozygous, heterozygous), Punnett square genetic diagrams & inherited conditions (cystic fibrosis, Huntington’s, haemophilia), XY sex determination, genetic screening ethics, genetic engineering (human insulin production in bacteria), and continuous/discontinuous variation & natural selection; (3) Microorganisms & Health — communicable pathogens (bacteria, viruses, fungi) vs non-communicable diseases (CHD, cancer, diabetes), primary & secondary body defence mechanisms, aseptic microbiology techniques, active/passive immunity, vaccinations, antibiotics, and antibiotic resistance (MRSA).',
+                        definitions: [
+                            { term: 'Osmosis & Plant Cell States', unit: 'Transport', desc: 'Net movement of water molecules from a region of higher water potential to a region of lower water potential through a selectively permeable membrane. Plant cells become turgid in dilute solution and flaccid/plasmolysed in concentrated solution.' },
+                            { term: 'Transpiration & Xylem/Phloem', unit: 'Plant Transport', desc: 'Transpiration is the evaporation of water from mesophyll cells followed by diffusion of water vapour through stomata. Xylem transports water/minerals upwards (lignified); Phloem transports dissolved sugars (translocation).' },
+                            { term: 'Mitosis vs Meiosis', unit: 'Cell Division', desc: 'Mitosis produces 2 genetically identical diploid body cells for growth/repair. Meiosis produces 4 genetically different haploid gametes (half chromosome number) for sexual reproduction.' },
+                            { term: 'Alleles, Genotype & Phenotype', unit: 'Genetics', desc: 'Alleles are alternative forms of the same gene. Genotype is the genetic make-up (e.g. Bb); Phenotype is the observable characteristic. Homozygous = two identical alleles (BB/bb); Heterozygous = two different alleles (Bb).' },
+                            { term: 'Genetic Engineering', unit: 'Biotechnology', desc: 'Transferring a desired gene (e.g. human insulin gene) cut using restriction enzymes into a bacterial plasmid vector using DNA ligase so bacteria produce human insulin.' },
+                            { term: 'Vaccination & Antibiotics', unit: 'Health & Immunity', desc: 'Vaccines contain dead/attenuated pathogens or antigens that stimulate white blood cells (lymphocytes) to produce specific antibodies and memory cells without causing disease. Antibiotics kill bacteria (not viruses).' }
+                        ],
+                        formulas: [
+                            'Transpiration Rate (Potometer) = Distance moved by air bubble (mm) / Time (min)',
+                            'DNA Base Pairing:  Adenine (A) – Thymine (T)   and   Cytosine (C) – Guanine (G)',
+                            'Sex Chromosomes:  Female = XX   |   Male = XY   (50% probability each pregnancy)'
+                        ],
+                        commandWords: [
+                            'Draw a genetic diagram: Always state Parental Phenotypes, Parental Genotypes, Gametes (circled), Punnett Square, Offspring Genotypes, Offspring Phenotypes, and Ratio/Probability.',
+                            'Explain natural selection: Variation (mutation) → Selection pressure → Differential survival & reproduction → Inheritance of advantageous alleles over generations.'
+                        ],
+                        keyPoints: [
+                            '1. Blood & Vessels: Arteries carry high-pressure blood away from the heart (thick muscular/elastic walls, narrow lumen, no valves). Veins carry low-pressure blood back to the heart (thin walls, wide lumen, valves prevent backflow). Capillaries have one-cell-thick walls for short diffusion distance. Platelets convert soluble fibrinogen into insoluble fibrin mesh to trap red blood cells and form a clot.',
+                            '2. Genetics & Conditions: Cystic fibrosis is caused by a recessive allele (ff); Huntington’s disease is caused by a dominant allele (Hh or HH). Haemophilia is a sex-linked recessive disorder on the X chromosome (males XʰY only need one recessive allele). Genetic screening detects disorders prenatally (amniocentesis/CVS) or via IVF (PGD), raising ethical debates.',
+                            '2. Variation & Natural Selection: Continuous variation (height, mass — polygenic + environment, normal distribution); Discontinuous variation (blood group, tongue rolling — single gene, distinct categories). Antibiotic-resistant bacteria (e.g. MRSA) evolve via random mutation and natural selection.',
+                            '3. Microorganisms & Aseptic Technique: Primary defences: skin barrier, mucous membranes/cilia, stomach HCl, blood clotting. Secondary immune response: phagocytes engulf pathogens (phagocytosis); lymphocytes produce specific antibodies complementary to antigens. Aseptic technique: flame inoculating loop, tape Petri dish lid loosely (not fully sealed, to prevent growth of anaerobic pathogens), incubate at 25°C in schools.'
+                        ],
+                        examPitfalls: [
+                            'Saying antibiotics kill viruses (antibiotics ONLY kill bacteria; viruses reproduce inside host cells).',
+                            'Fully sealing Petri dishes all around with tape or incubating at 37°C in a school lab (risks culturing harmful human/anaerobic pathogens).',
+                            'Claiming bacteria "mutate in order to survive antibiotics" (mutations occur randomly BEFORE antibiotic exposure; the antibiotic acts as the selection pressure).'
+                        ],
+                        flashcards: [
+                            { q: 'Define osmosis and describe what happens to a plant cell placed in pure water vs concentrated sugar solution.', a: 'Osmosis is the net movement of water molecules from higher to lower water potential across a selectively permeable membrane. In pure water, water enters by osmosis and the cell becomes turgid (cell wall prevents bursting). In concentrated solution, water leaves and the cell becomes flaccid and plasmolysed.', hint: 'Water potential & cell wall.' },
+                            { q: 'Define transpiration and state four factors that increase the rate of transpiration.', a: 'Transpiration is the evaporation of water from spongy mesophyll cells and diffusion of water vapour out through open stomata. Increased by: higher temperature, higher light intensity, increased wind speed/air movement, and lower humidity.', hint: 'Temperature, light, wind, humidity.' },
+                            { q: 'Compare the structure and function of xylem and phloem.', a: 'Xylem: dead hollow tubes strengthened with waterproof lignin; transports water and mineral ions unidirectionally from roots to leaves. Phloem: living sieve tube elements with companion cells; transports dissolved sugars bidirectionally (translocation).', hint: 'Lignified water tubes vs living sugar tubes.' },
+                            { q: 'State the four components of blood and their functions.', a: '1. Red blood cells (biconcave, no nucleus, haemoglobin) transport oxygen. 2. White blood cells (phagocytes & lymphocytes) defend against pathogens. 3. Platelets trigger blood clotting. 4. Plasma transports CO₂, urea, hormones, digested food, and heat.', hint: 'RBC, WBC, platelets, plasma.' },
+                            { q: 'Explain the mechanism and importance of blood clotting.', a: 'Platelets at a wound release clotting factors that convert soluble plasma protein fibrinogen into insoluble fibrin threads, forming a mesh that traps red blood cells to seal the wound, prevent excessive blood loss, and block entry of pathogens.', hint: 'Fibrinogen → fibrin mesh.' },
+                            { q: 'Compare the structure and function of arteries, veins, and capillaries.', a: 'Arteries: thick muscular & elastic walls, narrow lumen, high pressure, carry blood away from heart. Veins: thin walls, wide lumen, low pressure, contain valves to prevent backflow towards heart. Capillaries: one-cell-thick walls for rapid diffusion between blood and tissues.', hint: 'Thick walls vs valves vs 1-cell thick.' },
+                            { q: 'Compare mitosis and meiosis.', a: 'Mitosis: 1 division producing 2 genetically identical diploid cells (used for growth, tissue repair, asexual reproduction). Meiosis: 2 divisions producing 4 genetically different haploid gametes (used in sexual reproduction).', hint: '2 identical diploid vs 4 varied haploid.' },
+                            { q: 'Define DNA, chromosome, gene, and allele.', a: 'DNA: double-helix polymer carrying genetic code (A–T, C–G). Chromosome: coiled thread of DNA in the nucleus. Gene: section of DNA coding for a specific protein. Allele: alternative form of the same gene.', hint: 'Hierarchy of genetic terms.' },
+                            { q: 'Distinguish between dominant, recessive, homozygous, heterozygous, genotype, and phenotype.', a: 'Dominant allele is expressed even if one copy is present; recessive allele is expressed only when two copies are present. Homozygous = identical alleles (AA/aa); Heterozygous = different alleles (Aa). Genotype = alleles present; Phenotype = physical trait expressed.', hint: 'Core Punnett square definitions.' },
+                            { q: 'Compare the inheritance of Cystic Fibrosis and Huntington’s Disease.', a: 'Cystic fibrosis is caused by a recessive allele (ff), so two unaffected carrier parents (Ff × Ff) have a 25% (1 in 4) chance of an affected child. Huntington’s disease is caused by a dominant allele (Hh or HH), so an affected heterozygous parent (Hh × hh) has a 50% chance of passing it on.', hint: 'Recessive (ff) vs Dominant (H_).' },
+                            { q: 'Explain human sex determination and why sex-linked recessive conditions (e.g. haemophilia) affect males more often.', a: 'Females are XX and males are XY (50% chance of boy or girl). Sex-linked genes on the X chromosome lack a corresponding allele on the shorter Y chromosome, so males (XʰY) express a recessive allele with only one copy, whereas females need two (XʰXʰ).', hint: 'XX vs XY.' },
+                            { q: 'Define genetic screening and state two ethical concerns surrounding it.', a: 'Genetic screening tests embryos (PGD), foetuses (amniocentesis/CVS), or adults for disease alleles. Ethical issues: risk of miscarriage from invasive tests, decisions regarding termination of pregnancy, and potential genetic discrimination by insurers/employers.', hint: 'PGD, amniocentesis & ethics.' },
+                            { q: 'Outline the steps of genetic engineering to produce human insulin using bacteria.', a: '1. Cut human insulin gene from human DNA using a restriction enzyme. 2. Cut open a bacterial plasmid with the same restriction enzyme (leaving complementary sticky ends). 3. Join gene and plasmid using DNA ligase to form recombinant DNA. 4. Insert plasmid into bacteria and culture in fermenters to harvest pure human insulin.', hint: 'Restriction enzyme, plasmid, ligase.' },
+                            { q: 'Distinguish between continuous and discontinuous variation with examples.', a: 'Continuous variation shows a full range of intermediate values on a normal distribution curve controlled by many genes and environment (e.g. height, mass). Discontinuous variation falls into distinct categories controlled by a single gene with no environmental effect (e.g. ABO blood group).', hint: 'Normal curve vs distinct bars.' },
+                            { q: 'Explain Darwin’s theory of evolution by natural selection.', a: '1. Individuals in a population show genetic variation due to random mutations. 2. Competition/selection pressures (predators, disease, antibiotics) occur. 3. Individuals with advantageous alleles are more likely to survive and reproduce. 4. Advantageous alleles are passed to offspring, increasing in frequency over generations.', hint: 'Variation → selection → survival → inheritance.' },
+                            { q: 'Distinguish between communicable and non-communicable diseases with examples.', a: 'Communicable diseases are infectious and caused by transmissible pathogens—bacteria (salmonella, chlamydia), viruses (HIV, measles, flu), fungi (athlete’s foot). Non-communicable diseases cannot be passed between people (e.g. coronary heart disease, cancer, Type 2 diabetes).', hint: 'Pathogens vs lifestyle/genetic diseases.' },
+                            { q: 'Describe the body’s primary (non-specific) and secondary (specific) defence mechanisms against pathogens.', a: 'Primary defences block entry: intact skin, sticky mucus & beating cilia in trachea, stomach hydrochloric acid, and blood clotting. Secondary immune response: phagocytes engulf and digest pathogens (phagocytosis); lymphocytes produce specific antibodies complementary to pathogen antigens and form memory cells.', hint: 'Physical barriers vs phagocytes & lymphocytes.' },
+                            { q: 'State four aseptic techniques used when culturing microorganisms on agar plates.', a: '1. Flame the inoculating loop in a Bunsen burner before and after transferring bacteria. 2. Lift the Petri dish lid at a slight angle (never remove fully) to block airborne spores. 3. Secure lid with two small pieces of tape (not sealed all around, preventing anaerobic pathogens). 4. Incubate at 25°C in schools (below 37°C human body temperature).', hint: 'Prevent contamination & pathogenic growth.' },
+                            { q: 'Explain how vaccinations provide active immunity.', a: 'A vaccine introduces dead, weakened (attenuated), or inactivated pathogen antigens into the body. Lymphocytes recognise the antigens and produce specific antibodies and long-lived memory cells. Upon future infection by the live pathogen, memory cells rapidly produce large quantities of antibodies (secondary response) before symptoms develop.', hint: 'Antigens → antibodies + memory cells.' },
+                            { q: 'Distinguish between antibiotics and painkillers, and explain how antibiotic resistance (e.g. MRSA) develops.', a: 'Antibiotics kill or inhibit bacteria inside the body (ineffective against viruses), whereas painkillers only relieve symptoms. Resistance arises when a random mutation gives a bacterium resistance; antibiotic use kills non-resistant bacteria, so resistant bacteria survive, reproduce, and pass on the resistance gene.', hint: 'Bacteria only; random mutation + selection pressure.' }
+                        ],
+                        recallPrompts: [
+                            'Define osmosis and compare the appearance of animal and plant cells in pure water versus concentrated salt solution.',
+                            'Compare xylem and phloem in structure, substance transported, and direction of flow.',
+                            'List the four components of blood and explain how platelets and fibrin form a blood clot.',
+                            'Compare arteries, veins, and capillaries in wall thickness, lumen size, valves, and blood pressure.',
+                            'Compare mitosis and meiosis in number of divisions, daughter cells produced, ploidy, and genetic variation.',
+                            'Draw a Punnett square for two cystic fibrosis carriers (Ff × Ff) and state the genotype and phenotype ratios.',
+                            'Explain why sex-linked recessive conditions such as haemophilia are much more common in males than females.',
+                            'Outline the four steps of genetic engineering to produce human insulin in bacteria.',
+                            'Explain how natural selection leads to antibiotic resistance in bacteria such as MRSA.',
+                            'Describe the body’s primary and secondary defence mechanisms, aseptic plating rules, and how vaccines work.'
+                        ],
+                        fillBlanks: [
+                            { text: 'In a concentrated solution, a plant cell loses water by osmosis and becomes flaccid and [plasmolysed].' },
+                            { text: '[Xylem] vessels are strengthened with waterproof [lignin] and transport water and minerals upwards.' },
+                            { text: 'During blood clotting, platelets trigger the conversion of soluble [fibrinogen] into an insoluble [fibrin] mesh.' },
+                            { text: '[Veins] have thin walls, a wide lumen, and contain [valves] to prevent the backflow of low-pressure blood.' },
+                            { text: 'Mitosis produces [two] genetically identical [diploid] cells, whereas meiosis produces [four] varied [haploid] gametes.' },
+                            { text: 'Cystic fibrosis is caused by a [recessive] allele, whereas Huntington’s disease is caused by a [dominant] allele.' },
+                            { text: 'In genetic engineering, a [restriction] enzyme cuts out the desired gene and DNA [ligase] joins it into a bacterial plasmid.' },
+                            { text: 'Antibiotics kill [bacteria] but have no effect on [viruses], which reproduce inside host cells.' },
+                            { text: 'Agar plates in school labs are incubated at [25]°C and taped loosely to prevent the growth of [anaerobic] pathogens.' },
+                            { text: 'Vaccines stimulate [lymphocytes] to produce specific antibodies and long-lived [memory] cells.' }
                         ]
                     })
                 ]
             },
+
 
             // 6. CHEMISTRY (1110)
             {
