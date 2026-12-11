@@ -1512,7 +1512,7 @@
             },
 
 
-            // 6. CHEMISTRY (1110)
+            // 6. CHEMISTRY (1110) - UNIT 1 (1.1–1.10, 30 CARDS) & UNIT 2 (2.1–2.9, 30 CARDS)
             {
                 id: 'chemistry',
                 name: 'Chemistry',
@@ -1522,49 +1522,216 @@
                 color: 'from-cyan-600 to-blue-700',
                 units: [
                     buildComprehensiveUnit({
-                        id: 'chem-u1-u2',
-                        unitBadge: 'Units 1 & 2',
-                        name: 'Atomic Structure, Bonding, Moles, Acids & Electrolysis',
-                        topics: ['Isotopes & Bonding', 'Moles & Titrations', 'Acids, Bases & Salts', 'Electrolysis & OIL RIG'],
-                        overview: 'CCEA Chemistry Super Summary covering atomic structure, structure-property explanations for ionic/covalent/metallic lattices, mole stoichiometry, salt preparation, and electrolysis.',
+                        id: 'chem-u1',
+                        unitBadge: 'Unit 1',
+                        name: 'Structures, Trends, Chemical Reactions, Quantitative Chemistry & Analysis (1.1–1.10)',
+                        topics: [
+                            '1.1 Atomic Structure',
+                            '1.2 Bonding',
+                            '1.3 Structures',
+                            '1.4 Nanoparticles',
+                            '1.5 Symbols, Formulae and Equations',
+                            '1.6 The Periodic Table',
+                            '1.7 Quantitative Chemistry',
+                            '1.8 Acids, Bases and Salts',
+                            '1.9 Chemical Analysis',
+                            '1.10 Solubility'
+                        ],
+                        targetFlashcards: 30,
+                        overview: 'CCEA GCSE Chemistry Unit 1 Super Summary covering all 10 specification topics: 1.1 Atomic Structure (protons, neutrons, electrons, isotopes, relative atomic mass, electronic configurations), 1.2 Bonding (ionic, covalent, metallic bonding, dot-and-cross diagrams), 1.3 Structures (ionic lattices, simple molecular covalent, giant covalent diamond/graphite/graphene, metallic lattices), 1.4 Nanoparticles (1–100 nm, high surface-area-to-volume ratio, uses & risks), 1.5 Symbols, Formulae and Equations (valency/ion charges, state symbols, balanced & ionic equations), 1.6 The Periodic Table (Group 1, Group 7, Group 0 trends & displacement reactions), 1.7 Quantitative Chemistry (Mr, percentage composition, moles = mass/Mr, limiting reactants, percentage yield & atom economy), 1.8 Acids, Bases and Salts (pH, strong vs weak acids, neutralisation, salt preparation & titrations), 1.9 Chemical Analysis (purity, filtration, crystallisation, distillation, chromatography Rf, flame tests & ion tests), and 1.10 Solubility (saturated solutions, solubility in g/100g water & solubility curves).',
                         definitions: [
-                            { term: 'Isotopes', unit: 'Atoms', desc: 'Atoms of the same element with the same number of protons but different numbers of neutrons.' },
-                            { term: 'Electrolysis', unit: 'Redox', desc: 'Decomposition of a molten or aqueous ionic compound using direct electric current.' }
+                            { term: '1.1 Isotopes & Relative Atomic Mass (Ar)', unit: 'Atomic Structure', desc: 'Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons. Ar is the weighted mean mass of an atom compared with 1/12th the mass of a carbon-12 atom.' },
+                            { term: '1.2 Ionic, Covalent & Metallic Bonding', unit: 'Bonding', desc: 'Ionic: electrostatic attraction between oppositely charged ions formed by electron transfer (metal + non-metal). Covalent: shared pair of electrons between non-metal atoms. Metallic: electrostatic attraction between positive metal cations and a sea of delocalised electrons.' },
+                            { term: '1.3 Giant vs Simple Structures', unit: 'Structures', desc: 'Simple molecular substances have strong covalent bonds inside molecules but weak intermolecular forces between molecules. Giant ionic, giant covalent (diamond, graphite, SiO₂), and giant metallic lattices have strong bonds throughout.' },
+                            { term: '1.4 Nanoparticles', unit: '1–100 nm', desc: 'Structures 1–100 nanometres in size (a few hundred atoms) with a very high surface-area-to-volume ratio, giving enhanced catalytic, antibacterial, and UV-blocking properties.' },
+                            { term: '1.7 Mole & Atom Economy', unit: 'Quantitative', desc: '1 mole = 6.02 × 10²³ particles (Avogadro constant); Moles = Mass (g) ÷ Mr. Atom economy = (Mr of desired product ÷ sum of Mr of all reactants) × 100.' },
+                            { term: '1.8 Strong vs Weak Acids', unit: 'Acids & Bases', desc: 'Acids are proton (H⁺) donors. Strong acids (HCl, H₂SO₄, HNO₃) completely ionise in water; weak acids (ethanoic, citric, carbonic) partially ionise in water.' },
+                            { term: '1.9 Rf Value & Chemical Tests', unit: 'Chemical Analysis', desc: 'Rf = distance moved by spot ÷ distance moved by solvent front (always ≤ 1). Flame tests identify cations (Li⁺ crimson, Na⁺ yellow, K⁺ lilac, Ca²⁺ brick-red, Cu²⁺ blue-green); AgNO₃ identifies halides.' },
+                            { term: '1.10 Solubility', unit: 'g / 100 g water', desc: 'Maximum mass of solute (in grams) that dissolves in 100 g of solvent (water) at a specific temperature to form a saturated solution.' }
                         ],
                         formulas: [
-                            'Moles = Mass (g) / Mr',
-                            'Moles = Concentration (mol/dm³) × Volume (dm³)   (1 dm³ = 1,000 cm³)',
-                            'OIL RIG:  Oxidation Is Loss, Reduction Is Gain (of electrons)'
+                            '1.1 Relative Atomic Mass:  Ar = Σ(isotopic mass × % abundance) / 100',
+                            '1.7 Moles & Yield:  Moles = Mass (g) / Mr   |   % Yield = (Actual Yield / Theoretical Yield) × 100   |   % Atom Economy = (Mr desired / Σ Mr reactants) × 100',
+                            '1.8 Titration Solution Moles:  Moles = Concentration (mol/dm³) × Volume (dm³)   (divide cm³ by 1,000)',
+                            '1.9 Chromatography:  Rf = Distance travelled by substance / Distance travelled by solvent front'
                         ],
                         commandWords: [
-                            'Explain in terms of structure and bonding: Identify structure type, particles, forces, and mobile charge carriers.'
+                            'Explain in terms of structure and bonding: Name the structure type, particles present, bonding/intermolecular forces, and energy needed to overcome them.',
+                            'Describe how to prepare pure, dry crystals of a soluble salt: Excess insoluble base/carbonate + warm acid → filter excess → heat filtrate to crystallisation point → cool, filter, pat dry.'
                         ],
                         keyPoints: [
-                            'Ionic compounds conduct electricity when molten or aqueous because ions are mobile.',
-                            'Simple molecular covalent substances have low boiling points due to weak intermolecular forces.'
+                            '1.1–1.3 Structure & Properties: Ionic solids do not conduct when solid (ions fixed in lattice) but conduct when molten/aqueous (ions free to move). Graphite conducts electricity because each carbon forms 3 covalent bonds, leaving 1 delocalised electron per carbon free to move between layers.',
+                            '1.4 Nanoparticles: Dividing a cube’s side length by 10 increases its surface-area-to-volume ratio by a factor of 10; used in sunscreens (ZnO/TiO₂), catalysts, and silver antibacterial dressings.',
+                            '1.5–1.6 Periodic Table Trends: Group 1 reactivity increases down the group (outer electron further from nucleus, greater shielding, weaker attraction, more easily lost). Group 7 reactivity decreases down the group (outer shell further from nucleus, greater shielding, harder to attract an incoming electron).',
+                            '1.7–1.8 Quantitative & Acids: Ionic equation for all strong acid + alkali neutralisations is H⁺(aq) + OH⁻(aq) → H₂O(l). Methyl orange is red in acid, yellow in alkali; phenolphthalein is colourless in acid, pink in alkali.',
+                            '1.9–1.10 Analysis & Solubility: Add dilute HNO₃ before AgNO₃ when testing for halides (Cl⁻ white, Br⁻ cream, I⁻ yellow) to remove carbonate ions that would form a false white precipitate. Solubility of most solids increases with temperature, whereas gas solubility decreases as temperature rises.'
                         ],
                         examPitfalls: [
-                            'Saying covalent bonds break when water boils.'
+                            'Saying covalent bonds break when simple molecular substances (like water or CO₂) melt or boil—only weak intermolecular forces are overcome.',
+                            'Forgetting to add dilute nitric acid (HNO₃) before silver nitrate (AgNO₃) in halide tests (or adding HCl, which introduces Cl⁻ ions!).',
+                            'Using g/dm³ instead of g/100 g of water when reading or calculating values from CCEA solubility curves.'
                         ],
                         flashcards: [
-                            { q: 'Define isotopes.', a: 'Atoms of the same element with the same number of protons but different numbers of neutrons.', hint: 'Same Z, different A.' },
-                            { q: 'Why do ionic compounds conduct when molten or dissolved?', a: 'Ions are free to move and carry electric charge.', hint: 'Mobile ions.' },
-                            { q: 'Why do simple covalent substances have low boiling points?', a: 'Weak intermolecular forces between molecules require little energy to overcome.', hint: 'Not covalent bonds!' },
-                            { q: 'Contrast diamond and graphite.', a: 'Diamond: 4 covalent bonds per C (hard, insulator). Graphite: 3 bonds per C in layers with delocalised electrons (soft, conducts).', hint: 'Carbon allotropes.' },
-                            { q: 'State the two mole equations.', a: 'Moles = Mass / Mr; Moles = Concentration × Volume (in dm³).', hint: 'Divide cm³ by 1000.' },
-                            { q: 'State the three general acid reactions.', a: 'Acid + Base → Salt + Water; Acid + Metal → Salt + Hydrogen; Acid + Carbonate → Salt + Water + CO₂.', hint: 'Salt products.' },
-                            { q: 'What does OIL RIG mean?', a: 'Oxidation Is Loss of electrons; Reduction Is Gain of electrons.', hint: 'Redox.' },
-                            { q: 'Which electrode do positive cations move to during electrolysis?', a: 'The negative cathode, where they gain electrons (reduction).', hint: 'Opposites attract.' },
-                            { q: 'State the chemical test for hydrogen and carbon dioxide.', a: 'Hydrogen: lit splint gives a squeaky pop. CO₂: turns limewater milky/cloudy.', hint: 'Gas tests.' },
-                            { q: 'Why does Group 1 reactivity increase down the group?', a: 'Outer electron is further from the nucleus, more shielded, and more easily lost.', hint: 'Alkali metals.' }
+                            { q: '[1.1 Atomic Structure] State the relative mass and relative charge of a proton, neutron, and electron.', a: 'Proton: mass 1, charge +1; Neutron: mass 1, charge 0; Electron: mass 1/1836 (negligible), charge -1.', hint: 'Subatomic particles.' },
+                            { q: '[1.1 Atomic Structure] Define isotopes and calculate Ar for chlorine (75% ³⁵Cl and 25% ³⁷Cl).', a: 'Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons. Ar = (35 × 75 + 37 × 25) / 100 = 35.5.', hint: 'Weighted average mass.' },
+                            { q: '[1.1 Atomic Structure] Write the electronic configuration of a calcium atom (Z = 20) and a Ca²⁺ ion.', a: 'Ca atom: 2,8,8,2; Ca²⁺ ion: 2,8,8 (loses 2 outer electrons to achieve a full outer shell).', hint: '2 electrons in shell 1, max 8 in shells 2 and 3.' },
+                            { q: '[1.2 Bonding] Define ionic bonding and describe how magnesium oxide (MgO) forms.', a: 'Electrostatic attraction between oppositely charged ions. Each Mg atom (2,8,2) transfers 2 electrons to an O atom (2,6), forming Mg²⁺ and O²⁻ ions.', hint: 'Electron transfer between metal and non-metal.' },
+                            { q: '[1.2 Bonding] Define covalent bonding and state the number of shared pairs in H₂O, CO₂, and N₂.', a: 'A shared pair of electrons between non-metal atoms. H₂O has 2 single bonds (2 pairs); CO₂ has 2 double bonds (4 pairs); N₂ has 1 triple bond (3 pairs).', hint: 'Non-metal electron sharing.' },
+                            { q: '[1.2 Bonding] Define metallic bonding.', a: 'Electrostatic attraction between a lattice of positive metal cations and a sea of delocalised outer-shell electrons.', hint: 'Positive ions + delocalised electrons.' },
+                            { q: '[1.3 Structures] Explain why sodium chloride has a high melting point and conducts electricity only when molten or dissolved.', a: 'Giant ionic lattice with strong electrostatic forces between Mg²⁺/Na⁺ and Cl⁻ ions requiring large energy to break. Ions are fixed in a solid but free to move and carry charge when molten or aqueous.', hint: 'Mobile ions carry charge.' },
+                            { q: '[1.3 Structures] Explain why simple molecular substances (e.g. CO₂, I₂) have low melting and boiling points.', a: 'Although covalent bonds inside molecules are strong, only weak intermolecular forces exist between molecules, requiring very little energy to overcome.', hint: 'Weak intermolecular forces.' },
+                            { q: '[1.3 Structures] Compare the structure, bonding, and properties of diamond and graphite.', a: 'Diamond: each C forms 4 strong covalent bonds in a rigid 3D tetrahedral lattice (very hard, high m.p., electrical insulator). Graphite: each C forms 3 covalent bonds in hexagonal layers with weak forces between layers and 1 delocalised electron per C (soft/slippery, conducts electricity).', hint: '4 bonds vs 3 bonds + delocalised electrons.' },
+                            { q: '[1.4 Nanoparticles] Define nanoparticles and explain why they have different properties from bulk materials.', a: 'Particles sized 1–100 nm (a few hundred atoms). They have a vastly higher surface-area-to-volume ratio than bulk materials, making them far more reactive and effective as catalysts or coatings.', hint: '1–100 nm and SA:V ratio.' },
+                            { q: '[1.4 Nanoparticles] Give two uses of nanoparticles and one potential risk.', a: 'Uses: zinc oxide/titanium dioxide in transparent sunscreens, silver nanoparticles in antibacterial wound dressings, or industrial catalysts. Risk: tiny particles may enter cells/lungs or wash into waterways with unknown long-term toxicity.', hint: 'Sunscreens, silver dressings, catalysts.' },
+                            { q: '[1.5 Symbols & Equations] Write the chemical formulae for aluminium sulfate, ammonium carbonate, and calcium hydroxide.', a: 'Al₂(SO₄)₃, (NH₄)₂CO₃, and Ca(OH)₂.', hint: 'Balance ion charges: Al³⁺, SO₄²⁻, NH₄⁺, CO₃²⁻, Ca²⁺, OH⁻.' },
+                            { q: '[1.5 Symbols & Equations] Write the balanced ionic equation (with state symbols) for neutralisation of any strong acid with an alkali.', a: 'H⁺(aq) + OH⁻(aq) → H₂O(l).', hint: 'Spectator ions cancel out.' },
+                            { q: '[1.6 Periodic Table] Explain why reactivity increases down Group 1 (Alkali Metals).', a: 'Going down Group 1, atoms have more electron shells, so the single outer electron is further from the nucleus with greater inner-shell shielding, weakening nuclear attraction so it is lost more easily.', hint: 'Distance, shielding, attraction.' },
+                            { q: '[1.6 Periodic Table] Explain why reactivity decreases down Group 7 (Halogens) and give the observation when Cl₂ is added to KBr(aq).', a: 'Down Group 7, outer shell is further from the nucleus with greater shielding, making it harder to attract an incoming electron. Cl₂ displaces Br⁻: colourless solution turns orange/brown (Cl₂ + 2KBr → 2KCl + Br₂).', hint: 'More reactive halogen displaces less reactive halide.' },
+                            { q: '[1.6 Periodic Table] State the colours and room-temperature states of fluorine, chlorine, bromine, and iodine.', a: 'F₂: pale yellow gas; Cl₂: yellow-green gas; Br₂: red-brown liquid; I₂: dark grey/black solid (purple vapour when heated).', hint: 'M.p./b.p. increases down Group 7.' },
+                            { q: '[1.7 Quantitative Chemistry] Calculate the number of moles in 10.6 g of anhydrous sodium carbonate (Na₂CO₃). (Ar: Na=23, C=12, O=16).', a: 'Mr(Na₂CO₃) = (2×23) + 12 + (3×16) = 106. Moles = 10.6 ÷ 106 = 0.10 mol.', hint: 'Moles = Mass / Mr.' },
+                            { q: '[1.7 Quantitative Chemistry] Define percentage yield and percentage atom economy.', a: '% Yield = (Actual mass obtained ÷ Maximum theoretical mass) × 100. % Atom Economy = (Mr of desired product ÷ Sum of Mr of all reactants) × 100.', hint: 'Efficiency vs sustainability.' },
+                            { q: '[1.7 Quantitative Chemistry] How do you determine a molecular formula from an empirical formula and Mr?', a: 'Divide the relative molecular mass (Mr) by the empirical formula mass to find integer n, then multiply every subscript in the empirical formula by n.', hint: 'e.g. CH₂ (mass 14) with Mr 56 → n = 4 → C₄H₈.' },
+                            { q: '[1.8 Acids, Bases & Salts] Define an acid, a base, and an alkali.', a: 'Acid: proton (H⁺) donor in aqueous solution. Base: proton (H⁺) acceptor / substance that neutralises an acid (metal oxide, hydroxide, carbonate). Alkali: a soluble base that releases OH⁻ ions in water.', hint: 'H⁺ donor vs H⁺ acceptor.' },
+                            { q: '[1.8 Acids, Bases & Salts] Distinguish between a strong acid and a weak acid, and between concentrated and dilute.', a: 'Strong acid (e.g. HCl) fully ionises in water; weak acid (e.g. ethanoic acid) partially ionises in water. Concentrated/dilute refers to the amount (moles) of acid dissolved per dm³ of solution.', hint: 'Degree of ionisation vs concentration.' },
+                            { q: '[1.8 Acids, Bases & Salts] Outline the steps to prepare pure, dry copper(II) sulfate crystals from copper(II) oxide and sulfuric acid.', a: '1. Warm dilute H₂SO₄ and add excess black CuO until no more dissolves. 2. Filter off excess unreacted CuO. 3. Heat blue filtrate in an evaporating basin to crystallisation point (test with glass rod). 4. Leave to cool, filter crystals, wash with a little cold distilled water, and pat dry between filter papers.', hint: 'Excess insoluble base method.' },
+                            { q: '[1.8 Acids, Bases & Salts] Outline how to prepare pure, dry sodium chloride crystals by titration.', a: '1. Titrate 25.0 cm³ NaOH(aq) with HCl(aq) using phenolphthalein/methyl orange to find exact neutralisation volume. 2. Repeat using exact volumes WITHOUT indicator. 3. Evaporate to crystallisation point, cool, filter, and dry.', hint: 'Repeat without indicator for pure salt.' },
+                            { q: '[1.9 Chemical Analysis] How do boiling/melting points distinguish a pure substance from a mixture?', a: 'A pure substance melts and boils at sharp, fixed temperatures; impurities lower the melting point and raise the boiling point over a range.', hint: 'Sharp vs range.' },
+                            { q: '[1.9 Chemical Analysis] State the Rf formula in paper chromatography and explain why the baseline is drawn in pencil.', a: 'Rf = distance moved by spot ÷ distance moved by solvent front. Pencil (graphite) is insoluble in the solvent so it will not dissolve and smudge the chromatogram.', hint: 'Insoluble graphite baseline.' },
+                            { q: '[1.9 Chemical Analysis] State the flame test colours for Li⁺, Na⁺, K⁺, Ca²⁺, and Cu²⁺ ions.', a: 'Li⁺: crimson; Na⁺: yellow; K⁺: lilac; Ca²⁺: brick-red; Cu²⁺: blue-green.', hint: 'Clean nichrome wire dipped in conc. HCl.' },
+                            { q: '[1.9 Chemical Analysis] State the precipitate colours formed with NaOH(aq) for Cu²⁺, Fe²⁺, Fe³⁺, Mg²⁺, Al³⁺, and Zn²⁺.', a: 'Cu²⁺: blue; Fe²⁺: green; Fe³⁺: brown; Mg²⁺/Al³⁺/Zn²⁺: white (Al³⁺ and Zn²⁺ redissolve in excess NaOH; only Zn²⁺ redissolves in excess NH₃).', hint: 'Hydroxide precipitates.' },
+                            { q: '[1.9 Chemical Analysis] State the chemical tests for Cl⁻, Br⁻, I⁻, SO₄²⁻, and CO₃²⁻ ions.', a: 'Halides (add dilute HNO₃ + AgNO₃): Cl⁻ white ppt, Br⁻ cream ppt, I⁻ yellow ppt. Sulfate (add dilute HCl + BaCl₂): white ppt (BaSO₄). Carbonate (add dilute acid): effervescence of CO₂ that turns limewater milky.', hint: 'Acidify first to remove interfering ions.' },
+                            { q: '[1.10 Solubility] Define a saturated solution and state the units of solubility on CCEA solubility curves.', a: 'A saturated solution is one in which no more solute can dissolve at that temperature. Solubility is measured in grams of solute per 100 g of water (g / 100 g water).', hint: 'g per 100 g water.' },
+                            { q: '[1.10 Solubility] A saturated solution containing 50 g of water is cooled from 70°C (solubility 80 g/100 g) to 20°C (solubility 30 g/100 g). Calculate the mass of crystals formed.', a: 'Drop in solubility = 80 - 30 = 50 g per 100 g water. For 50 g water (half of 100 g), mass of crystals deposited = 50 × (50 / 100) = 25 g.', hint: 'Scale from 100 g water to actual mass of water.' }
                         ],
                         recallPrompts: [
-                            'Explain why sodium chloride conducts when molten but not when solid.',
-                            'State the chemical tests for hydrogen, oxygen, and carbon dioxide.'
+                            '1.1 Atomic Structure: Define isotopes, calculate Ar from isotopic abundances, and write electronic configurations up to Z = 20.',
+                            '1.2 Bonding: Draw/describe dot-and-cross electron transfers for NaCl/MgO and shared pairs for H₂O, CO₂, CH₄, and N₂.',
+                            '1.3 Structures: Explain melting point and electrical conductivity differences across ionic, simple molecular, diamond, graphite, and metallic lattices.',
+                            '1.4 Nanoparticles: State the size range of nanoparticles, explain their high surface-area-to-volume ratio, and list two uses and one risk.',
+                            '1.5 Symbols & Equations: Write balanced symbol and ionic equations (including state symbols) for neutralisation and precipitation reactions.',
+                            '1.6 The Periodic Table: Explain opposite reactivity trends down Group 1 and Group 7 in terms of atomic radius, shielding, and nuclear attraction.',
+                            '1.7 Quantitative Chemistry: Write equations for moles, percentage yield, and atom economy, and explain how to identify a limiting reactant.',
+                            '1.8 Acids, Bases & Salts: Compare strong vs weak acids and outline the two methods for preparing pure dry soluble salts.',
+                            '1.9 Chemical Analysis: List all cation flame tests, NaOH precipitate tests, and anion tests (halides, sulfate, carbonate) with reagents and colours.',
+                            '1.10 Solubility: Define solubility and explain step by step how to calculate crystal mass deposited when cooling a saturated solution.'
                         ],
                         fillBlanks: [
-                            { text: 'Simple covalent molecules have low boiling points due to weak [intermolecular] forces.' },
-                            { text: 'Oxidation is [loss] of electrons and reduction is [gain] of electrons.' }
+                            { text: '1.1 Isotopes have the same number of [protons] but different numbers of [neutrons].' },
+                            { text: '1.2 Ionic bonding involves [transfer] of electrons, whereas covalent bonding involves [sharing] pairs of electrons.' },
+                            { text: '1.3 Graphite conducts electricity because each carbon forms [three] covalent bonds, leaving one [delocalised] electron per atom.' },
+                            { text: '1.4 Nanoparticles have diameters between [1] and [100] nm and possess a very high [surface-area-to-volume] ratio.' },
+                            { text: '1.5 The ionic equation for neutralisation of any strong acid with an alkali is [H⁺(aq) + OH⁻(aq) → H₂O(l)].' },
+                            { text: '1.6 Reactivity [increases] down Group 1 because the outer electron is more easily lost, whereas reactivity [decreases] down Group 7.' },
+                            { text: '1.7 Percentage atom economy equals (Mr of [desired product] ÷ sum of Mr of all [reactants]) × 100.' },
+                            { text: '1.8 Strong acids [completely] ionise in aqueous solution, whereas weak acids [partially] ionise.' },
+                            { text: '1.9 In halide tests, acidify with dilute [nitric] acid before adding silver nitrate; bromide ions give a [cream] precipitate.' },
+                            { text: '1.10 Solubility is defined as the maximum mass of solute that dissolves in [100] g of water at a stated [temperature].' }
+                        ]
+                    }),
+                    buildComprehensiveUnit({
+                        id: 'chem-u2',
+                        unitBadge: 'Unit 2',
+                        name: 'Further Chemical Reactions, Rates and Equilibrium, Calculations & Organic Chemistry (2.1–2.9)',
+                        topics: [
+                            '2.1 Metals and reactivity series',
+                            '2.2 Redox, rusting and iron',
+                            '2.3 Rates of reaction',
+                            '2.4 Equilibrium',
+                            '2.5 Organic chemistry',
+                            '2.6 Quantitative chemistry',
+                            '2.7 Electrochemistry',
+                            '2.8 Energy changes in chemistry',
+                            '2.9 Gas chemistry'
+                        ],
+                        targetFlashcards: 30,
+                        overview: 'CCEA GCSE Chemistry Unit 2 Super Summary covering all 9 specification topics: 2.1 Metals and Reactivity Series (reactions with water/steam/acids, displacement reactions, thermal decomposition of metal carbonates), 2.2 Redox, Rusting and Iron (OIL RIG, oxidation numbers, oxidising/reducing agents, conditions & prevention of rusting, Blast Furnace extraction of iron), 2.3 Rates of Reaction (collision theory, activation energy, concentration, temperature, surface area, catalysts & rate graphs), 2.4 Equilibrium (reversible reactions, dynamic equilibrium, Le Chatelier’s Principle & Haber Process compromises), 2.5 Organic Chemistry (homologous series, alkanes, alkenes, alcohols, carboxylic acids, fractional distillation, cracking & addition polymerisation), 2.6 Quantitative Chemistry (molar gas volume 24 dm³ at RTP, titration concentration calculations & hydrated salts), 2.7 Electrochemistry (electrolysis of molten PbBr₂, aqueous NaCl/CuSO₄/H₂SO₄, half-equations & Hall-Héroult aluminium extraction), 2.8 Energy Changes in Chemistry (exothermic vs endothermic reactions, energy level profiles & bond energy calculations ΔH), and 2.9 Gas Chemistry (preparation, collection & tests for H₂, O₂, CO₂, N₂ and NH₃).',
+                        definitions: [
+                            { term: '2.1 Displacement Reaction', unit: 'Reactivity Series', desc: 'A more reactive metal displaces a less reactive metal from its aqueous salt solution or metal oxide (e.g. Mg + CuSO₄ → MgSO₄ + Cu).' },
+                            { term: '2.2 Redox & OIL RIG', unit: 'Oxidation & Reduction', desc: 'Oxidation Is Loss of electrons (or gain of oxygen / increase in oxidation state); Reduction Is Gain of electrons (or loss of oxygen / decrease in oxidation state). Both occur simultaneously in redox reactions.' },
+                            { term: '2.3 Activation Energy & Catalyst', unit: 'Rates of Reaction', desc: 'Activation energy (Ea) is the minimum energy colliding particles need to react. A catalyst increases reaction rate by providing an alternative pathway with lower Ea without being chemically used up.' },
+                            { term: '2.4 Dynamic Equilibrium & Le Chatelier', unit: 'Equilibrium', desc: 'In a closed system, forward and reverse reaction rates are equal and concentrations remain constant. Le Chatelier’s Principle: if conditions change, equilibrium shifts to oppose the change.' },
+                            { term: '2.5 Homologous Series', unit: 'Organic Chemistry', desc: 'Family of organic compounds with the same general formula, same functional group, similar chemical properties, and gradual trend in physical properties (differing by CH₂).' },
+                            { term: '2.6 Molar Gas Volume', unit: '24 dm³ (24,000 cm³)', desc: 'One mole of any gas occupies 24 dm³ (24,000 cm³) at room temperature and pressure (RTP: 20°C and 1 atm).' },
+                            { term: '2.7 Electrolysis', unit: 'Electrochemistry', desc: 'Decomposition of a molten or aqueous ionic electrolyte using direct electric current (DC): oxidation occurs at the positive anode; reduction occurs at the negative cathode.' },
+                            { term: '2.8 Exothermic vs Endothermic', unit: 'Energy Changes', desc: 'Exothermic (ΔH negative): transfers heat energy to surroundings, temperature rises (bond making > bond breaking). Endothermic (ΔH positive): absorbs heat from surroundings, temperature falls.' },
+                            { term: '2.9 Gas Collection Methods', unit: 'Gas Chemistry', desc: 'Upward delivery (less dense than air, e.g. NH₃, H₂), downward delivery (denser than air, e.g. CO₂), over water (insoluble gases, e.g. O₂, H₂, N₂), or gas syringe (accurate volume).' }
+                        ],
+                        formulas: [
+                            '2.6 Gas Moles at RTP:  Moles of gas = Volume (dm³) / 24   =   Volume (cm³) / 24,000',
+                            '2.6 Solution Moles:  Moles = Concentration (mol/dm³) × Volume (dm³)   |   Conc (g/dm³) = Conc (mol/dm³) × Mr',
+                            '2.8 Enthalpy Change (Bond Energies):  ΔH = Σ(Bond energies broken in reactants) − Σ(Bond energies made in products)',
+                            '2.5 General Formulae:  Alkanes CₙH₂ₙ₊₂  |  Alkenes CₙH₂ₙ  |  Alcohols CₙH₂ₙ₊₁OH  |  Carboxylic Acids CₙH₂ₙ₊₁COOH'
+                        ],
+                        commandWords: [
+                            'Explain in terms of collision theory: Mention particle kinetic energy/frequency of collisions AND proportion of collisions exceeding activation energy.',
+                            'Predict the effect on equilibrium yield: State which side has fewer gas moles or is endothermic/exothermic, and state the shift direction.'
+                        ],
+                        keyPoints: [
+                            '2.1 Reactivity Series: K, Na, Li, Ca, Mg, Al, [C], Zn, Fe, [H], Cu, Ag, Au. More reactive metal carbonates require stronger heating to thermally decompose.',
+                            '2.2 Rusting & Iron: Iron rusts only when BOTH oxygen and water are present (salt/acid speeds it up). Sacrificial protection uses a more reactive metal (e.g. zinc galvanising or magnesium blocks) that oxidises instead of iron. Blast Furnace: C + O₂ → CO₂; CO₂ + C → 2CO; Fe₂O₃ + 3CO → 2Fe + 3CO₂; CaCO₃ → CaO + CO₂; CaO + SiO₂ → CaSiO₃ (slag).',
+                            '2.4 Haber Process (N₂ + 3H₂ ⇌ 2NH₃, ΔH = -92 kJ/mol): Compromise conditions 450°C, 200 atm, iron catalyst (balances yield, rate, and safety/cost).',
+                            '2.5 Organic Chemistry: Alkenes contain a C=C double bond and decolourise orange bromine water (addition reaction); alkanes do not. Ethanol is made by fermentation of glucose (yeast, 30–37°C, anaerobic) or hydration of ethene with steam (300°C, 60 atm, H₃PO₄ catalyst).',
+                            '2.7 Electrochemistry: In Hall-Héroult aluminium extraction, Al₂O₃ is dissolved in molten cryolite (Na₃AlF₆) to lower the melting point from ~2050°C to ~950°C, saving energy; carbon anodes burn away in O₂ to form CO₂ and must be replaced.',
+                            '2.9 Gas Chemistry: H₂ (squeaky pop with lit splint); O₂ (relights glowing splint); CO₂ (turns limewater Ca(OH)₂ milky); NH₃ (pungent alkaline gas, turns damp red litmus blue, forms white smoke of NH₄Cl with conc. HCl).'
+                        ],
+                        examPitfalls: [
+                            'Writing "more collisions" without saying "more FREQUENT successful collisions per second" in rates of reaction answers.',
+                            'Forgetting that catalysts increase forward and reverse rates equally so they do NOT alter equilibrium position or yield.',
+                            'Subtracting reactants from products in ΔH bond energy calculations instead of ΔH = Bonds Broken − Bonds Made.'
+                        ],
+                        flashcards: [
+                            { q: '[2.1 Metals & Reactivity] State the order of the reactivity series from potassium to gold (including carbon and hydrogen).', a: 'K, Na, Li, Ca, Mg, Al, [Carbon], Zn, Fe, [Hydrogen], Cu, Ag, Au.', hint: 'Please Stop Calling Me A Careless Zebra...' },
+                            { q: '[2.1 Metals & Reactivity] Compare how calcium, magnesium, and copper react with cold water and steam.', a: 'Ca reacts steadily with cold water forming Ca(OH)₂ + H₂; Mg reacts very slowly with cold water but burns brightly in steam forming MgO + H₂; Cu does not react with water or steam.', hint: 'Reactivity dictates vigour.' },
+                            { q: '[2.1 Metals & Reactivity] Write the balanced equation and colour change when magnesium is added to copper(II) sulfate solution.', a: 'Mg(s) + CuSO₄(aq) → MgSO₄(aq) + Cu(s). Blue solution fades to colourless and red-brown copper solid deposits.', hint: 'More reactive Mg displaces Cu²⁺.' },
+                            { q: '[2.2 Redox, Rusting & Iron] Define oxidation and reduction in terms of electrons and oxygen, and identify the oxidising agent in Fe₂O₃ + 3CO → 2Fe + 3CO₂.', a: 'Oxidation = loss of electrons / gain of oxygen; Reduction = gain of electrons / loss of oxygen. Fe₂O₃ is reduced (loses oxygen) so Fe₂O₃ is the oxidising agent.', hint: 'OIL RIG; oxidising agent gets reduced.' },
+                            { q: '[2.2 Redox, Rusting & Iron] State the two essential conditions for iron to rust and explain how galvanising (zinc coating) protects iron even when scratched.', a: 'Requires BOTH water and oxygen. Galvanising acts as a physical barrier AND sacrificial protection: zinc is more reactive than iron, so zinc oxidises/corrodes preferentially even if scratched.', hint: 'Sacrificial protection.' },
+                            { q: '[2.2 Redox, Rusting & Iron] Write the equations for the reduction of haematite and removal of acidic silica impurities in the Blast Furnace.', a: 'Reduction: Fe₂O₃ + 3CO → 2Fe + 3CO₂. Impurity removal: CaCO₃ → CaO + CO₂, then CaO + SiO₂ → CaSiO₃ (molten slag).', hint: 'Carbon monoxide reduces iron(III) oxide.' },
+                            { q: '[2.3 Rates of Reaction] Use collision theory to explain why increasing temperature increases the rate of reaction.', a: 'Particles gain kinetic energy, move faster, collide more frequently, AND a much higher proportion of collisions have energy ≥ activation energy (Ea), increasing successful collisions per second.', hint: 'Two effects: frequency + exceeding Ea.' },
+                            { q: '[2.3 Rates of Reaction] Define a catalyst and explain how it increases reaction rate.', a: 'A substance that increases the rate of a chemical reaction without being chemically changed or used up at the end, by providing an alternative reaction pathway with a lower activation energy (Ea).', hint: 'Lowers activation energy.' },
+                            { q: '[2.4 Equilibrium] State two features of a system at dynamic equilibrium.', a: '1. The rate of the forward reaction equals the rate of the reverse reaction. 2. The concentrations/amounts of reactants and products remain constant (in a closed system).', hint: 'Equal rates, constant concentrations.' },
+                            { q: '[2.4 Equilibrium] For N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (ΔH = -92 kJ/mol), predict and explain the effect of increasing pressure and increasing temperature on NH₃ yield.', a: 'Higher pressure shifts equilibrium right (to the side with fewer gas moles: 4 → 2), increasing NH₃ yield. Higher temperature shifts equilibrium left (endothermic direction) to absorb heat, decreasing NH₃ yield.', hint: 'Le Chatelier’s Principle.' },
+                            { q: '[2.4 Equilibrium] State the industrial conditions used in the Haber Process and explain why 450°C is a compromise.', a: '450°C, 200 atm, iron catalyst. Lower temperatures give higher NH₃ yield (exothermic) but too slow a rate; 450°C compromises between acceptable yield and fast rate.', hint: 'Yield vs rate.' },
+                            { q: '[2.5 Organic Chemistry] Define a homologous series and give the general formulae of alkanes, alkenes, alcohols, and carboxylic acids.', a: 'Family of organic compounds with the same general formula, same functional group, and similar chemical properties. Alkanes: CₙH₂ₙ₊₂; Alkenes: CₙH₂ₙ; Alcohols: CₙH₂ₙ₊₁OH; Carboxylic acids: CₙH₂ₙ₊₁COOH.', hint: 'Differ by CH₂.' },
+                            { q: '[2.5 Organic Chemistry] Describe the chemical test used to distinguish an alkene (e.g. ethene) from an alkane (e.g. ethane).', a: 'Shake with orange bromine water: alkenes (unsaturated, C=C) decolourise bromine water from orange to colourless; alkanes (saturated) stay orange.', hint: 'Addition across C=C double bond.' },
+                            { q: '[2.5 Organic Chemistry] Define cracking and write an equation for cracking decane (C₁₀H₂₂) into octane and ethene.', a: 'Cracking breaks long-chain hydrocarbons into shorter, more useful alkanes (fuels) and alkenes (polymers) using heat and a catalyst. C₁₀H₂₂ → C₈H₁₈ + C₂H₄.', hint: 'Thermal decomposition of long alkanes.' },
+                            { q: '[2.5 Organic Chemistry] Compare the two methods of producing ethanol: fermentation vs hydration of ethene.', a: 'Fermentation: renewable glucose/sugar, yeast enzymes, 30–37°C, anaerobic, batch process, impure ethanol needing distillation. Hydration: non-renewable ethene from crude oil + steam, 300°C, 60 atm, phosphoric acid catalyst, continuous, 100% atom economy.', hint: 'Batch/renewable vs continuous/pure.' },
+                            { q: '[2.5 Organic Chemistry] Write the equation for the reaction of ethanoic acid with sodium carbonate and draw the repeating unit of poly(ethene).', a: '2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂. Poly(ethene) repeating unit: –[CH₂–CH₂]–.', hint: 'Carboxylic acids are weak acids.' },
+                            { q: '[2.6 Quantitative Chemistry] Calculate the volume (in dm³ and cm³) occupied by 0.25 moles of CO₂ gas at RTP.', a: 'Volume = 0.25 × 24 = 6.0 dm³ = 6,000 cm³.', hint: '1 mol gas = 24 dm³ at RTP.' },
+                            { q: '[2.6 Quantitative Chemistry] In a titration, 25.0 cm³ of NaOH is neutralised by 20.0 cm³ of 0.15 mol/dm³ HCl. Calculate the concentration of NaOH.', a: 'Moles HCl = 0.15 × (20.0/1000) = 0.0030 mol. 1:1 ratio → moles NaOH = 0.0030 mol. Conc NaOH = 0.0030 ÷ (25.0/1000) = 0.12 mol/dm³.', hint: 'Moles = C × V (in dm³).' },
+                            { q: '[2.6 Quantitative Chemistry] 4.92 g of hydrated magnesium sulfate (MgSO₄·xH₂O) is heated to constant mass, leaving 2.40 g of anhydrous MgSO₄. Find x. (Mr: MgSO₄=120, H₂O=18).', a: 'Mass H₂O = 4.92 - 2.40 = 2.52 g. Moles MgSO₄ = 2.40/120 = 0.02 mol; moles H₂O = 2.52/18 = 0.14 mol. Ratio = 0.14 : 0.02 = 7 : 1 → x = 7.', hint: 'Divide moles of water by moles of anhydrous salt.' },
+                            { q: '[2.7 Electrochemistry] Write the cathode and anode half-equations for the electrolysis of molten lead(II) bromide (PbBr₂).', a: 'Cathode (-): Pb²⁺ + 2e⁻ → Pb (reduction, grey liquid metal). Anode (+): 2Br⁻ → Br₂ + 2e⁻ (oxidation, brown bromine vapour).', hint: 'Cations reduced at cathode; anions oxidised at anode.' },
+                            { q: '[2.7 Electrochemistry] State the products at the inert electrodes during the electrolysis of aqueous sodium chloride (brine) and dilute sulfuric acid.', a: 'Brine: Cathode = H₂ gas, Anode = Cl₂ gas, solution left = NaOH(aq). Dilute H₂SO₄: Cathode = H₂ gas (2 vols), Anode = O₂ gas (1 vol).', hint: 'Less reactive ion discharged at cathode.' },
+                            { q: '[2.7 Electrochemistry] Explain why cryolite is used in aluminium extraction and why the carbon anodes must be replaced regularly.', a: 'Cryolite (Na₃AlF₆) dissolves Al₂O₃ and lowers its melting point from ~2050°C to ~950°C, reducing energy costs. Oxygen formed at the hot carbon anodes reacts with carbon to form CO₂, wearing them away.', hint: 'Hall-Héroult process.' },
+                            { q: '[2.8 Energy Changes] Distinguish between exothermic and endothermic reactions in terms of energy transfer, temperature change, and ΔH sign.', a: 'Exothermic: releases heat energy to surroundings, temperature rises, ΔH is negative (products lower energy than reactants). Endothermic: absorbs heat energy from surroundings, temperature falls, ΔH is positive.', hint: 'Exo = exit (heat out, -ΔH).' },
+                            { q: '[2.8 Energy Changes] Explain bond breaking and bond making in terms of energy, and state the ΔH formula.', a: 'Bond breaking is endothermic (requires energy); bond making is exothermic (releases energy). ΔH = Σ(Bond energies broken) − Σ(Bond energies made).', hint: 'Broken minus Made.' },
+                            { q: '[2.8 Energy Changes] Calculate ΔH for H₂ + Cl₂ → 2HCl given bond energies: H–H = 436, Cl–Cl = 242, H–Cl = 431 kJ/mol.', a: 'Broken = 436 + 242 = 678 kJ/mol; Made = 2 × 431 = 862 kJ/mol. ΔH = 678 - 862 = -184 kJ/mol (exothermic).', hint: '678 - 862 = -184.' },
+                            { q: '[2.9 Gas Chemistry] State the laboratory preparation and chemical test for hydrogen gas.', a: 'Preparation: react zinc or magnesium with dilute hydrochloric/sulfuric acid (Zn + 2HCl → ZnCl₂ + H₂). Test: apply a lit splint → burns with a squeaky pop.', hint: 'Metal + dilute acid.' },
+                            { q: '[2.9 Gas Chemistry] State the laboratory preparation and chemical test for oxygen gas.', a: 'Preparation: catalytic decomposition of hydrogen peroxide using manganese(IV) oxide (2H₂O₂ → 2H₂O + O₂). Test: relights a glowing splint.', hint: 'MnO₂ catalyst.' },
+                            { q: '[2.9 Gas Chemistry] State the laboratory preparation and chemical test for carbon dioxide gas.', a: 'Preparation: marble chips (CaCO₃) + dilute HCl (CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂). Test: bubble through limewater Ca(OH)₂ → turns milky/cloudy (insoluble CaCO₃), clearing with excess CO₂.', hint: 'Calcium carbonate + dilute HCl.' },
+                            { q: '[2.9 Gas Chemistry] State the laboratory preparation, collection method, and chemical tests for ammonia gas (NH₃).', a: 'Preparation: warm ammonium chloride with calcium hydroxide (2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2H₂O + 2NH₃). Collect by upward delivery (less dense than air, soluble in water). Tests: turns damp red litmus blue; forms dense white smoke of NH₄Cl with conc. HCl.', hint: 'Alkaline gas, lighter than air.' },
+                            { q: '[2.9 Gas Chemistry] State two uses of nitrogen gas and explain why it is unreactive.', a: 'Uses: food packaging (prevents oxidation/spoilage) and manufacture of ammonia (Haber process). N₂ is unreactive due to its very strong N≡N triple covalent bond requiring high energy to break.', hint: 'Strong N≡N triple bond.' }
+                        ],
+                        recallPrompts: [
+                            '2.1 Metals & Reactivity Series: List the reactivity series from K to Au and describe how metals react with cold water, steam, and dilute acids.',
+                            '2.2 Redox, Rusting & Iron: Define OIL RIG, state the conditions and prevention methods for rusting, and write all equations in the Blast Furnace.',
+                            '2.3 Rates of Reaction: Use collision theory to explain the effects of temperature, concentration, surface area, and catalysts on reaction rate.',
+                            '2.4 Equilibrium: State Le Chatelier’s Principle and explain the compromise conditions (450°C, 200 atm, Fe) used in the Haber Process.',
+                            '2.5 Organic Chemistry: Compare alkanes, alkenes, alcohols, and carboxylic acids in functional group, general formula, and key reactions.',
+                            '2.6 Quantitative Chemistry: Write out the equations for moles of gases at RTP, solution concentration, and water of crystallisation calculations.',
+                            '2.7 Electrochemistry: Write cathode and anode half-equations for molten PbBr₂, aqueous NaCl, aqueous CuSO₄, and aluminium extraction.',
+                            '2.8 Energy Changes in Chemistry: Sketch energy level diagrams for exothermic and endothermic reactions and write the bond energy ΔH equation.',
+                            '2.9 Gas Chemistry: Give the laboratory preparation, collection method, and positive chemical test for H₂, O₂, CO₂, and NH₃.'
+                        ],
+                        fillBlanks: [
+                            { text: '2.1 A more reactive metal [displaces] a less reactive metal from an aqueous solution of its salt.' },
+                            { text: '2.2 Rusting of iron requires both [oxygen] and [water]; coating iron with zinc is called [galvanising].' },
+                            { text: '2.3 A catalyst speeds up a reaction by providing an alternative pathway with a lower [activation energy].' },
+                            { text: '2.4 In the Haber Process, increasing pressure shifts equilibrium to the [right] because there are fewer gas [moles] on the product side.' },
+                            { text: '2.5 Alkenes are unsaturated hydrocarbons containing a [C=C] double bond that decolourises orange [bromine] water.' },
+                            { text: '2.6 At room temperature and pressure (RTP), one mole of any gas occupies [24] dm³ (or [24,000] cm³).' },
+                            { text: '2.7 During electrolysis, reduction occurs at the negative [cathode] and oxidation occurs at the positive [anode].' },
+                            { text: '2.8 Enthalpy change ΔH equals the sum of bond energies [broken] minus the sum of bond energies [made].' },
+                            { text: '2.9 Ammonia gas turns damp red litmus paper [blue] and forms white smoke of [ammonium chloride] with concentrated HCl.' }
                         ]
                     })
                 ]
